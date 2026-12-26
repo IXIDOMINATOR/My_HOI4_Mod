@@ -1,0 +1,30 @@
+{
+  "hoi4-safety-gate": {
+    "PreToolUse": [
+      {
+        "matcher": "write_file|edit_file",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 ./hooks/safety_gate.py",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  },
+  "hoi4-post-edit-validator": {
+    "PostToolUse": [
+      {
+        "matcher": "write_file|edit_file",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 ./hooks/post_edit_validate.py",
+            "timeout": 15
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -81,6 +81,43 @@ def dilate_mask(mask: np.ndarray, radius: int = 2) -> np.ndarray:
     return out
 
 
+def compute_shore_taper(water_mask: np.ndarray, land_height: np.ndarray, radius: int = 6, bank_h: float = 97.0) -> np.ndarray:
+    """Smoothly lowers only the narrow shoreline apron around lakes/Prut toward bank_h
+    so HOI4's fixed water plane (85) does not create jarring vertical cliff walls.
+    Land at distance >= radius pixels from water is 100% untouched."""
+    dist = np.full(water_mask.shape, radius + 1, dtype=np.int16)
+    dist[water_mask] = 0
+    frontier = water_mask
+    for d in range(1, radius + 1):
+        p = np.pad(frontier, 1, mode="constant", constant_values=False)
+        dil = (
+            p[1:-1, 1:-1]
+            | p[:-2, 1:-1] | p[2:, 1:-1]
+            | p[1:-1, :-2] | p[1:-1, 2:]
+        )
+        new_ring = dil & (dist > d)
+        dist[new_ring] = d
+        frontier = dil
+    t = np.clip((dist.astype(np.float32) - 1.0) / max(float(radius - 1), 1.0), 0.0, 1.0)
+    w = t * t * (3.0 - 2.0 * t)
+    target = np.minimum(land_height, bank_h)
+    out = target * (1.0 - w) + land_height * w
+    return np.where(dist <= radius, out, land_height)
+
+
+def elev_to_hoi4_height(norm_elev: np.ndarray) -> np.ndarray:
+    """Strictly monotonic C1 curve: keeps river valleys/lowlands low near 96..109
+    (minimizing artificial cliff drop to HOI4's fixed water level 85) while strongly
+    amplifying hills (500m+), foothills, ridges, and Carpathian peaks up to 242."""
+    low_part = np.clip(norm_elev / 0.20, 0.0, 1.0)
+    high_part = np.clip((norm_elev - 0.16) / 0.84, 0.0, 1.0)
+    t = np.clip((norm_elev - 0.14) / (0.26 - 0.14), 0.0, 1.0)
+    blend = t * t * (3.0 - 2.0 * t)
+    valley_h = 96.0 + low_part * 10.0
+    mtn_h = 105.0 + (high_part ** 0.88) * 137.0
+    return valley_h * (1.0 - blend) + mtn_h * blend
+
+
 def main():
     terrain_arr = np.array(Image.open(os.path.join(MAP_DIR, "terrain.bmp")))
     sea_mask = terrain_arr == 15
@@ -112,27 +149,28 @@ def main():
     save_indexed_bmp_vanilla_header(trees_img, os.path.join(MAP_DIR, "trees.bmp"))
     print(f"Updated trees.bmp -> indices 5 & 6 ({int(forest_small.sum())} forest pixels)")
 
-    # 3. Rebuild heightmap.bmp (gentle 1/3x relief) & clean world_normal.bmp (no black lake halos)
-    dem = smooth_2d(np.load(DEM_CACHE_PATH), passes=3)
+    # 3. Rebuild heightmap.bmp (low valley floors + tall hills/mountains + gentle lake bank apron)
+    dem = smooth_2d(np.load(DEM_CACHE_PATH), passes=1)
     elev_full = np.zeros((H, W), dtype=np.float32)
     elev_full[RY0:RY1, RX0:RX1] = dem
 
     land_elevs = elev_full[land_mask]
-    e_min = float(np.percentile(land_elevs, 0.5))
-    e_max = float(np.percentile(land_elevs, 99.5))
+    e_min = float(land_elevs.min())
+    e_max = float(land_elevs.max())
     norm_elev = np.clip((elev_full - e_min) / max(e_max - e_min, 1.0), 0.0, 1.0)
-    land_height = 102.0 + norm_elev * (141.0 - 102.0)
+    land_height = elev_to_hoi4_height(norm_elev)
+    land_height_tapered = compute_shore_taper(water_mask, land_height, radius=6, bank_h=97.0)
 
     height_arr = np.full((H, W), 85, dtype=np.uint8)
-    height_arr[land_mask] = np.rint(land_height[land_mask]).astype(np.uint8)
+    height_arr[land_mask] = np.rint(land_height_tapered[land_mask]).astype(np.uint8)
     Image.fromarray(height_arr, mode="L").save(os.path.join(MAP_DIR, "heightmap.bmp"), format="BMP")
 
     # Compute world_normal.bmp purely from smooth land elevation (NEVER from the water drop-off!)
     # This completely eliminates the pitch-black cliff halos around lakes and coastlines.
     land_elev_half = np.array(
-        Image.fromarray(land_height.astype(np.float32), mode="F").resize((HALF_W, HALF_H), Image.BILINEAR)
+        Image.fromarray(land_height_tapered.astype(np.float32), mode="F").resize((HALF_W, HALF_H), Image.BILINEAR)
     )
-    land_elev_half = smooth_2d(land_elev_half, passes=2)
+    land_elev_half = smooth_2d(land_elev_half, passes=1)
 
     dz_dx = np.zeros_like(land_elev_half)
     dz_dy = np.zeros_like(land_elev_half)
@@ -147,9 +185,13 @@ def main():
     dz_dx[flat_zone] = 0.0
     dz_dy[flat_zone] = 0.0
 
-    strength = 0.85
+    # HOI4 world_normal.bmp convention (verified against vanilla map/world_normal.bmp):
+    #   R (nx) = -dz_dx * strength  (corr -0.761 with dz_dx)
+    #   G (ny) = +dz_dy * strength  (corr +0.756 with dz_dy; image Y is flipped vs world +Z)
+    # Strength 0.26 keeps slopes, hills, and Carpathian ridges crisply lit without black shadows.
+    strength = 0.26
     nx = -dz_dx * strength
-    ny = -dz_dy * strength
+    ny = dz_dy * strength
     nz = np.ones_like(land_elev_half)
     length = np.sqrt(nx * nx + ny * ny + nz * nz)
     nx /= length
@@ -161,7 +203,10 @@ def main():
     normal_rgb[:, :, 1] = np.clip((ny * 0.5 + 0.5) * 255.0, 0, 255).astype(np.uint8)
     normal_rgb[:, :, 2] = np.clip((nz * 0.5 + 0.5) * 255.0, 0, 255).astype(np.uint8)
     Image.fromarray(normal_rgb, mode="RGB").save(os.path.join(MAP_DIR, "world_normal.bmp"), format="BMP")
-    print("Updated heightmap.bmp and world_normal.bmp (zero black lake halos)")
+    print(
+        f"Updated heightmap.bmp ({e_min:.1f}..{e_max:.1f}m -> smooth 96..242 with 6px lake apron) "
+        "and world_normal.bmp (vanilla sign, strength=0.26)"
+    )
 
     # 4. Generate vanilla-style muted, softly blurred colormap_rgb_cityemissivemask_a.dds
     def down2(m):

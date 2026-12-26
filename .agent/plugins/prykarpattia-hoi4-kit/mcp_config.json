@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "prykarpattia-hoi4": {
+      "command": "python3",
+      "args": ["/home/ivan/ImportantFiles/My HOI4 Mod/tools/hoi4_mcp_server.py"]
+    }
+  }
+}
