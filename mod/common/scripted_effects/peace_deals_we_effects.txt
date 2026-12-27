@@ -1,0 +1,195 @@
+# ==============================================================================
+# Dynamic Multi-Factor War Exhaustion Engine
+# Factors: war duration, frontline stalemate, casualties vs population,
+#          occupied territory (surrender_progress), Roshen economy/deficit,
+#          stability, and war support.
+# ==============================================================================
+
+prk_we_init = {
+	set_variable = { prk_war_exhaustion = 0 }
+	set_variable = { prk_we_target = 0 }
+	set_variable = { prk_war_weeks = 0 }
+	set_variable = { prk_stalemate_weeks = 0 }
+	set_variable = { prk_we_from_duration = 0 }
+	set_variable = { prk_we_from_stalemate = 0 }
+	set_variable = { prk_we_from_casualties = 0 }
+	set_variable = { prk_we_from_occupation = 0 }
+	set_variable = { prk_we_from_economy = 0 }
+	set_variable = { prk_we_from_stability = 0 }
+	set_variable = { prk_we_from_ws = 0 }
+	set_variable = { prk_we_stab_mod = 0 }
+	set_variable = { prk_we_ws_mod = 0 }
+	set_variable = { prk_we_ic_mod = 0 }
+	set_variable = { prk_we_org_mod = 0 }
+	set_variable = { prk_rep_weeks_left = 0 }
+	set_variable = { prk_rep_weekly_amount = 0 }
+}
+
+prk_we_update_modifiers = {
+	# Smooth linear scaling starting at 10% War Exhaustion (0% penalty below 10%)
+	if = {
+		limit = {
+			check_variable = { var = prk_war_exhaustion value = 10 compare = less_than }
+		}
+		set_variable = { prk_we_stab_mod = 0 }
+		set_variable = { prk_we_ws_mod = 0 }
+		set_variable = { prk_we_ic_mod = 0 }
+		set_variable = { prk_we_org_mod = 0 }
+	}
+	else = {
+		set_temp_variable = { we_eff = prk_war_exhaustion }
+		subtract_from_temp_variable = { we_eff = 10 }
+		# we_eff is 0..90
+		set_variable = { prk_we_stab_mod = we_eff }
+		multiply_variable = { prk_we_stab_mod = -0.0038 } # up to -34.2%
+
+		set_variable = { prk_we_ws_mod = we_eff }
+		multiply_variable = { prk_we_ws_mod = -0.0038 } # up to -34.2%
+
+		set_variable = { prk_we_ic_mod = we_eff }
+		multiply_variable = { prk_we_ic_mod = -0.0028 } # up to -25.2%
+
+		set_variable = { prk_we_org_mod = we_eff }
+		multiply_variable = { prk_we_org_mod = -0.0022 } # up to -19.8%
+	}
+}
+
+prk_we_weekly_tick = {
+	if = {
+		limit = { has_war = no }
+		# Smooth peacetime recovery
+		set_variable = { prk_war_weeks = 0 }
+		set_variable = { prk_stalemate_weeks = 0 }
+		set_variable = { prk_we_from_duration = 0 }
+		set_variable = { prk_we_from_stalemate = 0 }
+		set_variable = { prk_we_from_casualties = 0 }
+		set_variable = { prk_we_from_occupation = 0 }
+		set_variable = { prk_we_from_economy = 0 }
+		set_variable = { prk_we_from_stability = 0 }
+		set_variable = { prk_we_from_ws = 0 }
+		set_variable = { prk_we_target = 0 }
+		if = {
+			limit = {
+				check_variable = { var = prk_war_exhaustion value = 0 compare = greater_than }
+			}
+			subtract_from_variable = { prk_war_exhaustion = 4 }
+			clamp_variable = { var = prk_war_exhaustion min = 0 max = 100 }
+		}
+		prk_we_update_modifiers = yes
+	}
+	else = {
+		add_to_variable = { prk_war_weeks = 1 }
+		add_to_variable = { prk_stalemate_weeks = 1 }
+
+		# 1. War duration factor (+0.5/week, max 25)
+		set_variable = { prk_we_from_duration = prk_war_weeks }
+		multiply_variable = { prk_we_from_duration = 0.5 }
+		clamp_variable = { var = prk_we_from_duration min = 0 max = 25 }
+
+		# 2. Frontline stalemate factor (+0.75/week without state control changes, max 30)
+		set_variable = { prk_we_from_stalemate = prk_stalemate_weeks }
+		multiply_variable = { prk_we_from_stalemate = 0.75 }
+		clamp_variable = { var = prk_we_from_stalemate min = 0 max = 30 }
+
+		# 3. Casualties relative to total population (0..30)
+		set_temp_variable = { pop_k = 0 }
+		every_owned_state = {
+			add_to_temp_variable = { pop_k = state_population_k }
+		}
+		if = {
+			limit = { check_variable = { var = pop_k value = 1 compare = less_than } }
+			set_temp_variable = { pop_k = 1 }
+		}
+		set_variable = { prk_we_from_casualties = casualties_k }
+		divide_variable = { prk_we_from_casualties = pop_k }
+		# 10% of total population lost as casualties => +25 exhaustion
+		multiply_variable = { prk_we_from_casualties = 250 }
+		clamp_variable = { var = prk_we_from_casualties min = 0 max = 30 }
+
+		# 4. Occupied territory: max(surrender_progress, occupied_state_ratio * 0.85) (0..40)
+		set_temp_variable = { own_cnt = 0 }
+		set_temp_variable = { occ_cnt = 0 }
+		every_owned_state = {
+			add_to_temp_variable = { own_cnt = 1 }
+			if = {
+				limit = { NOT = { is_controlled_by = ROOT } }
+				add_to_temp_variable = { occ_cnt = 1 }
+			}
+		}
+		if = {
+			limit = { check_variable = { var = own_cnt value = 1 compare = less_than } }
+			set_temp_variable = { own_cnt = 1 }
+		}
+		set_temp_variable = { state_occ_ratio = occ_cnt }
+		divide_temp_variable = { state_occ_ratio = own_cnt }
+		multiply_temp_variable = { state_occ_ratio = 0.85 }
+		set_temp_variable = { eff_occ = surrender_progress }
+		if = {
+			limit = { check_variable = { var = state_occ_ratio value = eff_occ compare = greater_than } }
+			set_temp_variable = { eff_occ = state_occ_ratio }
+		}
+		set_variable = { prk_we_from_occupation = eff_occ }
+		multiply_variable = { prk_we_from_occupation = 45 }
+		clamp_variable = { var = prk_we_from_occupation min = 0 max = 40 }
+
+		# 5. Roshen Chocolate Economy pressure (-5..+18)
+		set_variable = { prk_we_from_economy = 0 }
+		if = {
+			limit = { has_country_flag = roshen_deficit_active }
+			set_variable = { prk_we_from_economy = 16 }
+		}
+		else_if = {
+			limit = { check_variable = { var = roshen_chocolates value = 25 compare = less_than } }
+			set_variable = { prk_we_from_economy = 7 }
+		}
+		else_if = {
+			limit = { check_variable = { var = roshen_chocolates value = 250 compare = greater_than_or_equals } }
+			set_variable = { prk_we_from_economy = -5 }
+		}
+
+		# 6. Stability cushion/drag (-12..+12, neutral at 50%)
+		set_variable = { prk_we_from_stability = 0.5 }
+		subtract_from_variable = { prk_we_from_stability = stability }
+		multiply_variable = { prk_we_from_stability = 24 }
+		clamp_variable = { var = prk_we_from_stability min = -12 max = 12 }
+
+		# 7. War Support cushion/drag (-14..+14, neutral at 50%)
+		set_variable = { prk_we_from_ws = 0.5 }
+		subtract_from_variable = { prk_we_from_ws = has_war_support }
+		multiply_variable = { prk_we_from_ws = 28 }
+		clamp_variable = { var = prk_we_from_ws min = -14 max = 14 }
+
+		# Low-Intensity / Asymmetric War Scaling:
+		# A strong country suffering 0 occupation, no Roshen deficit, and tiny casualties (<5)
+		# does not exhaust rapidly just from time/stalemate against a tiny neighbor!
+		if = {
+			limit = {
+				check_variable = { var = prk_we_from_occupation value = 1 compare = less_than }
+				check_variable = { var = prk_we_from_casualties value = 5 compare = less_than }
+				NOT = { has_country_flag = roshen_deficit_active }
+			}
+			multiply_variable = { prk_we_from_duration = 0.55 }
+			multiply_variable = { prk_we_from_stalemate = 0.55 }
+		}
+
+		# Sum target exhaustion
+		set_variable = { prk_we_target = prk_we_from_duration }
+		add_to_variable = { prk_we_target = prk_we_from_stalemate }
+		add_to_variable = { prk_we_target = prk_we_from_casualties }
+		add_to_variable = { prk_we_target = prk_we_from_occupation }
+		add_to_variable = { prk_we_target = prk_we_from_economy }
+		add_to_variable = { prk_we_target = prk_we_from_stability }
+		add_to_variable = { prk_we_target = prk_we_from_ws }
+		clamp_variable = { var = prk_we_target min = 0 max = 100 }
+
+		# Proportional convergence (35% of gap per week, clamped +/-8) so different targets diverge from Week 1
+		set_temp_variable = { we_diff = prk_we_target }
+		subtract_from_temp_variable = { we_diff = prk_war_exhaustion }
+		multiply_temp_variable = { we_diff = 0.35 }
+		clamp_temp_variable = { var = we_diff min = -8 max = 8 }
+		add_to_variable = { prk_war_exhaustion = we_diff }
+		clamp_variable = { var = prk_war_exhaustion min = 0 max = 100 }
+
+		prk_we_update_modifiers = yes
+	}
+}

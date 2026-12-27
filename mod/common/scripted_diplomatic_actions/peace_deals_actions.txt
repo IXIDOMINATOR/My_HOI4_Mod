@@ -1,0 +1,36 @@
+# ==============================================================================
+# Native Diplomatic Action — Open Peace Negotiations Window
+# Note: In scripted_diplomatic_actions, ROOT = initiator (player), THIS = target!
+# ==============================================================================
+
+scripted_diplomatic_actions = {
+	prk_negotiate_peace_action = {
+		allowed = {
+			always = yes
+		}
+		visible = {
+			has_war_with = ROOT
+		}
+		selectable = {
+			has_war_with = ROOT
+		}
+		requires_acceptance = no
+		show_acceptance_on_action_button = no
+		cost = 0
+		command_power = 0
+		icon = 1
+
+		complete_effect = {
+			ROOT = {
+				set_variable = { prk_pd_target = PREV.id }
+				prk_pd_populate_states = yes
+				prk_pd_reset_draft = yes
+				set_country_flag = prk_peace_deal_open
+			}
+		}
+
+		ai_desire = {
+			base = 0
+		}
+	}
+}

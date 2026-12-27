@@ -1,11 +1,11 @@
 ---
 name: hoi4-balance-simulation
-description: Build and run fast discrete-time Python Monte Carlo simulations and HOI4 on_weekly telemetry logs to tune focus trees, decisions, political power, command power, and Roshen economy balance.
+description: Build and run fast discrete-time Python Monte Carlo simulations, Red-Team adversarial exploit auditors, and HOI4 on_weekly telemetry logs to tune focus trees, decisions, Peace Deals, political power, command power, and Roshen economy balance.
 ---
 
-# HOI4 Balance Simulation — Workspace Skill
+# HOI4 Balance Simulation & Adversarial Auditing — Workspace Skill
 
-Use this skill when designing, auditing, or tuning the balance of national focuses, crisis decisions, mission timers, political power (`PP`), command power (`CP`), and Roshen Chocolate Economy for any country in **My HOI4 Mod (Prykarpattia)**.
+Use this skill when designing, auditing, or tuning the balance of national focuses, crisis decisions, shared systems (Peace Deals, Railways, Drones/NRK, Roshen economy), mission timers, political power (`PP`), and command power (`CP`) in **My HOI4 Mod (Prykarpattia)**.
 
 ## 1. Discrete-Time Python Simulation (`tools/simulate_*.py`)
 
@@ -24,17 +24,41 @@ Always ground simulations in real mod files rather than hardcoded estimates:
 
 ### Reference Implementation
 - `tools/simulate_hls_crisis.py` — 200-run Monte Carlo simulator for the Holoskiv (`HLS`) separatism crisis across `ai_default`, `player_force`, `player_compromise`, and `player_mixed` strategies.
-- When updating mission timeouts, decision costs, or Roshen formulas in `mod/`, keep the corresponding simulator in sync and re-run it to verify:
-  - No unintended `PP` or `CP` deadlocks;
-  - Expected distribution of outcomes (e.g., peace/autonomy tiers vs. wars);
-  - Reasonable Roshen budget trajectory without accidental permanent deficit.
+- When updating mission timeouts, decision costs, or Roshen formulas in `mod/`, keep the corresponding simulator in sync and re-run it to verify no `PP`/`CP` deadlocks, healthy outcome distributions, and sustainable Roshen trajectories.
 
-## 2. In-Engine Telemetry (`on_weekly` + `game.log`)
+---
+
+## 2. 5-Layer Red-Team Adversarial Balance & Fuzzing Methodology (`tools/audit_*.py`)
+
+Never ship a complex interactive, diplomatic, or economic mechanic to in-game testing without passing a **5-layer automated audit**:
+
+1. **Layer 1 — Static Clausewitz Pitfall Scanner:** Scans mod scripts & `.yml` files for silent-zero `var:<var>.<field>` chains, invalid `country = var:...` tokens, forbidden `>=`/`<=` in `check_variable`, missing UTF-8 BOM, and missing uppercase diplomatic `_TITLE` keys.
+2. **Layer 2 — Real Mod Map Baseline Loader:** Parses actual state counts, populations, factories, and starting OOB divisions directly from `mod/history/` (never rely solely on toy numbers).
+3. **Layer 3 — Named Geopolitical, Exploit & Edge-Case Suite (30+ deterministic tests):** Enforces Conservation Laws (*Solvency*, *Non-Fungibility*, *Opening Inertia*, *Existential Resolve / "Ethiopia"*), low-VP occupation behavior, and realistic regional matchups.
+4. **Layer 4 — Randomized Adversarial Red-Team Fuzzer (500+ runs):** Randomly pairs real Prykarpattia nations and attempts greedy/malicious exploits (Day-0 land theft, debt bribery, sweetener spam, capital/vassal extortion) — must achieve **0 exploits**.
+5. **Layer 5 — Discrete-Time Monte Carlo Timeline Simulator (200+ runs):** Simulates multi-month trajectories (stalemates, offensives, attrition, existential defense) and asserts healthy statistical pacing bounds (median resolution week, resistance rate, zero deadlocks).
+
+- **Canonical reference:** `tools/audit_peace_deals.py` (735+ total checks across all 5 layers, running in `<0.2s`). Keep `tools/audit_*.py` synced 1-to-1 whenever tuning constants in `mod/common/scripted_effects/`.
+- **Engine gate:** Always finish with `python3 tools/validate_mod.py` (`0` errors) and check `logs/error.log` after launch.
+
+---
+
+## 3. HOI4 `1.20.*` Diplomatic & Scripted GUI Pitfalls (Verified)
+- **`scripted_diplomatic_actions` Scope:** `ROOT` is the **initiator (player)** and `THIS` is the **target country** — **NOT `FROM`**. Always check `has_war_with = ROOT` in `visible`/`selectable`, and store `PREV.id` inside `ROOT = { ... }` in `complete_effect`.
+- **Diplomatic Action Localisation Case:** HOI4 resolves diplomatic action button titles using **UPPERCASE** `<ACTION_KEY>_TITLE` and `<ACTION_KEY>_ACTION_DESC` (e.g. `PRK_NEGOTIATE_PEACE_ACTION_TITLE`).
+- **`diplomatic_relation` Target Syntax:** `diplomatic_relation = { country = var:... }` fails to parse (`Malformed token`). Always scope into `var:target = { diplomatic_relation = { country = ROOT relation = non_aggression_pact active = yes } }`.
+- **Floating-Point Drift Variables:** Do not `round_variable` an equilibrium-drift accumulator (like `prk_war_exhaustion`) on every tick or sub-0.5 weekly changes will stall; format integers in localisation via `[?var|0]` instead.
+- **Chained `var:target.variable` Silent-Zero Pitfall:** Reading `var:prk_pd_target.surrender_progress` or `[?prk_pd_target.prk_war_exhaustion]` directly on the RHS or in localisation silently evaluates to `0` without logging an error in `error.log`. Always scope into `var:prk_pd_target = { set_temp_variable = { t_x = some_var } }` and copy `t_x` onto `ROOT` display variables.
+- **Low-VP Map Occupation:** Many Prykarpattia field/forest states have `0` Victory Points, so vanilla `surrender_progress` underreports territorial losses; always use `max(surrender_progress, occupied_states_ratio * 0.85)` for War Exhaustion and Peace Acceptance.
+
+---
+
+## 4. In-Engine Telemetry (`on_weekly` + `game.log`)
 
 When verifying tactical AI behavior, peace conferences, or war outcomes in the actual HOI4 engine:
 1. Add a temporary `on_weekly` effect logging key variables to `logs/game.log`:
    ```pdx
    log = "[GetDateText] [Root.GetTag] PP:[?political_power] CP:[?command_power] STAB:[?stability] ROSHEN:[?roshen_chocolates] DIVS:[?num_divisions]"
    ```
-2. Run HOI4 in observer/hands-off mode (`-debug -crash_data_log`) and parse `logs/game.log` to compare real engine behavior against the Python model.
+2. Run HOI4 (`-debug -crash_data_log`, never `-hands_off`) and parse `logs/game.log` to compare real engine behavior against the Python model.
 3. Remove temporary `log = ...` hooks before committing.

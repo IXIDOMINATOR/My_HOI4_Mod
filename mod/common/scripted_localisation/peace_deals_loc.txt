@@ -1,0 +1,163 @@
+# ==============================================================================
+# Peace Deals — Dynamic Scripted Localisation
+# ==============================================================================
+
+defined_text = {
+	name = GetPDStateBadge
+	text = {
+		trigger = { is_capital = yes }
+		localization_key = PRK_PD_BADGE_CAP
+	}
+	text = {
+		trigger = { is_controlled_by = ROOT }
+		localization_key = PRK_PD_BADGE_OCC
+	}
+	text = {
+		trigger = {
+			OR = {
+				is_core_of = ROOT
+				is_claimed_by = ROOT
+			}
+		}
+		localization_key = PRK_PD_BADGE_CLAIM
+	}
+	text = {
+		localization_key = PRK_PD_BADGE_NONE
+	}
+}
+
+defined_text = {
+	name = GetPDDemandBtnText
+	text = {
+		trigger = { is_in_array = { ROOT.prk_pd_demand_states = THIS.id } }
+		localization_key = PRK_PD_BTN_TAKE_ON
+	}
+	text = {
+		localization_key = PRK_PD_BTN_TAKE_OFF
+	}
+}
+
+defined_text = {
+	name = GetPDDmzBtnText
+	text = {
+		trigger = { is_in_array = { ROOT.prk_pd_dmz_states = THIS.id } }
+		localization_key = PRK_PD_BTN_DMZ_ON
+	}
+	text = {
+		localization_key = PRK_PD_BTN_DMZ_OFF
+	}
+}
+
+defined_text = {
+	name = GetPDResBtnText
+	text = {
+		trigger = { is_in_array = { ROOT.prk_pd_res_states = THIS.id } }
+		localization_key = PRK_PD_BTN_RES_ON
+	}
+	text = {
+		localization_key = PRK_PD_BTN_RES_OFF
+	}
+}
+
+defined_text = {
+	name = GetPDOfferBtnText
+	text = {
+		trigger = { is_in_array = { ROOT.prk_pd_offer_states = THIS.id } }
+		localization_key = PRK_PD_BTN_OFFER_ON
+	}
+	text = {
+		localization_key = PRK_PD_BTN_OFFER_OFF
+	}
+}
+
+defined_text = {
+	name = GetPDDisarmText
+	text = {
+		trigger = { check_variable = { var = prk_pd_disarm value = 1 compare = equals } }
+		localization_key = PRK_PD_CLAUSE_ENEMY
+	}
+	text = {
+		trigger = { check_variable = { var = prk_pd_disarm value = -1 compare = equals } }
+		localization_key = PRK_PD_CLAUSE_US
+	}
+	text = {
+		localization_key = PRK_PD_CLAUSE_OFF
+	}
+}
+
+defined_text = {
+	name = GetPDIndRepText
+	text = {
+		trigger = { check_variable = { var = prk_pd_ind_rep value = 1 compare = equals } }
+		localization_key = PRK_PD_CLAUSE_ENEMY
+	}
+	text = {
+		trigger = { check_variable = { var = prk_pd_ind_rep value = -1 compare = equals } }
+		localization_key = PRK_PD_CLAUSE_US
+	}
+	text = {
+		localization_key = PRK_PD_CLAUSE_OFF
+	}
+}
+
+defined_text = {
+	name = GetPDIdeologyText
+	text = {
+		trigger = { check_variable = { var = prk_pd_ideology value = 1 compare = equals } }
+		localization_key = PRK_PD_CLAUSE_ON
+	}
+	text = {
+		localization_key = PRK_PD_CLAUSE_OFF
+	}
+}
+
+defined_text = {
+	name = GetPDVassalText
+	text = {
+		trigger = { check_variable = { var = prk_pd_vassal value = 1 compare = equals } }
+		localization_key = PRK_PD_CLAUSE_ON
+	}
+	text = {
+		localization_key = PRK_PD_CLAUSE_OFF
+	}
+}
+
+defined_text = {
+	name = GetPDAcceptLabel
+	text = {
+		trigger = { check_variable = { var = prk_pd_solvent value = 0 compare = equals } }
+		localization_key = PRK_PD_INSOLVENT
+	}
+	text = {
+		trigger = { check_variable = { var = prk_pd_acceptance value = 0 compare = greater_than_or_equals } }
+		localization_key = PRK_PD_WILL_ACCEPT
+	}
+	text = {
+		localization_key = PRK_PD_WILL_REFUSE
+	}
+}
+
+defined_text = {
+	name = GetPDMapPrimaryText
+	text = {
+		trigger = {
+			is_owned_by = var:ROOT.prk_pd_target
+			is_in_array = { ROOT.prk_pd_demand_states = THIS.id }
+		}
+		localization_key = PRK_PD_MAP_DEMAND_ON
+	}
+	text = {
+		trigger = { is_owned_by = var:ROOT.prk_pd_target }
+		localization_key = PRK_PD_MAP_DEMAND_OFF
+	}
+	text = {
+		trigger = {
+			is_owned_by = ROOT
+			is_in_array = { ROOT.prk_pd_offer_states = THIS.id }
+		}
+		localization_key = PRK_PD_MAP_OFFER_ON
+	}
+	text = {
+		localization_key = PRK_PD_MAP_OFFER_OFF
+	}
+}

@@ -1,0 +1,944 @@
+# ==============================================================================
+# Peace Deals — Auto-Balanced Core Negotiation Engine & AI Diplomacy
+# Formula synced 1-to-1 with tools/audit_peace_deals.py (11/11 Red-Team suite)
+# ==============================================================================
+
+# Called on ROOT with var:prk_pd_target already set
+prk_pd_reset_draft = {
+	clear_array = prk_pd_demand_states
+	clear_array = prk_pd_offer_states
+	clear_array = prk_pd_dmz_states
+	clear_array = prk_pd_res_states
+	set_variable = { prk_pd_roshen_once = 0 }
+	set_variable = { prk_pd_roshen_weekly = 0 }
+	set_variable = { prk_pd_disarm = 0 }
+	set_variable = { prk_pd_ind_rep = 0 }
+	set_variable = { prk_pd_vassal = 0 }
+	set_variable = { prk_pd_ideology = 0 }
+	prk_pd_recalculate = yes
+}
+
+# Populate candidate state lists & calculate per-state dynamic costs
+prk_pd_populate_states = {
+	clear_array = prk_pd_enemy_states
+	clear_array = prk_pd_our_states
+	var:prk_pd_target = {
+		every_owned_state = {
+			set_variable = { prk_pd_state_cost = 14 }
+			set_temp_variable = { pop_bonus = state_population_k }
+			multiply_temp_variable = { pop_bonus = 1.5 }
+			clamp_temp_variable = { var = pop_bonus min = 0 max = 18 }
+			add_to_variable = { prk_pd_state_cost = pop_bonus }
+
+			set_temp_variable = { civ_bonus = building_level@industrial_complex }
+			multiply_temp_variable = { civ_bonus = 7 }
+			add_to_variable = { prk_pd_state_cost = civ_bonus }
+
+			set_temp_variable = { mil_bonus = building_level@arms_factory }
+			multiply_temp_variable = { mil_bonus = 9 }
+			add_to_variable = { prk_pd_state_cost = mil_bonus }
+
+			if = {
+				limit = { is_capital = yes }
+				multiply_variable = { prk_pd_state_cost = 3.5 }
+			}
+			if = {
+				limit = { is_controlled_by = ROOT }
+				multiply_variable = { prk_pd_state_cost = 0.65 }
+			}
+			else = {
+				multiply_variable = { prk_pd_state_cost = 2.0 }
+			}
+			if = {
+				limit = {
+					OR = {
+						is_core_of = ROOT
+						is_claimed_by = ROOT
+					}
+				}
+				multiply_variable = { prk_pd_state_cost = 0.8 }
+			}
+			if = {
+				limit = { NOT = { is_core_of = PREV } }
+				multiply_variable = { prk_pd_state_cost = 0.7 }
+			}
+			round_variable = prk_pd_state_cost
+			clamp_variable = { var = prk_pd_state_cost min = 8 max = 260 }
+
+			add_to_array = { ROOT.prk_pd_enemy_states = THIS.id }
+		}
+	}
+	every_owned_state = {
+		set_variable = { prk_pd_state_cost = 10 }
+		set_temp_variable = { pop_bonus = state_population_k }
+		multiply_temp_variable = { pop_bonus = 1.2 }
+		clamp_temp_variable = { var = pop_bonus min = 0 max = 15 }
+		add_to_variable = { prk_pd_state_cost = pop_bonus }
+
+		set_temp_variable = { civ_bonus = building_level@industrial_complex }
+		multiply_temp_variable = { civ_bonus = 6 }
+		add_to_variable = { prk_pd_state_cost = civ_bonus }
+
+		set_temp_variable = { mil_bonus = building_level@arms_factory }
+		multiply_temp_variable = { mil_bonus = 8 }
+		add_to_variable = { prk_pd_state_cost = mil_bonus }
+
+		if = {
+			limit = { is_capital = yes }
+			multiply_variable = { prk_pd_state_cost = 2.5 }
+		}
+		if = {
+			limit = { is_controlled_by = var:ROOT.prk_pd_target }
+			multiply_variable = { prk_pd_state_cost = 1.2 }
+		}
+		round_variable = prk_pd_state_cost
+		clamp_variable = { var = prk_pd_state_cost min = 6 max = 180 }
+
+		add_to_array = { ROOT.prk_pd_our_states = THIS.id }
+	}
+}
+
+# Recalculate total deal cost, solvency, existential resolve, and acceptance score
+prk_pd_recalculate = {
+	# --- -1. Snapshot opponent variables cleanly via scope (avoids silent 0 on var:X.Y) ---
+	set_temp_variable = { t_en_we = 0 }
+	set_temp_variable = { t_en_we_target = 0 }
+	set_temp_variable = { t_en_war_wks = 0 }
+	set_temp_variable = { t_en_stale_wks = 0 }
+	set_temp_variable = { t_en_we_dur = 0 }
+	set_temp_variable = { t_en_we_stale = 0 }
+	set_temp_variable = { t_en_we_cas = 0 }
+	set_temp_variable = { t_en_we_occ = 0 }
+	set_temp_variable = { t_en_we_eco = 0 }
+	set_temp_variable = { t_en_we_stab = 0 }
+	set_temp_variable = { t_en_we_ws = 0 }
+	set_temp_variable = { t_en_surr = 0 }
+	set_temp_variable = { t_en_ws = 0.5 }
+	set_temp_variable = { t_en_divs = 1 }
+	set_temp_variable = { t_en_op = 0 }
+	set_temp_variable = { t_en_own_cnt = 0 }
+	set_temp_variable = { t_en_occ_by_us = 0 }
+	set_temp_variable = { t_en_occ_by_others = 0 }
+	set_temp_variable = { t_en_war_enemies = 0 }
+
+	var:prk_pd_target = {
+		set_temp_variable = { t_en_we = prk_war_exhaustion }
+		set_temp_variable = { t_en_we_target = prk_we_target }
+		set_temp_variable = { t_en_war_wks = prk_war_weeks }
+		set_temp_variable = { t_en_stale_wks = prk_stalemate_weeks }
+		set_temp_variable = { t_en_we_dur = prk_we_from_duration }
+		set_temp_variable = { t_en_we_stale = prk_we_from_stalemate }
+		set_temp_variable = { t_en_we_cas = prk_we_from_casualties }
+		set_temp_variable = { t_en_we_occ = prk_we_from_occupation }
+		set_temp_variable = { t_en_we_eco = prk_we_from_economy }
+		set_temp_variable = { t_en_we_stab = prk_we_from_stability }
+		set_temp_variable = { t_en_we_ws = prk_we_from_ws }
+		set_temp_variable = { t_en_surr = surrender_progress }
+		set_temp_variable = { t_en_ws = has_war_support }
+		set_temp_variable = { t_en_divs = num_divisions }
+		set_temp_variable = { t_en_op = opinion@ROOT }
+		every_enemy_country = {
+			add_to_temp_variable = { t_en_war_enemies = 1 }
+		}
+		every_owned_state = {
+			add_to_temp_variable = { t_en_own_cnt = 1 }
+			if = {
+				limit = { is_controlled_by = ROOT }
+				add_to_temp_variable = { t_en_occ_by_us = 1 }
+			}
+			else_if = {
+				limit = { NOT = { is_controlled_by = PREV } }
+				add_to_temp_variable = { t_en_occ_by_others = 1 }
+			}
+		}
+	}
+
+	# Bilateral vs Multi-Front occupation ratios
+	if = {
+		limit = { check_variable = { var = t_en_own_cnt value = 1 compare = less_than } }
+		set_temp_variable = { t_en_own_cnt = 1 }
+	}
+	set_temp_variable = { t_en_bilat_occ = t_en_occ_by_us }
+	divide_temp_variable = { t_en_bilat_occ = t_en_own_cnt }
+	multiply_temp_variable = { t_en_bilat_occ = 0.90 }
+
+	set_temp_variable = { t_en_other_occ = t_en_occ_by_others }
+	divide_temp_variable = { t_en_other_occ = t_en_own_cnt }
+	multiply_temp_variable = { t_en_other_occ = 0.85 }
+
+	# Total effective collapse (for existential resolve erosion)
+	set_temp_variable = { t_en_total_occ = t_en_occ_by_us }
+	add_to_temp_variable = { t_en_total_occ = t_en_occ_by_others }
+	divide_temp_variable = { t_en_total_occ = t_en_own_cnt }
+	multiply_temp_variable = { t_en_total_occ = 0.85 }
+	if = {
+		limit = { check_variable = { var = t_en_total_occ value = t_en_surr compare = greater_than } }
+		set_temp_variable = { t_en_surr = t_en_total_occ }
+	}
+
+	# Our multi-front enemy count & occupation by this specific enemy
+	set_temp_variable = { t_our_war_enemies = 0 }
+	every_enemy_country = {
+		add_to_temp_variable = { t_our_war_enemies = 1 }
+	}
+	set_temp_variable = { t_our_own_cnt = 0 }
+	set_temp_variable = { t_our_occ_by_them = 0 }
+	every_owned_state = {
+		add_to_temp_variable = { t_our_own_cnt = 1 }
+		if = {
+			limit = { is_controlled_by = var:ROOT.prk_pd_target }
+			add_to_temp_variable = { t_our_occ_by_them = 1 }
+		}
+	}
+	if = {
+		limit = { check_variable = { var = t_our_own_cnt value = 1 compare = less_than } }
+		set_temp_variable = { t_our_own_cnt = 1 }
+	}
+	set_temp_variable = { t_our_bilat_occ = t_our_occ_by_them }
+	divide_temp_variable = { t_our_bilat_occ = t_our_own_cnt }
+	multiply_temp_variable = { t_our_bilat_occ = 0.90 }
+	set_temp_variable = { t_our_surr = surrender_progress }
+	if = {
+		limit = { check_variable = { var = t_our_bilat_occ value = t_our_surr compare = greater_than } }
+		set_temp_variable = { t_our_surr = t_our_bilat_occ }
+	}
+
+	# Store display copies on ROOT for GUI & hover tooltips
+	set_variable = { prk_pd_t_we = t_en_we }
+	set_variable = { prk_pd_t_we_target = t_en_we_target }
+	set_variable = { prk_pd_t_war_wks = t_en_war_wks }
+	set_variable = { prk_pd_t_stale_wks = t_en_stale_wks }
+	set_variable = { prk_pd_t_we_dur = t_en_we_dur }
+	set_variable = { prk_pd_t_we_stale = t_en_we_stale }
+	set_variable = { prk_pd_t_we_cas = t_en_we_cas }
+	set_variable = { prk_pd_t_we_occ = t_en_we_occ }
+	set_variable = { prk_pd_t_we_eco = t_en_we_eco }
+	set_variable = { prk_pd_t_we_stab = t_en_we_stab }
+	set_variable = { prk_pd_t_we_ws = t_en_we_ws }
+
+	# --- 0. Solvency Law (cannot offer Roshen you do not have!) ---
+	set_variable = { prk_pd_solvent = 1 }
+	if = {
+		limit = {
+			check_variable = { var = prk_pd_roshen_once value = 0 compare = less_than }
+		}
+		set_temp_variable = { need_roshen = prk_pd_roshen_once }
+		multiply_temp_variable = { need_roshen = -1 }
+		if = {
+			limit = {
+				check_variable = { var = roshen_chocolates value = need_roshen compare = less_than }
+			}
+			set_variable = { prk_pd_solvent = 0 }
+		}
+	}
+	if = {
+		limit = {
+			check_variable = { var = prk_pd_roshen_weekly value = 0 compare = less_than }
+			OR = {
+				has_country_flag = roshen_deficit_active
+				check_variable = { var = roshen_chocolates value = 25 compare = less_than }
+			}
+		}
+		set_variable = { prk_pd_solvent = 0 }
+	}
+
+	# --- 1. Demands Cost (strictly separated from non-territorial sweeteners) ---
+	set_temp_variable = { demands_cost = 0 }
+	set_temp_variable = { unoccupied_demanded = 0 }
+	set_temp_variable = { demanding_capital = 0 }
+	set_temp_variable = { homeland_core_pen = 0 }
+
+	for_each_scope_loop = {
+		array = prk_pd_demand_states
+		add_to_temp_variable = { demands_cost = prk_pd_state_cost }
+		if = {
+			limit = { NOT = { is_controlled_by = ROOT } }
+			add_to_temp_variable = { unoccupied_demanded = 1 }
+		}
+		if = {
+			limit = { is_capital = yes }
+			set_temp_variable = { demanding_capital = 1 }
+		}
+		# Homeland Core Defense: metropole strongly resists ceding its own national cores
+		# that are NOT cores of the proposer (e.g. separatists trying to annex core Holoskiv)
+		if = {
+			limit = {
+				is_core_of = var:ROOT.prk_pd_target
+				NOT = { is_core_of = ROOT }
+			}
+			if = {
+				limit = { is_controlled_by = ROOT }
+				add_to_temp_variable = { homeland_core_pen = 16 }
+			}
+			else = {
+				add_to_temp_variable = { homeland_core_pen = 26 }
+			}
+		}
+	}
+
+	set_temp_variable = { dmz_cost = prk_pd_dmz_states^num }
+	multiply_temp_variable = { dmz_cost = 8 }
+	add_to_temp_variable = { demands_cost = dmz_cost }
+
+	set_temp_variable = { res_cost = prk_pd_res_states^num }
+	multiply_temp_variable = { res_cost = 10 }
+	add_to_temp_variable = { demands_cost = res_cost }
+
+	if = {
+		limit = { check_variable = { var = prk_pd_roshen_once value = 0 compare = greater_than } }
+		set_temp_variable = { r_once_cost = prk_pd_roshen_once }
+		multiply_temp_variable = { r_once_cost = 0.12 }
+		add_to_temp_variable = { demands_cost = r_once_cost }
+	}
+	if = {
+		limit = { check_variable = { var = prk_pd_roshen_weekly value = 0 compare = greater_than } }
+		set_temp_variable = { r_week_cost = prk_pd_roshen_weekly }
+		multiply_temp_variable = { r_week_cost = 2.5 }
+		add_to_temp_variable = { demands_cost = r_week_cost }
+	}
+	if = {
+		limit = { check_variable = { var = prk_pd_disarm value = 1 compare = equals } }
+		add_to_temp_variable = { demands_cost = 28 }
+	}
+	if = {
+		limit = { check_variable = { var = prk_pd_ind_rep value = 1 compare = equals } }
+		add_to_temp_variable = { demands_cost = 22 }
+	}
+	if = {
+		limit = { check_variable = { var = prk_pd_ideology value = 1 compare = equals } }
+		add_to_temp_variable = { demands_cost = 55 }
+	}
+	if = {
+		limit = { check_variable = { var = prk_pd_vassal value = 1 compare = equals } }
+		set_temp_variable = { vas_cost = prk_pd_enemy_states^num }
+		multiply_temp_variable = { vas_cost = 4 }
+		add_to_temp_variable = { vas_cost = 95 }
+		add_to_temp_variable = { demands_cost = vas_cost }
+	}
+
+	# --- 2. Concessions (Land Swaps + Capped Economic Sweeteners) ---
+	set_temp_variable = { land_offers = 0 }
+	for_each_scope_loop = {
+		array = prk_pd_offer_states
+		set_temp_variable = { offer_val = prk_pd_state_cost }
+		multiply_temp_variable = { offer_val = 0.75 }
+		add_to_temp_variable = { land_offers = offer_val }
+	}
+
+	set_temp_variable = { econ_sweetener = 0 }
+	if = {
+		limit = { check_variable = { var = prk_pd_roshen_once value = 0 compare = less_than } }
+		set_temp_variable = { r_off = prk_pd_roshen_once }
+		multiply_temp_variable = { r_off = -0.08 }
+		add_to_temp_variable = { econ_sweetener = r_off }
+	}
+	if = {
+		limit = { check_variable = { var = prk_pd_roshen_weekly value = 0 compare = less_than } }
+		set_temp_variable = { rw_off = prk_pd_roshen_weekly }
+		multiply_temp_variable = { rw_off = -1.5 }
+		add_to_temp_variable = { econ_sweetener = rw_off }
+	}
+	if = {
+		limit = { check_variable = { var = prk_pd_disarm value = -1 compare = equals } }
+		add_to_temp_variable = { econ_sweetener = 14 }
+	}
+	if = {
+		limit = { check_variable = { var = prk_pd_ind_rep value = -1 compare = equals } }
+		add_to_temp_variable = { econ_sweetener = 12 }
+	}
+
+	# Non-Fungibility Cap: money/1-yr debuffs capped at +10 if taking enemy land, +22 otherwise
+	if = {
+		limit = { check_variable = { var = prk_pd_demand_states^num value = 1 compare = greater_than_or_equals } }
+		clamp_temp_variable = { var = econ_sweetener min = 0 max = 10 }
+	}
+	else = {
+		clamp_temp_variable = { var = econ_sweetener min = 0 max = 22 }
+	}
+
+	set_variable = { prk_pd_deal_cost = demands_cost }
+	subtract_from_variable = { prk_pd_deal_cost = land_offers }
+	subtract_from_variable = { prk_pd_deal_cost = econ_sweetener }
+	round_variable = prk_pd_deal_cost
+
+	# --- 3. War Opening Inertia: uses MIN(our_war_wks, en_war_wks) so a fresh newcomer cannot exploit an exhausted target on Day 0! ---
+	set_temp_variable = { war_wks = prk_war_weeks }
+	if = {
+		limit = {
+			check_variable = { var = t_en_war_wks value = war_wks compare = less_than }
+		}
+		set_temp_variable = { war_wks = t_en_war_wks }
+	}
+	set_variable = { prk_pd_acc_freshness = 12 }
+	subtract_from_variable = { prk_pd_acc_freshness = war_wks }
+	multiply_variable = { prk_pd_acc_freshness = -3.75 }
+	clamp_variable = { var = prk_pd_acc_freshness min = -45 max = 0 }
+	round_variable = prk_pd_acc_freshness
+
+	# --- 4. Unoccupied Territory Reluctance (-30 per unoccupied state; 0.4x if collapsing >60%) ---
+	set_variable = { prk_pd_acc_unocc = unoccupied_demanded }
+	multiply_variable = { prk_pd_acc_unocc = -30 }
+	if = {
+		limit = {
+			check_variable = { var = t_en_surr value = 0.6 compare = greater_than_or_equals }
+		}
+		multiply_variable = { prk_pd_acc_unocc = 0.4 }
+	}
+	round_variable = prk_pd_acc_unocc
+
+	# --- 4b. Homeland Core Defense (Metropole refuses to give up its own national cores unless collapsing >65%) ---
+	set_variable = { prk_pd_acc_homeland = homeland_core_pen }
+	if = {
+		limit = { check_variable = { var = prk_pd_acc_homeland value = 0 compare = greater_than } }
+		if = {
+			limit = { check_variable = { var = t_en_own_cnt value = 15 compare = greater_than_or_equals } }
+			multiply_variable = { prk_pd_acc_homeland = 1.25 }
+		}
+		if = {
+			limit = { check_variable = { var = t_en_surr value = 0.65 compare = greater_than_or_equals } }
+			multiply_variable = { prk_pd_acc_homeland = 0.35 }
+		}
+		multiply_variable = { prk_pd_acc_homeland = -1 }
+		round_variable = prk_pd_acc_homeland
+	}
+
+	# --- 5. Existential Resolve ("Ethiopia" Factor) ---
+	set_temp_variable = { en_total = prk_pd_enemy_states^num }
+	if = {
+		limit = { check_variable = { var = en_total value = 1 compare = less_than } }
+		set_temp_variable = { en_total = 1 }
+	}
+	set_temp_variable = { dem_ratio = prk_pd_demand_states^num }
+	divide_temp_variable = { dem_ratio = en_total }
+
+	set_variable = { prk_pd_acc_existential = 0 }
+	if = {
+		limit = { check_variable = { var = demanding_capital value = 1 compare = equals } }
+		add_to_variable = { prk_pd_acc_existential = 75 }
+	}
+	if = {
+		limit = { check_variable = { var = prk_pd_vassal value = 1 compare = equals } }
+		add_to_variable = { prk_pd_acc_existential = 90 }
+	}
+	if = {
+		limit = { check_variable = { var = prk_pd_ideology value = 1 compare = equals } }
+		add_to_variable = { prk_pd_acc_existential = 35 }
+	}
+	if = {
+		limit = { check_variable = { var = dem_ratio value = 0.35 compare = greater_than_or_equals } }
+		set_temp_variable = { ratio_pen = dem_ratio }
+		subtract_from_temp_variable = { ratio_pen = 0.30 }
+		multiply_temp_variable = { ratio_pen = 140 }
+		add_to_variable = { prk_pd_acc_existential = ratio_pen }
+	}
+	if = {
+		limit = { check_variable = { var = prk_pd_acc_existential value = 0 compare = greater_than } }
+		# War support stiffens existential resolve (0.75x..1.5x)
+		set_temp_variable = { ws_mult = t_en_ws }
+		multiply_temp_variable = { ws_mult = 0.75 }
+		add_to_temp_variable = { ws_mult = 0.75 }
+		multiply_variable = { prk_pd_acc_existential = ws_mult }
+
+		# Severe collapse (>50% effective occupation/surrender) erodes resolve up to 75%
+		set_temp_variable = { collapse = t_en_surr }
+		subtract_from_temp_variable = { collapse = 0.50 }
+		multiply_temp_variable = { collapse = 1.6 }
+		clamp_temp_variable = { var = collapse min = 0 max = 0.75 }
+		set_temp_variable = { remain_mult = 1 }
+		subtract_from_temp_variable = { remain_mult = collapse }
+		multiply_variable = { prk_pd_acc_existential = remain_mult }
+
+		multiply_variable = { prk_pd_acc_existential = -1 }
+		round_variable = prk_pd_acc_existential
+	}
+
+	# --- 6. Dynamic War Situation Factors ---
+	set_variable = { prk_pd_acc_base = -15 }
+
+	# War Exhaustion balance
+	set_variable = { prk_pd_acc_we = t_en_we }
+	multiply_variable = { prk_pd_acc_we = 1.15 }
+	set_temp_variable = { our_we_drag = prk_war_exhaustion }
+	multiply_temp_variable = { our_we_drag = 0.45 }
+	subtract_from_variable = { prk_pd_acc_we = our_we_drag }
+	round_variable = prk_pd_acc_we
+
+	# Bilateral + Multi-Front Occupation Score
+	# Direct occupation by US counts full (+105); occupation by OTHER enemies gives indirect relief pressure (+35)
+	set_variable = { prk_pd_acc_surrender = t_en_bilat_occ }
+	multiply_variable = { prk_pd_acc_surrender = 105 }
+	set_temp_variable = { other_pressure = t_en_other_occ }
+	multiply_temp_variable = { other_pressure = 35 }
+	add_to_variable = { prk_pd_acc_surrender = other_pressure }
+	# If bilateral_occ is lower than vanilla surrender_progress when we are the only enemy, honor surrender_progress
+	if = {
+		limit = {
+			check_variable = { var = t_en_war_enemies value = 1 compare = less_than_or_equals }
+		}
+		set_temp_variable = { surr_direct = t_en_surr }
+		multiply_temp_variable = { surr_direct = 105 }
+		if = {
+			limit = { check_variable = { var = surr_direct value = prk_pd_acc_surrender compare = greater_than } }
+			set_variable = { prk_pd_acc_surrender = surr_direct }
+		}
+	}
+	set_temp_variable = { our_surr = t_our_surr }
+	multiply_temp_variable = { our_surr = 70 }
+	subtract_from_variable = { prk_pd_acc_surrender = our_surr }
+	round_variable = prk_pd_acc_surrender
+
+	# Stalemate willingness
+	set_variable = { prk_pd_acc_stalemate = t_en_stale_wks }
+	multiply_variable = { prk_pd_acc_stalemate = 1.5 }
+	clamp_variable = { var = prk_pd_acc_stalemate min = 0 max = 32 }
+	round_variable = prk_pd_acc_stalemate
+
+	# Multi-Front Combat-Proven Military Strength
+	# Splits each side's divisions across active fronts: eff_divs = divs / (1 + (enemies - 1) * 0.55)
+	set_temp_variable = { combat_proof = war_wks }
+	divide_temp_variable = { combat_proof = 8 }
+	set_temp_variable = { surr_proof = t_en_bilat_occ }
+	multiply_temp_variable = { surr_proof = 2 }
+	if = {
+		limit = { check_variable = { var = surr_proof value = combat_proof compare = greater_than } }
+		set_temp_variable = { combat_proof = surr_proof }
+	}
+	clamp_temp_variable = { var = combat_proof min = 0 max = 1 }
+
+	set_temp_variable = { our_front_div = t_our_war_enemies }
+	subtract_from_temp_variable = { our_front_div = 1 }
+	clamp_temp_variable = { var = our_front_div min = 0 max = 10 }
+	multiply_temp_variable = { our_front_div = 0.55 }
+	add_to_temp_variable = { our_front_div = 1 }
+	set_temp_variable = { our_divs = num_divisions }
+	divide_temp_variable = { our_divs = our_front_div }
+
+	set_temp_variable = { en_front_div = t_en_war_enemies }
+	subtract_from_temp_variable = { en_front_div = 1 }
+	clamp_temp_variable = { var = en_front_div min = 0 max = 10 }
+	multiply_temp_variable = { en_front_div = 0.55 }
+	add_to_temp_variable = { en_front_div = 1 }
+	set_temp_variable = { en_divs = t_en_divs }
+	divide_temp_variable = { en_divs = en_front_div }
+	if = {
+		limit = { check_variable = { var = en_divs value = 1 compare = less_than } }
+		set_temp_variable = { en_divs = 1 }
+	}
+	set_variable = { prk_pd_acc_strength = our_divs }
+	divide_variable = { prk_pd_acc_strength = en_divs }
+	subtract_from_variable = { prk_pd_acc_strength = 1 }
+	multiply_variable = { prk_pd_acc_strength = 16 }
+	clamp_variable = { var = prk_pd_acc_strength min = -20 max = 22 }
+	multiply_variable = { prk_pd_acc_strength = combat_proof }
+	round_variable = prk_pd_acc_strength
+
+	# Diplomatic relations
+	set_variable = { prk_pd_acc_opinion = t_en_op }
+	multiply_variable = { prk_pd_acc_opinion = 0.15 }
+	clamp_variable = { var = prk_pd_acc_opinion min = -15 max = 15 }
+	round_variable = prk_pd_acc_opinion
+
+	# Net treaty cost
+	set_variable = { prk_pd_acc_cost = prk_pd_deal_cost }
+	multiply_variable = { prk_pd_acc_cost = -1 }
+
+	# Total Acceptance Score
+	set_variable = { prk_pd_acceptance = prk_pd_acc_base }
+	add_to_variable = { prk_pd_acceptance = prk_pd_acc_freshness }
+	add_to_variable = { prk_pd_acceptance = prk_pd_acc_we }
+	add_to_variable = { prk_pd_acceptance = prk_pd_acc_surrender }
+	add_to_variable = { prk_pd_acceptance = prk_pd_acc_stalemate }
+	add_to_variable = { prk_pd_acceptance = prk_pd_acc_strength }
+	add_to_variable = { prk_pd_acceptance = prk_pd_acc_opinion }
+	add_to_variable = { prk_pd_acceptance = prk_pd_acc_unocc }
+	add_to_variable = { prk_pd_acceptance = prk_pd_acc_homeland }
+	add_to_variable = { prk_pd_acceptance = prk_pd_acc_existential }
+	add_to_variable = { prk_pd_acceptance = prk_pd_acc_cost }
+	round_variable = prk_pd_acceptance
+
+	if = {
+		limit = {
+			check_variable = { var = prk_pd_solvent value = 1 compare = equals }
+			check_variable = { var = prk_pd_acceptance value = 0 compare = greater_than_or_equals }
+		}
+		set_variable = { prk_pd_accept_frame = 2 }
+	}
+	else = {
+		set_variable = { prk_pd_accept_frame = 1 }
+	}
+}
+
+# Execute the agreed treaty between ROOT and var:prk_pd_target
+prk_pd_execute_treaty = {
+	# 1. Transfer demanded states to ROOT
+	for_each_scope_loop = {
+		array = prk_pd_demand_states
+		if = {
+			limit = { is_owned_by = var:ROOT.prk_pd_target }
+			transfer_state_to = ROOT
+		}
+	}
+
+	# 2. Transfer offered states to target
+	for_each_scope_loop = {
+		array = prk_pd_offer_states
+		if = {
+			limit = { is_owned_by = ROOT }
+			transfer_state_to = var:ROOT.prk_pd_target
+		}
+	}
+
+	# 3. Demilitarize selected enemy states for 52 weeks
+	for_each_scope_loop = {
+		array = prk_pd_dmz_states
+		if = {
+			limit = { is_owned_by = var:ROOT.prk_pd_target }
+			set_demilitarized_zone = yes
+			set_variable = { prk_dmz_weeks_left = 52 }
+			set_state_flag = prk_dmz_active
+		}
+	}
+
+	# 4. Grant resource rights on selected enemy states
+	for_each_scope_loop = {
+		array = prk_pd_res_states
+		if = {
+			limit = { is_owned_by = var:ROOT.prk_pd_target }
+			var:ROOT.prk_pd_target = {
+				give_resource_rights = {
+					receiver = ROOT
+					state = PREV
+				}
+			}
+		}
+	}
+
+	# 5. One-time Roshen transfer
+	if = {
+		limit = { check_variable = { var = prk_pd_roshen_once value = 0 compare = greater_than } }
+		set_temp_variable = { r_amt = prk_pd_roshen_once }
+		add_to_variable = { roshen_chocolates = r_amt }
+		var:prk_pd_target = {
+			subtract_from_variable = { roshen_chocolates = r_amt }
+		}
+	}
+	else_if = {
+		limit = { check_variable = { var = prk_pd_roshen_once value = 0 compare = less_than } }
+		set_temp_variable = { r_amt = prk_pd_roshen_once }
+		multiply_temp_variable = { r_amt = -1 }
+		subtract_from_variable = { roshen_chocolates = r_amt }
+		var:prk_pd_target = {
+			add_to_variable = { roshen_chocolates = r_amt }
+		}
+	}
+
+	# 6. Weekly Roshen reparations (52 weeks)
+	if = {
+		limit = { check_variable = { var = prk_pd_roshen_weekly value = 0 compare = greater_than } }
+		set_temp_variable = { rw_amt = prk_pd_roshen_weekly }
+		var:prk_pd_target = {
+			set_variable = { prk_rep_receiver = ROOT.id }
+			set_variable = { prk_rep_weekly_amount = rw_amt }
+			set_variable = { prk_rep_weeks_left = 52 }
+		}
+	}
+	else_if = {
+		limit = { check_variable = { var = prk_pd_roshen_weekly value = 0 compare = less_than } }
+		set_temp_variable = { rw_amt = prk_pd_roshen_weekly }
+		multiply_temp_variable = { rw_amt = -1 }
+		set_variable = { prk_rep_receiver = var:prk_pd_target.id }
+		set_variable = { prk_rep_weekly_amount = rw_amt }
+		set_variable = { prk_rep_weeks_left = 52 }
+	}
+
+	# 7. Disarmament (365 days)
+	if = {
+		limit = { check_variable = { var = prk_pd_disarm value = 1 compare = equals } }
+		var:prk_pd_target = {
+			add_timed_idea = { idea = prk_peace_disarmament_idea days = 365 }
+		}
+	}
+	else_if = {
+		limit = { check_variable = { var = prk_pd_disarm value = -1 compare = equals } }
+		add_timed_idea = { idea = prk_peace_disarmament_idea days = 365 }
+	}
+
+	# 8. Industrial Reparations (365 days)
+	if = {
+		limit = { check_variable = { var = prk_pd_ind_rep value = 1 compare = equals } }
+		add_timed_idea = { idea = prk_peace_industrial_rep_receiver days = 365 }
+		var:prk_pd_target = {
+			add_timed_idea = { idea = prk_peace_industrial_rep_payer days = 365 }
+		}
+	}
+	else_if = {
+		limit = { check_variable = { var = prk_pd_ind_rep value = -1 compare = equals } }
+		add_timed_idea = { idea = prk_peace_industrial_rep_payer days = 365 }
+		var:prk_pd_target = {
+			add_timed_idea = { idea = prk_peace_industrial_rep_receiver days = 365 }
+		}
+	}
+
+	# 9. End war & establish non-aggression pact
+	if = {
+		limit = { has_war_with = var:prk_pd_target }
+		white_peace = var:prk_pd_target
+	}
+	var:prk_pd_target = {
+		diplomatic_relation = {
+			country = ROOT
+			relation = non_aggression_pact
+			active = yes
+		}
+	}
+
+	# 10. Ideology change (after peace so war doesn't interfere)
+	if = {
+		limit = {
+			check_variable = { var = prk_pd_ideology value = 1 compare = equals }
+			var:prk_pd_target = { exists = yes }
+		}
+		if = {
+			limit = { has_government = democratic }
+			var:prk_pd_target = {
+				set_politics = { ruling_party = democratic elections_allowed = yes }
+				add_popularity = { ideology = democratic popularity = 0.25 }
+			}
+		}
+		else_if = {
+			limit = { has_government = communism }
+			var:prk_pd_target = {
+				set_politics = { ruling_party = communism elections_allowed = no }
+				add_popularity = { ideology = communism popularity = 0.25 }
+			}
+		}
+		else_if = {
+			limit = { has_government = fascism }
+			var:prk_pd_target = {
+				set_politics = { ruling_party = fascism elections_allowed = no }
+				add_popularity = { ideology = fascism popularity = 0.25 }
+			}
+		}
+		else = {
+			var:prk_pd_target = {
+				set_politics = { ruling_party = neutrality elections_allowed = no }
+				add_popularity = { ideology = neutrality popularity = 0.25 }
+			}
+		}
+	}
+
+	# 11. Vassalization (if opponent still exists)
+	if = {
+		limit = {
+			check_variable = { var = prk_pd_vassal value = 1 compare = equals }
+			var:prk_pd_target = {
+				exists = yes
+				is_subject = no
+			}
+		}
+		puppet = var:prk_pd_target
+	}
+
+	# Clean up UI state & sync HLS separatism crisis flags if applicable
+	set_variable = { prk_stalemate_weeks = 0 }
+	var:prk_pd_target = {
+		set_variable = { prk_stalemate_weeks = 0 }
+	}
+	if = {
+		limit = {
+			OR = {
+				tag = HLS
+				var:prk_pd_target = { tag = HLS }
+			}
+		}
+		HLS = {
+			if = { limit = { OR = { ROOT = { tag = MLD } var:ROOT.prk_pd_target = { tag = MLD } } } set_country_flag = HLS_mld_resolved set_country_flag = HLS_uprising_mld_done }
+			if = { limit = { OR = { ROOT = { tag = UHR } var:ROOT.prk_pd_target = { tag = UHR } } } set_country_flag = HLS_uhr_resolved set_country_flag = HLS_uprising_uhr_done }
+			if = { limit = { OR = { ROOT = { tag = LKH } var:ROOT.prk_pd_target = { tag = LKH } } } set_country_flag = HLS_lkh_resolved set_country_flag = HLS_uprising_lkh_done }
+			if = { limit = { OR = { ROOT = { tag = SKP } var:ROOT.prk_pd_target = { tag = SKP } } } set_country_flag = HLS_skp_resolved set_country_flag = HLS_uprising_skp_done }
+			if = { limit = { OR = { ROOT = { tag = SRA } var:ROOT.prk_pd_target = { tag = SRA } } } set_country_flag = HLS_sra_resolved set_country_flag = HLS_uprising_sra_done }
+			HLS_update_crisis_ui = yes
+		}
+	}
+	clr_country_flag = prk_peace_deal_open
+}
+
+# Weekly tick for active Roshen reparations
+prk_peace_reparations_weekly_tick = {
+	if = {
+		limit = {
+			check_variable = { var = prk_rep_weeks_left value = 1 compare = greater_than_or_equals }
+			check_variable = { var = prk_rep_weekly_amount value = 1 compare = greater_than_or_equals }
+		}
+		if = {
+			limit = {
+				var:prk_rep_receiver = {
+					exists = yes
+					NOT = { has_war_with = ROOT }
+				}
+			}
+			set_temp_variable = { pay = prk_rep_weekly_amount }
+			subtract_from_variable = { roshen_chocolates = pay }
+			var:prk_rep_receiver = {
+				add_to_variable = { roshen_chocolates = pay }
+			}
+			subtract_from_variable = { prk_rep_weeks_left = 1 }
+		}
+		else = {
+			set_variable = { prk_rep_weeks_left = 0 }
+			set_variable = { prk_rep_weekly_amount = 0 }
+		}
+	}
+}
+
+# Weekly tick for timed demilitarized zones
+prk_peace_dmz_weekly_tick = {
+	every_owned_state = {
+		limit = { has_state_flag = prk_dmz_active }
+		subtract_from_variable = { prk_dmz_weeks_left = 1 }
+		if = {
+			limit = {
+				check_variable = { var = prk_dmz_weeks_left value = 0 compare = less_than_or_equals }
+			}
+			set_demilitarized_zone = no
+			clr_state_flag = prk_dmz_active
+			set_variable = { prk_dmz_weeks_left = 0 }
+		}
+	}
+}
+
+# AI Peace Initiative (AI -> Player & AI <-> AI)
+prk_peace_ai_weekly_check = {
+	if = {
+		limit = {
+			is_subject = no
+			NOT = { has_country_flag = prk_ai_peace_cd }
+			OR = {
+				check_variable = { var = prk_war_exhaustion value = 45 compare = greater_than_or_equals }
+				check_variable = { var = prk_stalemate_weeks value = 16 compare = greater_than_or_equals }
+			}
+		}
+		random_enemy_country = {
+			limit = {
+				exists = yes
+				is_subject = no
+				has_war_with = ROOT
+				# Do not let SRA abandon STR in a joint war against HLS while STR is still fighting
+				NOT = {
+					AND = {
+						tag = HLS
+						ROOT = { tag = SRA }
+						STR = { has_war_with = HLS }
+					}
+				}
+				NOT = {
+					AND = {
+						tag = SRA
+						ROOT = { tag = HLS }
+						STR = { has_war_with = HLS }
+					}
+				}
+			}
+			# Finishing Blow Guard: never offer peace when actively crushing a collapsing enemy
+			set_temp_variable = { ai_target_surr = surrender_progress }
+			set_temp_variable = { ai_t_own = 0 }
+			set_temp_variable = { ai_t_occ = 0 }
+			every_owned_state = {
+				add_to_temp_variable = { ai_t_own = 1 }
+				if = {
+					limit = { is_controlled_by = ROOT }
+					add_to_temp_variable = { ai_t_occ = 1 }
+				}
+			}
+			if = {
+				limit = { check_variable = { var = ai_t_own value = 1 compare = less_than } }
+				set_temp_variable = { ai_t_own = 1 }
+			}
+			set_temp_variable = { ai_t_occ_ratio = ai_t_occ }
+			divide_temp_variable = { ai_t_occ_ratio = ai_t_own }
+
+			if = {
+				limit = {
+					# Skip peace if ROOT is actively finishing off this enemy (>50% occupied and moving recently)
+					NOT = {
+						AND = {
+							OR = {
+								check_variable = { var = ai_target_surr value = 0.50 compare = greater_than_or_equals }
+								check_variable = { var = ai_t_occ_ratio value = 0.55 compare = greater_than_or_equals }
+							}
+							ROOT = {
+								check_variable = { var = prk_stalemate_weeks value = 10 compare = less_than }
+							}
+						}
+					}
+				}
+				if = {
+					limit = {
+						is_ai = no
+						NOT = { has_country_flag = prk_peace_deal_open }
+						NOT = { has_country_flag = prk_ai_offer_pending }
+					}
+					ROOT = {
+						set_country_flag = { flag = prk_ai_peace_cd days = 90 value = 1 }
+					}
+					set_country_flag = { flag = prk_ai_offer_pending days = 30 value = 1 }
+					set_variable = { prk_ai_offer_from = ROOT.id }
+					if = {
+						limit = {
+							ROOT = {
+								any_owned_state = {
+									is_controlled_by = PREV.PREV
+									is_capital = no
+								}
+							}
+							check_variable = { var = ROOT.prk_war_exhaustion value = 55 compare = greater_than_or_equals }
+						}
+						set_variable = { prk_ai_offer_type = 2 }
+					}
+					else = {
+						set_variable = { prk_ai_offer_type = 1 }
+					}
+					country_event = { id = prk_peace.1 days = 1 }
+				}
+				else_if = {
+					limit = {
+						is_ai = yes
+						OR = {
+							check_variable = { var = prk_war_exhaustion value = 45 compare = greater_than_or_equals }
+							check_variable = { var = prk_stalemate_weeks value = 18 compare = greater_than_or_equals }
+						}
+					}
+					ROOT = {
+						set_country_flag = { flag = prk_ai_peace_cd days = 120 value = 1 }
+						every_owned_state = {
+							limit = {
+								is_controlled_by = PREV.PREV
+								is_capital = no
+							}
+							transfer_state_to = PREV.PREV
+						}
+					}
+					every_owned_state = {
+						limit = {
+							is_controlled_by = ROOT
+							is_capital = no
+						}
+						transfer_state_to = ROOT
+					}
+					ROOT = {
+						white_peace = PREV
+						PREV = {
+							diplomatic_relation = {
+								country = ROOT
+								relation = non_aggression_pact
+								active = yes
+							}
+						}
+						set_variable = { prk_stalemate_weeks = 0 }
+					}
+					set_variable = { prk_stalemate_weeks = 0 }
+				}
+			}
+		}
+	}
+}

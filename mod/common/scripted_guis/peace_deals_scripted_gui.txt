@@ -1,0 +1,280 @@
+# ==============================================================================
+# Peace Deals — Scripted GUIs (Main Constructor + Map State Picker)
+# ==============================================================================
+
+scripted_gui = {
+	# 1. Main Peace Deal Constructor Window
+	prk_peace_deal_gui = {
+		context_type = player_context
+		window_name = "prk_peace_deal_window"
+
+		visible = {
+			is_ai = no
+			has_country_flag = prk_peace_deal_open
+			var:prk_pd_target = {
+				exists = yes
+				has_war_with = ROOT
+			}
+		}
+
+		dynamic_lists = {
+			enemy_states_grid = {
+				array = prk_pd_enemy_states
+				change_scope = yes
+				entry_container = prk_pd_enemy_state_entry
+			}
+			our_states_grid = {
+				array = prk_pd_our_states
+				change_scope = yes
+				entry_container = prk_pd_our_state_entry
+			}
+		}
+
+		properties = {
+			our_flag = {
+				image = "[ROOT.GetFlag]"
+			}
+			target_flag = {
+				image = "[?prk_pd_target.GetFlag]"
+			}
+			accept_icon = {
+				frame = prk_pd_accept_frame
+			}
+		}
+
+		triggers = {
+			btn_send_offer_click_enabled = {
+				check_variable = { var = prk_pd_solvent value = 1 compare = equals }
+				check_variable = { var = prk_pd_acceptance value = 0 compare = greater_than_or_equals }
+			}
+		}
+
+		effects = {
+			btn_close_click = {
+				clr_country_flag = prk_peace_deal_open
+			}
+
+			# --- Enemy state entry toggles (THIS = state, ROOT = player) ---
+			btn_toggle_take_click = {
+				if = {
+					limit = { is_in_array = { ROOT.prk_pd_demand_states = THIS.id } }
+					remove_from_array = { ROOT.prk_pd_demand_states = THIS.id }
+				}
+				else = {
+					add_to_array = { ROOT.prk_pd_demand_states = THIS.id }
+					# Taking a state supersedes DMZ/Resource Rights on it
+					if = {
+						limit = { is_in_array = { ROOT.prk_pd_dmz_states = THIS.id } }
+						remove_from_array = { ROOT.prk_pd_dmz_states = THIS.id }
+					}
+					if = {
+						limit = { is_in_array = { ROOT.prk_pd_res_states = THIS.id } }
+						remove_from_array = { ROOT.prk_pd_res_states = THIS.id }
+					}
+				}
+				ROOT = { prk_pd_recalculate = yes }
+			}
+
+			btn_toggle_dmz_click = {
+				if = {
+					limit = { is_in_array = { ROOT.prk_pd_dmz_states = THIS.id } }
+					remove_from_array = { ROOT.prk_pd_dmz_states = THIS.id }
+				}
+				else_if = {
+					limit = { NOT = { is_in_array = { ROOT.prk_pd_demand_states = THIS.id } } }
+					add_to_array = { ROOT.prk_pd_dmz_states = THIS.id }
+				}
+				ROOT = { prk_pd_recalculate = yes }
+			}
+
+			btn_toggle_res_click = {
+				if = {
+					limit = { is_in_array = { ROOT.prk_pd_res_states = THIS.id } }
+					remove_from_array = { ROOT.prk_pd_res_states = THIS.id }
+				}
+				else_if = {
+					limit = { NOT = { is_in_array = { ROOT.prk_pd_demand_states = THIS.id } } }
+					add_to_array = { ROOT.prk_pd_res_states = THIS.id }
+				}
+				ROOT = { prk_pd_recalculate = yes }
+			}
+
+			# --- Our state offer toggle ---
+			btn_toggle_offer_click = {
+				if = {
+					limit = { is_in_array = { ROOT.prk_pd_offer_states = THIS.id } }
+					remove_from_array = { ROOT.prk_pd_offer_states = THIS.id }
+				}
+				else = {
+					add_to_array = { ROOT.prk_pd_offer_states = THIS.id }
+				}
+				ROOT = { prk_pd_recalculate = yes }
+			}
+
+			# --- Economic & Political Clauses ---
+			btn_roshen_once_sub_click = {
+				subtract_from_variable = { prk_pd_roshen_once = 25 }
+				clamp_variable = { var = prk_pd_roshen_once min = -500 max = 500 }
+				prk_pd_recalculate = yes
+			}
+			btn_roshen_once_add_click = {
+				add_to_variable = { prk_pd_roshen_once = 25 }
+				clamp_variable = { var = prk_pd_roshen_once min = -500 max = 500 }
+				prk_pd_recalculate = yes
+			}
+			btn_roshen_weekly_sub_click = {
+				subtract_from_variable = { prk_pd_roshen_weekly = 5 }
+				clamp_variable = { var = prk_pd_roshen_weekly min = -25 max = 25 }
+				prk_pd_recalculate = yes
+			}
+			btn_roshen_weekly_add_click = {
+				add_to_variable = { prk_pd_roshen_weekly = 5 }
+				clamp_variable = { var = prk_pd_roshen_weekly min = -25 max = 25 }
+				prk_pd_recalculate = yes
+			}
+			btn_toggle_disarm_click = {
+				if = {
+					limit = { check_variable = { var = prk_pd_disarm value = 0 compare = equals } }
+					set_variable = { prk_pd_disarm = 1 }
+				}
+				else_if = {
+					limit = { check_variable = { var = prk_pd_disarm value = 1 compare = equals } }
+					set_variable = { prk_pd_disarm = -1 }
+				}
+				else = {
+					set_variable = { prk_pd_disarm = 0 }
+				}
+				prk_pd_recalculate = yes
+			}
+			btn_toggle_ind_rep_click = {
+				if = {
+					limit = { check_variable = { var = prk_pd_ind_rep value = 0 compare = equals } }
+					set_variable = { prk_pd_ind_rep = 1 }
+				}
+				else_if = {
+					limit = { check_variable = { var = prk_pd_ind_rep value = 1 compare = equals } }
+					set_variable = { prk_pd_ind_rep = -1 }
+				}
+				else = {
+					set_variable = { prk_pd_ind_rep = 0 }
+				}
+				prk_pd_recalculate = yes
+			}
+			btn_toggle_ideology_click = {
+				if = {
+					limit = { check_variable = { var = prk_pd_ideology value = 0 compare = equals } }
+					set_variable = { prk_pd_ideology = 1 }
+				}
+				else = {
+					set_variable = { prk_pd_ideology = 0 }
+				}
+				prk_pd_recalculate = yes
+			}
+			btn_toggle_vassal_click = {
+				if = {
+					limit = { check_variable = { var = prk_pd_vassal value = 0 compare = equals } }
+					set_variable = { prk_pd_vassal = 1 }
+				}
+				else = {
+					set_variable = { prk_pd_vassal = 0 }
+				}
+				prk_pd_recalculate = yes
+			}
+
+			# --- Footer Controls ---
+			btn_white_peace_click = {
+				prk_pd_reset_draft = yes
+			}
+			btn_clear_all_click = {
+				prk_pd_reset_draft = yes
+			}
+			btn_send_offer_click = {
+				prk_pd_execute_treaty = yes
+			}
+		}
+	}
+
+	# 2. Native Map State-Picker Panel (unclipped, appears beside state view whenever a state is clicked)
+	prk_peace_state_picker_gui = {
+		context_type = selected_state_context
+		window_name = "prk_peace_state_picker_window"
+
+		visible = {
+			ROOT = {
+				is_ai = no
+				has_country_flag = prk_peace_deal_open
+			}
+			OR = {
+				is_owned_by = var:ROOT.prk_pd_target
+				is_owned_by = ROOT
+			}
+		}
+
+		triggers = {
+			map_btn_dmz_visible = {
+				is_owned_by = var:ROOT.prk_pd_target
+			}
+			map_btn_res_visible = {
+				is_owned_by = var:ROOT.prk_pd_target
+			}
+		}
+
+		effects = {
+			map_btn_primary_click = {
+				if = {
+					limit = { is_owned_by = var:ROOT.prk_pd_target }
+					if = {
+						limit = { is_in_array = { ROOT.prk_pd_demand_states = THIS.id } }
+						remove_from_array = { ROOT.prk_pd_demand_states = THIS.id }
+					}
+					else = {
+						add_to_array = { ROOT.prk_pd_demand_states = THIS.id }
+						if = {
+							limit = { is_in_array = { ROOT.prk_pd_dmz_states = THIS.id } }
+							remove_from_array = { ROOT.prk_pd_dmz_states = THIS.id }
+						}
+						if = {
+							limit = { is_in_array = { ROOT.prk_pd_res_states = THIS.id } }
+							remove_from_array = { ROOT.prk_pd_res_states = THIS.id }
+						}
+					}
+				}
+				else_if = {
+					limit = { is_owned_by = ROOT }
+					if = {
+						limit = { is_in_array = { ROOT.prk_pd_offer_states = THIS.id } }
+						remove_from_array = { ROOT.prk_pd_offer_states = THIS.id }
+					}
+					else = {
+						add_to_array = { ROOT.prk_pd_offer_states = THIS.id }
+					}
+				}
+				ROOT = { prk_pd_recalculate = yes }
+			}
+
+			map_btn_dmz_click = {
+				if = {
+					limit = { is_in_array = { ROOT.prk_pd_dmz_states = THIS.id } }
+					remove_from_array = { ROOT.prk_pd_dmz_states = THIS.id }
+				}
+				else_if = {
+					limit = { NOT = { is_in_array = { ROOT.prk_pd_demand_states = THIS.id } } }
+					add_to_array = { ROOT.prk_pd_dmz_states = THIS.id }
+				}
+				ROOT = { prk_pd_recalculate = yes }
+			}
+
+			map_btn_res_click = {
+				if = {
+					limit = { is_in_array = { ROOT.prk_pd_res_states = THIS.id } }
+					remove_from_array = { ROOT.prk_pd_res_states = THIS.id }
+				}
+				else_if = {
+					limit = { NOT = { is_in_array = { ROOT.prk_pd_demand_states = THIS.id } } }
+					add_to_array = { ROOT.prk_pd_res_states = THIS.id }
+				}
+				ROOT = { prk_pd_recalculate = yes }
+			}
+		}
+	}
+}

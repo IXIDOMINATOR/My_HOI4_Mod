@@ -1,0 +1,88 @@
+# ==============================================================================
+# Peace Deals — Incoming AI Peace Offer Events
+# ==============================================================================
+
+add_namespace = prk_peace
+
+# 1. AI proposes conditional peace to the Player
+country_event = {
+	id = prk_peace.1
+	title = prk_peace.1.t
+	desc = {
+		text = prk_peace.1.d_concede
+		trigger = {
+			check_variable = { var = prk_ai_offer_type value = 2 compare = equals }
+		}
+	}
+	desc = {
+		text = prk_peace.1.d_white
+		trigger = {
+			NOT = { check_variable = { var = prk_ai_offer_type value = 2 compare = equals } }
+		}
+	}
+	picture = GFX_report_event_generic_sign_treaty1
+	is_triggered_only = yes
+
+	trigger = {
+		var:prk_ai_offer_from = {
+			exists = yes
+			has_war_with = ROOT
+		}
+	}
+
+	# Accept AI Peace Offer
+	option = {
+		name = prk_peace.1.a
+		ai_chance = { factor = 50 }
+		clr_country_flag = prk_ai_offer_pending
+		if = {
+			limit = {
+				check_variable = { var = prk_ai_offer_type value = 2 compare = equals }
+			}
+			var:prk_ai_offer_from = {
+				every_owned_state = {
+					limit = {
+						is_controlled_by = ROOT
+						is_capital = no
+					}
+					transfer_state_to = ROOT
+				}
+				subtract_from_variable = { roshen_chocolates = 50 }
+			}
+			add_to_variable = { roshen_chocolates = 50 }
+			custom_effect_tooltip = prk_peace_accept_concede_tt
+		}
+		white_peace = var:prk_ai_offer_from
+		var:prk_ai_offer_from = {
+			diplomatic_relation = {
+				country = ROOT
+				relation = non_aggression_pact
+				active = yes
+			}
+		}
+		set_variable = { prk_stalemate_weeks = 0 }
+		var:prk_ai_offer_from = {
+			set_variable = { prk_stalemate_weeks = 0 }
+		}
+	}
+
+	# Open Peace Deal Constructor to Counter-Offer!
+	option = {
+		name = prk_peace.1.b
+		ai_chance = { factor = 0 }
+		clr_country_flag = prk_ai_offer_pending
+		set_variable = { prk_pd_target = prk_ai_offer_from }
+		prk_pd_populate_states = yes
+		prk_pd_reset_draft = yes
+		set_country_flag = prk_peace_deal_open
+		custom_effect_tooltip = prk_peace_counter_offer_tt
+	}
+
+	# Reject Offer — Fight On
+	option = {
+		name = prk_peace.1.c
+		ai_chance = { factor = 50 }
+		clr_country_flag = prk_ai_offer_pending
+		add_war_support = -0.02
+	}
+}

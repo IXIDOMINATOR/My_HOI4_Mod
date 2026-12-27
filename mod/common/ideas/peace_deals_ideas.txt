@@ -1,0 +1,42 @@
+# ==============================================================================
+# Peace Deals — Treaty Condition National Spirits
+# ==============================================================================
+
+ideas = {
+	country = {
+		prk_peace_disarmament_idea = {
+			picture = generic_army_problems
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				conscription_factor = -0.35
+				training_time_factor = 0.50
+				army_attack_factor = -0.15
+				war_support_factor = -0.10
+			}
+		}
+
+		prk_peace_industrial_rep_payer = {
+			picture = generic_goods_red_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				consumer_goods_factor = 0.12
+				production_speed_buildings_factor = -0.15
+			}
+		}
+
+		prk_peace_industrial_rep_receiver = {
+			picture = generic_production_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				consumer_goods_factor = -0.06
+				production_speed_buildings_factor = 0.10
+			}
+		}
+	}
+}

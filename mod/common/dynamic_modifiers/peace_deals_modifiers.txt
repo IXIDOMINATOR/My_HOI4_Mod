@@ -1,0 +1,20 @@
+# ==============================================================================
+# Peace Deals & Dynamic War Exhaustion — Dynamic Modifiers
+# ==============================================================================
+
+prk_war_exhaustion_modifier = {
+	enable = {
+		check_variable = {
+			var = prk_war_exhaustion
+			value = 10
+			compare = greater_than_or_equals
+		}
+	}
+
+	icon = GFX_idea_generic_disjointed_gov
+
+	stability_factor = prk_we_stab_mod
+	war_support_factor = prk_we_ws_mod
+	industrial_capacity_factory = prk_we_ic_mod
+	army_org_factor = prk_we_org_mod
+}

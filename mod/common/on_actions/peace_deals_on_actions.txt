@@ -1,0 +1,97 @@
+# ==============================================================================
+# Peace Deals & Dynamic War Exhaustion — On Actions
+# ==============================================================================
+
+on_actions = {
+	on_startup = {
+		effect = {
+			every_country = {
+				prk_we_init = yes
+				add_dynamic_modifier = {
+					modifier = prk_war_exhaustion_modifier
+				}
+			}
+		}
+	}
+
+	on_daily = {
+		effect = {
+			# Live-refresh Peace Deal window while open (O(1) — only runs for human player with window open)
+			if = {
+				limit = {
+					is_ai = no
+					has_country_flag = prk_peace_deal_open
+				}
+				if = {
+					limit = {
+						var:prk_pd_target = {
+							exists = yes
+							has_war_with = ROOT
+						}
+					}
+					prk_pd_recalculate = yes
+				}
+				else = {
+					clr_country_flag = prk_peace_deal_open
+				}
+			}
+		}
+	}
+
+	on_weekly = {
+		effect = {
+			prk_we_weekly_tick = yes
+			prk_peace_reparations_weekly_tick = yes
+			prk_peace_dmz_weekly_tick = yes
+			if = {
+				limit = {
+					is_ai = yes
+					has_war = yes
+				}
+				prk_peace_ai_weekly_check = yes
+			}
+		}
+	}
+
+	on_state_control_changed = {
+		effect = {
+			# Reset stalemate counter whenever a state changes hands in war
+			if = {
+				limit = {
+					ROOT = { has_war_with = FROM }
+				}
+				ROOT = {
+					set_variable = { prk_stalemate_weeks = 0 }
+				}
+				FROM = {
+					set_variable = { prk_stalemate_weeks = 0 }
+				}
+			}
+			# Immediately update state costs & occupation badges if player has Peace Deal window open
+			if = {
+				limit = {
+					ROOT = {
+						is_ai = no
+						has_country_flag = prk_peace_deal_open
+					}
+				}
+				ROOT = {
+					prk_pd_populate_states = yes
+					prk_pd_recalculate = yes
+				}
+			}
+			if = {
+				limit = {
+					FROM = {
+						is_ai = no
+						has_country_flag = prk_peace_deal_open
+					}
+				}
+				FROM = {
+					prk_pd_populate_states = yes
+					prk_pd_recalculate = yes
+				}
+			}
+		}
+	}
+}

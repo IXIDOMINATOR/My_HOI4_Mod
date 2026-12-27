@@ -14,7 +14,9 @@ Load the relevant `SKILL.md` before working in these areas:
 - `hoi4-map-generation` — `3072×2048` OSM GeoJSON map, rivers, Prut lake barrier, provinces, buildings, railways, 3D chunks.
 - `hoi4-focus-tree-design` — Focus tree design, narrative consistency, Clausewitz scripting.
 - `roshen-chocolate-economy` — Weekly Roshen treasury, tax/budget sliders, deficit penalties, AI budget management.
-- `hoi4-balance-simulation` — Discrete-time Python Monte Carlo simulations and `on_weekly` telemetry.
+- `hoi4-balance-simulation` — Discrete-time Python Monte Carlo simulations, Red-Team adversarial exploit auditors (`tools/audit_*.py`), and `on_weekly` telemetry.
+- `prykarpattia-design-vision` — Author's creative style, lore tone, systems philosophy, and approved country concepts (including Strupkiv).
+- `prykarpattia-core-mechanics` — Shared multinational mechanics (Peace Deals & War Exhaustion, Railway Corridors, Drones & NRK, Tractor Techs, Hybrid Ecology, Soft Power).
 - `hoi4-portrait-style` — Vanilla HOI4 leader/general portrait generation and `156×210` DDS wiring.
 - `hoi4-mod-studio` — Local visual editor architecture, build, and QA.
 - `hoi4-release-audit` — Parallel 4-way subagent audit (logs/map, localisation/encoding, lore, balance).

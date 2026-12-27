@@ -1,0 +1,95 @@
+﻿l_english:
+ # Diplomatic Action
+ PRK_NEGOTIATE_PEACE_ACTION_TITLE:0 "Negotiate Peace"
+ PRK_NEGOTIATE_PEACE_ACTION_ACTION_DESC:0 "Open the Peace Deal Constructor to negotiate conditional peace, territorial swaps, Roshen reparations, demilitarization, or a White Peace."
+ prk_negotiate_peace_action_TITLE:0 "Negotiate Peace"
+ prk_negotiate_peace_action_ACTION_DESC:0 "Open the Peace Deal Constructor to negotiate conditional peace, territorial swaps, Roshen reparations, demilitarization, or a White Peace."
+
+ # Dynamic Modifier & Ideas
+ prk_war_exhaustion_modifier:0 "War Exhaustion ([?prk_war_exhaustion|0]%)"
+ prk_war_exhaustion_modifier_desc:0 "Prolonged warfare, frontline stalemate, casualties, occupied territory, and Roshen economic strain are wearing down our nation.\n\n§YWeekly Target Breakdown:§!\n- War Duration: §R+[?prk_we_from_duration|0]§!\n- Frontline Stalemate: §R+[?prk_we_from_stalemate|0]§!\n- Casualties vs Population: §R+[?prk_we_from_casualties|0]§!\n- Occupied Territory: §R+[?prk_we_from_occupation|0]§!\n- Roshen Economy Pressure: §Y[?prk_we_from_economy|+=0]§!\n- Stability Factor: §Y[?prk_we_from_stability|+=0]§!\n- War Support Factor: §Y[?prk_we_from_ws|+=0]§!"
+ prk_peace_disarmament_idea:0 "Treaty Disarmament"
+ prk_peace_disarmament_idea_desc:0 "Under the terms of a conditional peace treaty, our armed forces are restricted in recruitment, training, and offensive readiness."
+ prk_peace_industrial_rep_payer:0 "War Reparations (Paying)"
+ prk_peace_industrial_rep_payer_desc:0 "Our workshops and civilian industry are burdened with delivering war reparations under our peace settlement."
+ prk_peace_industrial_rep_receiver:0 "War Reparations (Receiving)"
+ prk_peace_industrial_rep_receiver_desc:0 "Incoming war reparations from our defeated rival bolster domestic construction and civilian supply."
+
+ # Main Peace Deal Constructor GUI
+ PRK_PD_WINDOW_TITLE:0 "PEACE NEGOTIATIONS: [?prk_pd_target.GetNameDefCap]"
+ PRK_PD_OUR_WE_HEADER:0 "Our Exhaustion: §Y[?prk_war_exhaustion|0]%§!\n§gTarget: [?prk_we_target|0]% (hover)§!"
+ PRK_PD_OUR_WE_TT:0 "§YOur War Exhaustion: [?prk_war_exhaustion|0]%§! (Target: [?prk_we_target|0]%)\n\n- War Duration ([?prk_war_weeks|0] wks): §R+[?prk_we_from_duration|0]§!\n- Frontline Stalemate ([?prk_stalemate_weeks|0] wks): §R+[?prk_we_from_stalemate|0]§!\n- Casualties vs Population: §R+[?prk_we_from_casualties|0]§!\n- Occupied Territory: §R+[?prk_we_from_occupation|0]§!\n- Roshen Economy Pressure: §Y[?prk_we_from_economy|+=0]§!\n- Stability Factor: §Y[?prk_we_from_stability|+=0]§!\n- War Support Factor: §Y[?prk_we_from_ws|+=0]§!"
+ PRK_PD_TARGET_WE_HEADER:0 "Enemy Exhaustion: §Y[?prk_pd_t_we|0]%§!\n§gTarget: [?prk_pd_t_we_target|0]% (hover)§!"
+ PRK_PD_TARGET_WE_TT:0 "§Y[?prk_pd_target.GetNameDefCap] War Exhaustion: [?prk_pd_t_we|0]%§! (Target: [?prk_pd_t_we_target|0]%)\n\n- War Duration ([?prk_pd_t_war_wks|0] wks): §R+[?prk_pd_t_we_dur|0]§!\n- Frontline Stalemate ([?prk_pd_t_stale_wks|0] wks): §R+[?prk_pd_t_we_stale|0]§!\n- Casualties vs Population: §R+[?prk_pd_t_we_cas|0]§!\n- Occupied Territory: §R+[?prk_pd_t_we_occ|0]§!\n- Roshen Economy Pressure: §Y[?prk_pd_t_we_eco|+=0]§!\n- Stability Factor: §Y[?prk_pd_t_we_stab|+=0]§!\n- War Support Factor: §Y[?prk_pd_t_we_ws|+=0]§!"
+ PRK_PD_STALEMATE_HEADER:0 "Stalemate: §Y[?prk_stalemate_weeks|0] wks§!\n§gDeal Cost: [?prk_pd_deal_cost|0]§!"
+ PRK_PD_STALEMATE_TT:0 "Weeks elapsed since any state changed hands in this war. Prolonged stalemates raise War Exhaustion and increase willingness to compromise."
+
+ PRK_PD_ENEMY_STATES_TITLE:0 "Enemy States (Take / DMZ / Resources)"
+ PRK_PD_OUR_STATES_TITLE:0 "Our States (Offer as Concession)"
+ PRK_PD_CLAUSES_TITLE:0 "Roshen & Political Clauses"
+
+ PRK_PD_ENEMY_STATE_ROW:0 "[This.GetName] [GetPDStateBadge] (§Y[?prk_pd_state_cost|0]§!)"
+ PRK_PD_OUR_STATE_ROW:0 "[This.GetName] (§G-[?prk_pd_state_cost|0]§!)"
+ PRK_PD_BADGE_CAP:0 "§R(CAP)§!"
+ PRK_PD_BADGE_OCC:0 "§G(OCC)§!"
+ PRK_PD_BADGE_CLAIM:0 "§C(CLM)§!"
+ PRK_PD_BADGE_NONE:0 ""
+
+ PRK_PD_BTN_TAKE_ON:0 "§GTake*§!"
+ PRK_PD_BTN_TAKE_OFF:0 "Take"
+ PRK_PD_BTN_DMZ_ON:0 "§YDMZ*§!"
+ PRK_PD_BTN_DMZ_OFF:0 "DMZ"
+ PRK_PD_BTN_RES_ON:0 "§CRes*§!"
+ PRK_PD_BTN_RES_OFF:0 "Res"
+ PRK_PD_BTN_OFFER_ON:0 "§GOffer*§!"
+ PRK_PD_BTN_OFFER_OFF:0 "Offer"
+
+ PRK_PD_STATE_COST_TT:0 "§Y[This.GetName]§!\nDynamic Peace Cost: §Y[?prk_pd_state_cost|0]§!\nCost scales automatically with population, factories, capital status, occupation, and cores/claims."
+ PRK_PD_DMZ_BTN_TT:0 "§YDemilitarize State (1 Year)§!\nCost: §Y+8§!. Forces the opponent to keep troops out of this state for 52 weeks."
+ PRK_PD_RES_BTN_TT:0 "§YDemand Resource Rights§!\nCost: §Y+10§!. Transfers this state's extracted resources to us."
+
+ PRK_PD_ROSHEN_ONCE_LABEL:0 "One-Time Roshen: §Y[?prk_pd_roshen_once|+=0]§!"
+ PRK_PD_ROSHEN_ONCE_TT:0 "Positive: demand Roshen Chocolates from opponent.\nNegative: offer Roshen Chocolates to sweeten the deal."
+ PRK_PD_ROSHEN_WEEKLY_LABEL:0 "Weekly Roshen (1 yr): §Y[?prk_pd_roshen_weekly|+=0]/wk§!"
+ PRK_PD_ROSHEN_WEEKLY_TT:0 "52-week Roshen reparations stream.\nPositive: opponent pays us weekly.\nNegative: we pay opponent weekly."
+ PRK_PD_DISARM_LABEL:0 "Disarmament (1 yr):"
+ PRK_PD_DISARM_TT:0 "Restricts conscription, training, and offensive capability for 365 days (+28 cost if imposed on opponent, -22 if accepted by us)."
+ PRK_PD_IND_REP_LABEL:0 "Industrial Reparations:"
+ PRK_PD_IND_REP_TT:0 "Transfers industrial capacity pressure for 365 days (+22 cost if paid by opponent, -18 if paid by us)."
+ PRK_PD_IDEOLOGY_LABEL:0 "Change Government:"
+ PRK_PD_IDEOLOGY_TT:0 "Installs a government aligned with our ruling ideology (+45 cost)."
+ PRK_PD_VASSAL_LABEL:0 "Vassalize Opponent:"
+ PRK_PD_VASSAL_TT:0 "Turns the opponent into our puppet. Very high auto-balanced cost (+85 plus +4 per state) — only accepted near total collapse."
+
+ PRK_PD_CLAUSE_ENEMY:0 "§GEnemy§!"
+ PRK_PD_CLAUSE_US:0 "§RUs§!"
+ PRK_PD_CLAUSE_OFF:0 "§gOff§!"
+ PRK_PD_CLAUSE_ON:0 "§GOn§!"
+
+ PRK_PD_BTN_WHITE_PEACE:0 "White Peace"
+ PRK_PD_BTN_WHITE_PEACE_TT:0 "Resets all demands and offers to a clean Status Quo White Peace so you can check acceptance immediately."
+ PRK_PD_BTN_CLEAR:0 "Clear"
+ PRK_PD_BTN_SEND:0 "Send Offer"
+
+ PRK_PD_WILL_ACCEPT:0 "§GWill Accept§!"
+ PRK_PD_WILL_REFUSE:0 "§RWill Refuse§!"
+ PRK_PD_INSOLVENT:0 "§RInsufficient Roshen!§!"
+ PRK_PD_ACCEPTANCE_SUMMARY:0 "[GetPDAcceptLabel] (§Y[?prk_pd_acceptance|+=0]§!)\n§gHover for full breakdown§!"
+ PRK_PD_ACCEPTANCE_TT:0 "§YOpponent Acceptance Score: [?prk_pd_acceptance|+=0]§! (Needs §G>= 0§!)\n\n- Base Reluctance: §Y[?prk_pd_acc_base|+=0]§!\n- War Opening Inertia: §Y[?prk_pd_acc_freshness|+=0]§!\n- War Exhaustion Balance: §Y[?prk_pd_acc_we|+=0]§!\n- Occupation & Surrender Progress: §Y[?prk_pd_acc_surrender|+=0]§!\n- Frontline Stalemate: §Y[?prk_pd_acc_stalemate|+=0]§!\n- Combat-Proven Military Strength: §Y[?prk_pd_acc_strength|+=0]§!\n- Diplomatic Relations: §Y[?prk_pd_acc_opinion|+=0]§!\n- Unoccupied Territory Reluctance: §R[?prk_pd_acc_unocc|+=0]§!\n- Homeland Core Defense: §R[?prk_pd_acc_homeland|+=0]§!\n- Existential Resolve: §R[?prk_pd_acc_existential|+=0]§!\n- Net Treaty Demands: §Y[?prk_pd_acc_cost|+=0]§!"
+
+ # Map State-Picker Panel
+ PRK_PD_MAP_PICKER_TITLE:0 "§Y[This.GetName]§!\n§gPeace Cost: [?prk_pd_state_cost|0]§!"
+ PRK_PD_MAP_DEMAND_ON:0 "§G- Remove State§!"
+ PRK_PD_MAP_DEMAND_OFF:0 "+ Demand State"
+ PRK_PD_MAP_OFFER_ON:0 "§G- Cancel Offer§!"
+ PRK_PD_MAP_OFFER_OFF:0 "+ Offer State"
+
+ # AI Peace Offer Event
+ prk_peace.1.t:0 "Peace Proposal from [?prk_ai_offer_from.GetNameDefCap]"
+ prk_peace.1.d_white:0 "Envoys from [?prk_ai_offer_from.GetNameDef] have crossed the lines under a white flag. Exhausted by prolonged fighting and stalemate, their leadership proposes an immediate White Peace and a mutual non-aggression pact."
+ prk_peace.1.d_concede:0 "Battered by war exhaustion and territorial losses, [?prk_ai_offer_from.GetNameDef] seeks to end the bloodshed. They offer to formally cede all non-capital states currently under our occupation, pay 50 Roshen Chocolates in reparations, and sign a non-aggression pact."
+ prk_peace.1.a:0 "Accept their peace terms."
+ prk_peace.1.b:0 "Open Peace Negotiations to counter-offer."
+ prk_peace.1.c:0 "Refuse — the war continues!"
+ prk_peace_accept_concede_tt:0 "All non-capital states of §Y[?prk_ai_offer_from.GetNameDef]§! currently controlled by us are transferred to us, and we receive §G+50§! Roshen Chocolates."
+ prk_peace_counter_offer_tt:0 "Opens the §YPeace Deal Constructor§! with §Y[?prk_ai_offer_from.GetNameDef]§! so you can customize demands and concessions."
