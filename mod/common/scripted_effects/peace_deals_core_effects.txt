@@ -538,6 +538,75 @@ prk_pd_recalculate = {
 	clamp_variable = { var = prk_pd_acc_opinion min = -15 max = 15 }
 	round_variable = prk_pd_acc_opinion
 
+	# Ideology, Ideological Clash & Leadership Factor
+	set_variable = { prk_pd_acc_ideology = 0 }
+	var:prk_pd_target = {
+		if = {
+			limit = { has_government = democratic }
+			ROOT = { add_to_variable = { prk_pd_acc_ideology = 10 } }
+		}
+		else_if = {
+			limit = { has_government = neutrality }
+			ROOT = { add_to_variable = { prk_pd_acc_ideology = 3 } }
+		}
+		else_if = {
+			limit = { has_government = communism }
+			ROOT = { add_to_variable = { prk_pd_acc_ideology = -5 } }
+		}
+		else_if = {
+			limit = { has_government = fascism }
+			ROOT = { add_to_variable = { prk_pd_acc_ideology = -12 } }
+		}
+
+		# Same ideology eases compromise (+8); bitter ideological rivals resist (-10)
+		if = {
+			limit = {
+				OR = {
+					AND = { has_government = democratic ROOT = { has_government = democratic } }
+					AND = { has_government = neutrality ROOT = { has_government = neutrality } }
+					AND = { has_government = communism ROOT = { has_government = communism } }
+					AND = { has_government = fascism ROOT = { has_government = fascism } }
+				}
+			}
+			ROOT = { add_to_variable = { prk_pd_acc_ideology = 8 } }
+		}
+		else_if = {
+			limit = {
+				OR = {
+					AND = { has_government = fascism ROOT = { has_government = communism } }
+					AND = { has_government = communism ROOT = { has_government = fascism } }
+					AND = { has_government = fascism ROOT = { has_government = democratic } }
+					AND = { has_government = democratic ROOT = { has_government = fascism } }
+				}
+			}
+			ROOT = { add_to_variable = { prk_pd_acc_ideology = -10 } }
+		}
+
+		# Leader personality traits (vanilla + custom)
+		if = {
+			limit = {
+				OR = {
+					has_country_leader_with_trait = dictator
+					has_country_leader_with_trait = warmonger
+					has_country_leader_with_trait = staunch_stalinist
+					has_country_leader_with_trait = fascist_demagogue
+				}
+			}
+			ROOT = { add_to_variable = { prk_pd_acc_ideology = -8 } }
+		}
+		else_if = {
+			limit = {
+				OR = {
+					has_country_leader_with_trait = smooth_talking_charmer
+					has_country_leader_with_trait = silent_workhorse
+					has_country_leader_with_trait = compassionate_gentleman
+					has_country_leader_with_trait = financial_expert
+				}
+			}
+			ROOT = { add_to_variable = { prk_pd_acc_ideology = 8 } }
+		}
+	}
+
 	# Net treaty cost
 	set_variable = { prk_pd_acc_cost = prk_pd_deal_cost }
 	multiply_variable = { prk_pd_acc_cost = -1 }
@@ -550,6 +619,7 @@ prk_pd_recalculate = {
 	add_to_variable = { prk_pd_acceptance = prk_pd_acc_stalemate }
 	add_to_variable = { prk_pd_acceptance = prk_pd_acc_strength }
 	add_to_variable = { prk_pd_acceptance = prk_pd_acc_opinion }
+	add_to_variable = { prk_pd_acceptance = prk_pd_acc_ideology }
 	add_to_variable = { prk_pd_acceptance = prk_pd_acc_unocc }
 	add_to_variable = { prk_pd_acceptance = prk_pd_acc_homeland }
 	add_to_variable = { prk_pd_acceptance = prk_pd_acc_existential }
@@ -1125,18 +1195,50 @@ prk_peace_ai_weekly_check = {
 				else_if = {
 					limit = {
 						is_ai = yes
-						# Require either an operational lull (stalemate >= 8 wks with mutual WE >= 45)
-						# OR extreme mutual exhaustion (WE >= 72 on both sides) OR long stalemate (>= 18 wks)
+						NOT = {
+							has_game_rule = {
+								rule = prk_peace_deals_ai_rule
+								option = PRK_PEACE_AI_PLAYER_ONLY
+							}
+						}
+						# Historical AI Mode (under Balanced rule) uses stricter thresholds so historical arcs finish cleanly
 						OR = {
-							check_variable = { var = prk_stalemate_weeks value = 18 compare = greater_than_or_equals }
 							AND = {
-								check_variable = { var = prk_war_exhaustion value = 45 compare = greater_than_or_equals }
-								check_variable = { var = prk_stalemate_weeks value = 8 compare = greater_than_or_equals }
-								ROOT = { check_variable = { var = prk_stalemate_weeks value = 8 compare = greater_than_or_equals } }
+								is_historical_focus_on = yes
+								NOT = {
+									has_game_rule = {
+										rule = prk_peace_deals_ai_rule
+										option = PRK_PEACE_AI_DYNAMIC
+									}
+								}
+								OR = {
+									check_variable = { var = prk_stalemate_weeks value = 24 compare = greater_than_or_equals }
+									AND = {
+										check_variable = { var = prk_war_exhaustion value = 75 compare = greater_than_or_equals }
+										ROOT = { check_variable = { var = prk_war_exhaustion value = 75 compare = greater_than_or_equals } }
+									}
+								}
 							}
 							AND = {
-								check_variable = { var = prk_war_exhaustion value = 72 compare = greater_than_or_equals }
-								ROOT = { check_variable = { var = prk_war_exhaustion value = 72 compare = greater_than_or_equals } }
+								OR = {
+									is_historical_focus_on = no
+									has_game_rule = {
+										rule = prk_peace_deals_ai_rule
+										option = PRK_PEACE_AI_DYNAMIC
+									}
+								}
+								OR = {
+									check_variable = { var = prk_stalemate_weeks value = 18 compare = greater_than_or_equals }
+									AND = {
+										check_variable = { var = prk_war_exhaustion value = 45 compare = greater_than_or_equals }
+										check_variable = { var = prk_stalemate_weeks value = 8 compare = greater_than_or_equals }
+										ROOT = { check_variable = { var = prk_stalemate_weeks value = 8 compare = greater_than_or_equals } }
+									}
+									AND = {
+										check_variable = { var = prk_war_exhaustion value = 72 compare = greater_than_or_equals }
+										ROOT = { check_variable = { var = prk_war_exhaustion value = 72 compare = greater_than_or_equals } }
+									}
+								}
 							}
 						}
 					}

@@ -75,7 +75,7 @@
  PRK_PD_WILL_REFUSE:0 "§RWill Refuse§!"
  PRK_PD_INSOLVENT:0 "§RInsufficient Roshen!§!"
  PRK_PD_ACCEPTANCE_SUMMARY:0 "[GetPDAcceptLabel] (§Y[?prk_pd_acceptance|+=0]§!)\n§gHover for full breakdown§!"
- PRK_PD_ACCEPTANCE_TT:0 "§YOpponent Acceptance Score: [?prk_pd_acceptance|+=0]§! (Needs §G>= 0§!)\n\n- Base Reluctance: §Y[?prk_pd_acc_base|+=0]§!\n- War Opening Inertia: §Y[?prk_pd_acc_freshness|+=0]§!\n- War Exhaustion Balance: §Y[?prk_pd_acc_we|+=0]§!\n- Occupation & Surrender Progress: §Y[?prk_pd_acc_surrender|+=0]§!\n- Frontline Stalemate: §Y[?prk_pd_acc_stalemate|+=0]§!\n- Combat-Proven Military Strength: §Y[?prk_pd_acc_strength|+=0]§!\n- Diplomatic Relations: §Y[?prk_pd_acc_opinion|+=0]§!\n- Unoccupied Territory Reluctance: §R[?prk_pd_acc_unocc|+=0]§!\n- Homeland Core Defense: §R[?prk_pd_acc_homeland|+=0]§!\n- Existential Resolve: §R[?prk_pd_acc_existential|+=0]§!\n- Net Treaty Demands: §Y[?prk_pd_acc_cost|+=0]§!"
+ PRK_PD_ACCEPTANCE_TT:0 "§YOpponent Acceptance Score: [?prk_pd_acceptance|+=0]§! (Needs §G>= 0§!)\n\n- Base Reluctance: §Y[?prk_pd_acc_base|+=0]§!\n- War Opening Inertia: §Y[?prk_pd_acc_freshness|+=0]§!\n- War Exhaustion Balance: §Y[?prk_pd_acc_we|+=0]§!\n- Occupation & Surrender Progress: §Y[?prk_pd_acc_surrender|+=0]§!\n- Frontline Stalemate: §Y[?prk_pd_acc_stalemate|+=0]§!\n- Combat-Proven Military Strength: §Y[?prk_pd_acc_strength|+=0]§!\n- Diplomatic Relations: §Y[?prk_pd_acc_opinion|+=0]§!\n- Ideology & Leadership: §Y[?prk_pd_acc_ideology|+=0]§!\n- Unoccupied Territory Reluctance: §R[?prk_pd_acc_unocc|+=0]§!\n- Homeland Core Defense: §R[?prk_pd_acc_homeland|+=0]§!\n- Existential Resolve: §R[?prk_pd_acc_existential|+=0]§!\n- Net Treaty Demands: §Y[?prk_pd_acc_cost|+=0]§!"
 
  # Map State-Picker Panel
  PRK_PD_MAP_PICKER_TITLE:0 "§Y[This.GetName]§!\n§gPeace Cost: [?prk_pd_state_cost|0]§!"
@@ -93,3 +93,12 @@
  prk_peace.1.c:0 "Refuse — the war continues!"
  prk_peace_accept_concede_tt:0 "All non-capital states of §Y[?prk_ai_offer_from.GetNameDef]§! currently controlled by us are transferred to us, and we receive §G+50§! Roshen Chocolates."
  prk_peace_counter_offer_tt:0 "Opens the §YPeace Deal Constructor§! with §Y[?prk_ai_offer_from.GetNameDef]§! so you can customize demands and concessions."
+
+ # Game Rules
+ PRK_PEACE_DEALS_AI_RULE:0 "Conditional Peace Deals (AI vs AI)"
+ PRK_PEACE_AI_BALANCED:0 "Balanced (Recommended)"
+ PRK_PEACE_AI_BALANCED_DESC:0 "AI nations negotiate conditional peace on stalemates and high exhaustion, using stricter thresholds when Historical AI Focuses are enabled."
+ PRK_PEACE_AI_PLAYER_ONLY:0 "Player Only"
+ PRK_PEACE_AI_PLAYER_ONLY_DESC:0 "Only human players can use the Peace Deal Constructor; AI vs AI wars resolve by classic HOI4 capitulation rules for maximum historical predictability."
+ PRK_PEACE_AI_DYNAMIC:0 "Dynamic AI Diplomacy"
+ PRK_PEACE_AI_DYNAMIC_DESC:0 "AI nations actively negotiate complex conditional peace treaties (border swaps, DMZs, Roshen reparations) even on Historical Focuses."

@@ -1,0 +1,23 @@
+# ==============================================================================
+# Peace Deals — Custom Game Rules (Pre-Game Setup)
+# ==============================================================================
+
+prk_peace_deals_ai_rule = {
+	name = "PRK_PEACE_DEALS_AI_RULE"
+	group = "RULE_GROUP_GAMEPLAY"
+	default = {
+		name = PRK_PEACE_AI_BALANCED
+		text = "PRK_PEACE_AI_BALANCED"
+		desc = "PRK_PEACE_AI_BALANCED_DESC"
+	}
+	option = {
+		name = PRK_PEACE_AI_PLAYER_ONLY
+		text = "PRK_PEACE_AI_PLAYER_ONLY"
+		desc = "PRK_PEACE_AI_PLAYER_ONLY_DESC"
+	}
+	option = {
+		name = PRK_PEACE_AI_DYNAMIC
+		text = "PRK_PEACE_AI_DYNAMIC"
+		desc = "PRK_PEACE_AI_DYNAMIC_DESC"
+	}
+}
