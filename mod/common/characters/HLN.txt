@@ -1,0 +1,15 @@
+characters = {
+	HLN_commander_hlynky = {
+		name = HLN_commander_hlynky
+		portraits = {
+			civilian = {
+				large = "GFX_portrait_HLN_leader"
+			}
+		}
+		country_leader = {
+			ideology = conservatism
+			expire = "2060.1.1.1"
+			id = -1
+		}
+	}
+}
