@@ -24,3 +24,7 @@ set_popularities = {
 	communism = 10
 	fascism = 60
 }
+
+recruit_character = STR_gen_army_chief
+recruit_character = STR_gen_navy_chief
+recruit_character = STR_gen_air_chief

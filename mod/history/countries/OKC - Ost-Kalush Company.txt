@@ -30,3 +30,7 @@ set_popularities = {
 	communism = 10
 	fascism = 10
 }
+
+recruit_character = OKC_gen_army_chief
+recruit_character = OKC_gen_navy_chief
+recruit_character = OKC_gen_air_chief

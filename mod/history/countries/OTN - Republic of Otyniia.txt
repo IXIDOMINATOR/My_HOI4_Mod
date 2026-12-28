@@ -21,3 +21,7 @@ set_popularities = {
 	fascism = 10
 }
 add_ideas = { mod_spirit_12 }
+
+recruit_character = OTN_gen_army_chief
+recruit_character = OTN_gen_navy_chief
+recruit_character = OTN_gen_air_chief

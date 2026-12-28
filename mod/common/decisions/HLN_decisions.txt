@@ -19,9 +19,12 @@ HLN_desperate_draft_category = {
 					limit = { NOT = { has_dynamic_modifier = { modifier = HLN_manpower_drain_dm } } }
 					add_dynamic_modifier = { modifier = HLN_manpower_drain_dm }
 				}
-				add_to_variable = { HLN_drain_ic = -0.05 }
-				add_to_variable = { HLN_drain_bld = -0.04 }
-				add_to_variable = { HLN_drain_stab = -0.03 }
+				add_to_variable = { HLN_drain_ic = -0.02 }
+				add_to_variable = { HLN_drain_bld = -0.02 }
+				add_to_variable = { HLN_drain_stab = -0.02 }
+				clamp_variable = { var = HLN_drain_ic min = -0.20 max = 0 }
+				clamp_variable = { var = HLN_drain_bld min = -0.20 max = 0 }
+				clamp_variable = { var = HLN_drain_wk_mp min = 0 max = 35 }
 			}
 		}
 	}
@@ -46,9 +49,12 @@ HLN_desperate_draft_category = {
 					limit = { NOT = { has_dynamic_modifier = { modifier = HLN_manpower_drain_dm } } }
 					add_dynamic_modifier = { modifier = HLN_manpower_drain_dm }
 				}
-				add_to_variable = { HLN_drain_cg = 0.04 }
-				add_to_variable = { HLN_drain_stab = -0.04 }
-				add_to_variable = { HLN_drain_res = -0.03 }
+				add_to_variable = { HLN_drain_cg = 0.02 }
+				add_to_variable = { HLN_drain_stab = -0.02 }
+				add_to_variable = { HLN_drain_res = -0.02 }
+				clamp_variable = { var = HLN_drain_ic min = -0.20 max = 0 }
+				clamp_variable = { var = HLN_drain_bld min = -0.20 max = 0 }
+				clamp_variable = { var = HLN_drain_wk_mp min = 0 max = 35 }
 			}
 		}
 	}

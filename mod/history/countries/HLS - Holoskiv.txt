@@ -32,3 +32,7 @@ set_popularities = {
 	communism = 10
 	fascism = 10
 }
+
+recruit_character = HLS_gen_army_chief
+recruit_character = HLS_gen_navy_chief
+recruit_character = HLS_gen_air_chief

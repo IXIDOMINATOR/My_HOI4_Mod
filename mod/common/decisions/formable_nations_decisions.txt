@@ -6,7 +6,6 @@ PRK_formable_nations_category = {
 			OR = {
 				original_tag = SMN
 				original_tag = HLN
-				original_tag = VSH
 			}
 		}
 
@@ -19,13 +18,10 @@ PRK_formable_nations_category = {
 				# Serednii Maidan (SMN)
 				state = 74 state = 75 state = 76 state = 158 state = 164
 				state = 246 state = 254 state = 277 state = 300 state = 302
-				state = 305 state = 510 state = 538
+				state = 305 state = 323 state = 510 state = 538 state = 1589
 				# Hlynky (HLN)
 				state = 96 state = 113 state = 114 state = 134 state = 149
 				state = 185 state = 564 state = 572
-				# Vyshnivtsi (VSH)
-				state = 108 state = 109 state = 154 state = 253 state = 258
-				state = 268 state = 284 state = 323 state = 331
 			}
 		}
 
@@ -35,16 +31,12 @@ PRK_formable_nations_category = {
 			controls_state = 74 controls_state = 75 controls_state = 76
 			controls_state = 158 controls_state = 164 controls_state = 246
 			controls_state = 254 controls_state = 277 controls_state = 300
-			controls_state = 302 controls_state = 305 controls_state = 510
-			controls_state = 538
+			controls_state = 302 controls_state = 305 controls_state = 323
+			controls_state = 510 controls_state = 538 controls_state = 1589
 			# HLN
 			controls_state = 96 controls_state = 113 controls_state = 114
 			controls_state = 134 controls_state = 149 controls_state = 185
 			controls_state = 564 controls_state = 572
-			# VSH
-			controls_state = 108 controls_state = 109 controls_state = 154
-			controls_state = 253 controls_state = 258 controls_state = 268
-			controls_state = 284 controls_state = 323 controls_state = 331
 		}
 
 		cost = 50
@@ -72,8 +64,10 @@ PRK_formable_nations_category = {
 				300 = { add_core_of = ROOT }
 				302 = { add_core_of = ROOT }
 				305 = { add_core_of = ROOT }
+				323 = { add_core_of = ROOT }
 				510 = { add_core_of = ROOT }
 				538 = { add_core_of = ROOT }
+				1589 = { add_core_of = ROOT }
 				96 = { add_core_of = ROOT }
 				113 = { add_core_of = ROOT }
 				114 = { add_core_of = ROOT }
@@ -82,15 +76,6 @@ PRK_formable_nations_category = {
 				185 = { add_core_of = ROOT }
 				564 = { add_core_of = ROOT }
 				572 = { add_core_of = ROOT }
-				108 = { add_core_of = ROOT }
-				109 = { add_core_of = ROOT }
-				154 = { add_core_of = ROOT }
-				253 = { add_core_of = ROOT }
-				258 = { add_core_of = ROOT }
-				268 = { add_core_of = ROOT }
-				284 = { add_core_of = ROOT }
-				323 = { add_core_of = ROOT }
-				331 = { add_core_of = ROOT }
 			}
 		}
 	}
@@ -107,7 +92,6 @@ PRK_formable_nations_category = {
 			OR = {
 				original_tag = SMN
 				original_tag = HLN
-				original_tag = VSH
 			}
 		}
 
@@ -180,7 +164,6 @@ PRK_formable_nations_category = {
 			OR = {
 				original_tag = SMN
 				original_tag = HLN
-				original_tag = VSH
 			}
 		}
 
@@ -232,7 +215,6 @@ PRK_formable_nations_category = {
 			OR = {
 				original_tag = SMN
 				original_tag = HLN
-				original_tag = VSH
 			}
 		}
 

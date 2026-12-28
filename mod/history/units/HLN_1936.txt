@@ -5,6 +5,9 @@ division_template = {
 		infantry = { x = 0 y = 1 }
 		infantry = { x = 0 y = 2 }
 	}
+	support = {
+		engineer = { x = 0 y = 0 }
+	}
 }
 
 units = {
@@ -49,5 +52,20 @@ units = {
 		division_template = "Hlynky Guard Division"
 		start_experience_factor = 0.2
 		start_equipment_factor = 1.0
+	}
+}
+
+air_wings = {
+	113 = {
+		small_plane_airframe_0 = {
+			owner = "HLN"
+			amount = 40
+			version_name = "Hlynky Fighter I"
+		}
+		small_plane_cas_airframe_0 = {
+			owner = "HLN"
+			amount = 10
+			version_name = "Hlynky CAS I"
+		}
 	}
 }

@@ -10,6 +10,109 @@ characters = {
 			ideology = conservatism
 			expire = "2060.1.1.1"
 			id = -1
+			traits = { HLN_cornered_fox }
+		}
+	}
+
+	# --- Ideology Flip Political Advisors ---
+	HLN_adv_communist = {
+		name = HLN_adv_communist
+		portraits = { civilian = { small = "GFX_idea_generic_political_advisor_europe_1" } }
+		advisor = {
+			slot = political_advisor
+			idea_token = HLN_adv_communist
+			allowed = { original_tag = HLN }
+			traits = { communist_revolutionary }
+			cost = 150
+			ai_will_do = { factor = 0.5 }
+		}
+	}
+	HLN_adv_fascist = {
+		name = HLN_adv_fascist
+		portraits = { civilian = { small = "GFX_idea_generic_political_advisor_europe_2" } }
+		advisor = {
+			slot = political_advisor
+			idea_token = HLN_adv_fascist
+			allowed = { original_tag = HLN }
+			traits = { fascist_demagogue }
+			cost = 150
+			ai_will_do = { factor = 0.5 }
+		}
+	}
+	HLN_adv_democratic = {
+		name = HLN_adv_democratic
+		portraits = { civilian = { small = "GFX_idea_generic_political_advisor_europe_3" } }
+		advisor = {
+			slot = political_advisor
+			idea_token = HLN_adv_democratic
+			allowed = { original_tag = HLN }
+			traits = { democratic_reformer }
+			cost = 150
+			ai_will_do = { factor = 0.5 }
+		}
+	}
+	HLN_adv_neutral = {
+		name = HLN_adv_neutral
+		portraits = { civilian = { small = "GFX_idea_generic_political_advisor_europe_4" } }
+		advisor = {
+			slot = political_advisor
+			idea_token = HLN_adv_neutral
+			allowed = { original_tag = HLN }
+			traits = { HLN_elder_traditionalist }
+			cost = 150
+			ai_will_do = { factor = 0.5 }
+		}
+	}
+
+	# --- Manpower Crisis Advisors ---
+	HLN_adv_recruiter = {
+		name = HLN_adv_recruiter
+		portraits = { civilian = { small = "GFX_idea_generic_political_advisor_europe_5" } }
+		advisor = {
+			slot = political_advisor
+			idea_token = HLN_adv_recruiter
+			allowed = { original_tag = HLN }
+			traits = { HLN_village_recruiter_trait }
+			cost = 100
+			ai_will_do = { factor = 3.0 }
+		}
+	}
+	HLN_adv_refugee_warden = {
+		name = HLN_adv_refugee_warden
+		portraits = { civilian = { small = "GFX_idea_generic_political_advisor_europe_6" } }
+		advisor = {
+			slot = political_advisor
+			idea_token = HLN_adv_refugee_warden
+			allowed = { original_tag = HLN }
+			traits = { HLN_refugee_warden_trait }
+			cost = 100
+			ai_will_do = { factor = 2.0 }
+		}
+	}
+
+	# --- Fortress & Mine #6 Advisors ---
+	HLN_adv_concrete_engineer = {
+		name = HLN_adv_concrete_engineer
+		portraits = { civilian = { small = "GFX_idea_generic_political_advisor_europe_1" } }
+		advisor = {
+			slot = political_advisor
+			idea_token = HLN_adv_concrete_engineer
+			allowed = { original_tag = HLN }
+			traits = { HLN_concrete_engineer_trait }
+			cost = 120
+			ai_will_do = { factor = 2.5 }
+		}
+	}
+	HLN_adv_steel_broker = {
+		name = HLN_adv_steel_broker
+		portraits = { civilian = { small = "GFX_idea_generic_political_advisor_europe_2" } }
+		advisor = {
+			slot = political_advisor
+			idea_token = HLN_adv_steel_broker
+			allowed = { original_tag = HLN }
+			traits = { HLN_steel_broker_trait }
+			cost = 120
+			ai_will_do = { factor = 2.0 }
 		}
 	}
 }

@@ -2,13 +2,97 @@ capital = 113
 oob = "HLN_1936"
 
 recruit_character = HLN_commander_hlynky
+recruit_character = HLN_adv_communist
+recruit_character = HLN_adv_fascist
+recruit_character = HLN_adv_democratic
+recruit_character = HLN_adv_neutral
+recruit_character = HLN_adv_recruiter
+recruit_character = HLN_adv_refugee_warden
+recruit_character = HLN_adv_concrete_engineer
+recruit_character = HLN_adv_steel_broker
 
 set_research_slots = 3
 set_stability = 0.55
 set_war_support = 0.30
 
+add_ideas = {
+	low_economic_mobilisation
+	limited_conscription
+	HLN_between_hammer_and_anvil
+	HLN_every_man_counts
+	HLN_our_mind_is_everything
+	HLN_encircled_microstate
+	HLN_acute_manpower_crisis
+	HLN_ready_garrison
+}
+
+add_manpower = 900
+add_equipment_to_stockpile = {
+	type = infantry_equipment
+	amount = 600
+	producer = HLN
+}
+
 set_technology = {
 	infantry_weapons = 1
+	basic_fortification_tech = 1
+	tech_support = 1
+	tech_engineers = 1
+}
+
+instant_effect = {
+	add_equipment_production = {
+		equipment = {
+			type = infantry_equipment_0
+			creator = "HLN"
+		}
+		requested_factories = 1
+		progress = 0.5
+		efficiency = 50
+	}
+	add_equipment_production = {
+		equipment = {
+			type = support_equipment_1
+			creator = "HLN"
+		}
+		requested_factories = 1
+		progress = 0.5
+		efficiency = 50
+	}
+}
+
+if = {
+	limit = { has_dlc = "By Blood Alone" }
+	set_technology = {
+		iw_small_airframe = 1
+		aa_lmg = 1
+		engines_1 = 1
+		early_bombs = 1
+	}
+	create_equipment_variant = {
+		name = "Hlynky Fighter I"
+		type = small_plane_airframe_0
+		modules = {
+			fixed_main_weapon_slot = light_mg_2x
+			engine_type_slot = engine_1_1x
+			special_type_slot_1 = empty
+		}
+	}
+	create_equipment_variant = {
+		name = "Hlynky CAS I"
+		type = small_plane_cas_airframe_0
+		modules = {
+			fixed_main_weapon_slot = small_bomb_bay
+			engine_type_slot = engine_1_1x
+			special_type_slot_1 = empty
+		}
+	}
+	else = {
+		set_technology = {
+			early_fighter = 1
+			CAS1 = 1
+		}
+	}
 }
 
 set_politics = {
@@ -24,3 +108,7 @@ set_popularities = {
 	communism = 10
 	fascism = 10
 }
+
+recruit_character = HLN_gen_army_chief
+recruit_character = HLN_gen_navy_chief
+recruit_character = HLN_gen_air_chief

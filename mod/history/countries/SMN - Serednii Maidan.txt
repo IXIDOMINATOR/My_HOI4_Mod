@@ -22,3 +22,7 @@ set_popularities = {
 	communism = 10
 	fascism = 10
 }
+
+recruit_character = SMN_gen_army_chief
+recruit_character = SMN_gen_navy_chief
+recruit_character = SMN_gen_air_chief
