@@ -55,8 +55,8 @@
  STR_bbk_alcohol_tt:0 "§G+30 Raid Prep§!"
  STR_pacify_babianka_tt:0 "Unlocks §YSpirit Night Raid Prep§! decisions. Crackdown causes §R+10 Babianka Unrest§!."
  STR_spirit_night_tt:0 "Outcome depends on §YSpirit Night Raid Prep§!: §G75+§! Clean Raid, §Y40-74§! Messy Raid, §R<40§! Immediate BBK Uprising!"
- OTN_support_babianka_tt:0 "Increases Strupkiv's §RBabianka Unrest +12§! and §R+1 rebel division§! (max 7)."
- FRU_shelter_babianka_tt:0 "Increases Strupkiv's §RBabianka Unrest +12§! (§R+18§! if forest cleared) and §R+1 rebel division§! (max 7)."
+ OTN_support_babianka_tt:0 "Increases Strupkiv's §RBabianka Unrest +12§! and §R+1 rebel division§! (max 16)."
+ FRU_shelter_babianka_tt:0 "Increases Strupkiv's §RBabianka Unrest +12§! (§R+18§! if forest cleared) and §R+1 rebel division§! (max 16)."
 
  # Events
  str_bab.1.t:0 "Clean Spirit Night"

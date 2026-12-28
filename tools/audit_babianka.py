@@ -97,7 +97,7 @@ def static_checks(states):
 def simulate_war(str_bats, bbk_divs, str_pop_rem, str_civ_rem, bbk_pop, bbk_civ,
                  str_roshen_start, tax_rate=20, max_weeks=52):
     """Discrete-time weekly Lanchester combat + economy model for STR vs BBK."""
-    bbk_bats = bbk_divs * 4.0  # 4-battalion Babianka Village Militia
+    bbk_bats = bbk_divs * 2.0  # 2-battalion Babianka Village Militia
     str_force = float(str_bats) - 1.5  # reflects -300 manpower / -150 rifle defections
     bbk_force = float(bbk_bats)
 
@@ -147,7 +147,7 @@ def simulate_crisis(name, states, str_bats, tax_rate=20, prep_decisions=False,
                     monopoly_wk=None, otn_fru_intervene=False):
     unrest = 35
     prep = 0
-    rebel_divs = 5
+    rebel_divs = 12
     crisis_weeks = 0
     eco = 0
     str_pop_all = sum(s["pop"] for s in states.values() if s["owner"] == "STR")
@@ -183,7 +183,7 @@ def simulate_crisis(name, states, str_bats, tax_rate=20, prep_decisions=False,
             unrest = min(100, unrest + 10)
         if otn_fru_intervene and unrest >= 40 and wk % 7 == 0:
             unrest = min(100, unrest + 12 + (6 if deforest_wk and wk >= deforest_wk else 0))
-            rebel_divs = min(9, rebel_divs + 1)
+            rebel_divs = min(16, rebel_divs + 1)
 
         if prep_decisions and wk >= 2:
             if not used_alc and roshen >= 15:
