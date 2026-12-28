@@ -1,0 +1,70 @@
+STR_aization_category = {
+	STR_expand_server_rack = {
+		icon = generic_research
+		cost = 25
+		days_re_enable = 60
+
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = STR_ai_below_100_tt
+				check_variable = { var = str_ai_power value = 100 compare = less_than }
+			}
+			custom_trigger_tooltip = {
+				tooltip = STR_need_25_roshen_tt
+				check_variable = { var = roshen_chocolates value = 25 compare = greater_than_or_equals }
+			}
+		}
+
+		complete_effect = {
+			subtract_from_variable = { roshen_chocolates = 25 }
+			add_to_variable = { str_ai_power = 5 }
+			add_to_variable = { eco_damage = 5 }
+			STR_aization_recalculate = yes
+			prk_ecology_recalculate = yes
+			roshen_recalculate_economy = yes
+			custom_effect_tooltip = STR_ai_plus_5_eco_5_tt
+		}
+
+		ai_will_do = {
+			base = 3
+			modifier = {
+				factor = 0
+				check_variable = { var = eco_damage value = 55 compare = greater_than_or_equals }
+			}
+		}
+	}
+
+	STR_eco_mitigation_drive = {
+		icon = generic_political_actions
+		cost = 20
+		days_re_enable = 60
+
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = STR_eco_above_0_tt
+				check_variable = { var = eco_damage value = 0 compare = greater_than }
+			}
+			custom_trigger_tooltip = {
+				tooltip = STR_need_20_roshen_tt
+				check_variable = { var = roshen_chocolates value = 20 compare = greater_than_or_equals }
+			}
+		}
+
+		complete_effect = {
+			subtract_from_variable = { roshen_chocolates = 20 }
+			subtract_from_variable = { eco_damage = 5 }
+			STR_aization_recalculate = yes
+			prk_ecology_recalculate = yes
+			roshen_recalculate_economy = yes
+			custom_effect_tooltip = STR_eco_minus_5_tt
+		}
+
+		ai_will_do = {
+			base = 2
+			modifier = {
+				factor = 5
+				check_variable = { var = eco_damage value = 40 compare = greater_than_or_equals }
+			}
+		}
+	}
+}

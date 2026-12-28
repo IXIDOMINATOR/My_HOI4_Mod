@@ -64,6 +64,7 @@ equipments = {
 		is_archetype = yes
 		is_buildable = no
 		can_license = no
+		picture = archetype_rocket_artillery_equipment
 		type = missile
 		group_by = type
 		sprite = missile_default

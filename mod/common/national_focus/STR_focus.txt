@@ -15,101 +15,61 @@ focus_tree = {
 		x = 50
 		y = 1000
 	}
+
+	# ==========================================================================
+	# BRANCH A — FOREIGN POLICY & SRA (x = 33..39, y = 1..3)
+	# ==========================================================================
 	focus = {
-		id = str_focus_tree_focus_1
-		icon = GFX_goal_generic_construct_civ_factory
-		x = 47
+		id = STR_reclaim_territories_course
+		icon = GFX_goal_generic_territory_or_war
+		x = 36
 		y = 1
-		cost = 5
-		mutually_exclusive = {
-			focus = str_focus_tree_focus_22
-		}
+		cost = 7
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_ANNEXATION }
 		ai_will_do = {
-			factor = 1
-		}
-		allow_branch = {
-			NOT = {
-				has_country_flag = STR_path_democracy
-			}
+			factor = 4
 		}
 		completion_reward = {
-			set_country_flag = STR_path_dictatorship
-			add_political_power = 100
-			mark_focus_tree_layout_dirty = yes
-		}
-	}
-	focus = {
-		id = str_focus_tree_focus_2
-		icon = GFX_goal_generic_construct_civ_factory
-		x = -11
-		y = 0
-		relative_position_id = str_focus_tree_focus_1
-		cost = 10
-		ai_will_do = {
-			factor = 1
-		}
-		completion_reward = {
-			add_war_support = 0.1
+			add_war_support = 0.10
 			add_popularity = {
 				ideology = fascism
-				popularity = 0.1
+				popularity = 0.05
+			}
+			every_state = {
+				limit = {
+					OR = {
+						state = 579
+						state = 422
+						state = 580
+						state = 462
+					}
+					NOT = { is_core_of = STR }
+					NOT = { is_claimed_by = STR }
+				}
+				add_claim_by = STR
 			}
 		}
 	}
+
 	focus = {
-		id = str_focus_tree_focus_3
-		icon = GFX_goal_generic_construct_civ_factory
-		x = 5
-		y = 2
-		relative_position_id = str_focus_tree_focus_1
-		cost = 5
-		prerequisite = {
-			focus = str_focus_tree_focus_5
-		}
-		mutually_exclusive = {
-			focus = str_focus_tree_focus_21
-		}
-		ai_will_do = {
-			factor = 1
-		}
-		completion_reward = { }
-	}
-	focus = {
-		id = str_focus_tree_focus_5
-		icon = GFX_goal_generic_construct_civ_factory
-		x = 0
-		y = 1
-		relative_position_id = str_focus_tree_focus_1
-		cost = 10
-		prerequisite = {
-			focus = str_focus_tree_focus_1
-		}
-		ai_will_do = {
-			factor = 1
-		}
-		completion_reward = { }
-	}
-	focus = {
-		id = str_focus_tree_focus_6
+		id = STR_support_sra
 		icon = GFX_goal_generic_dangerous_deal
 		x = -1
 		y = 1
-		relative_position_id = str_focus_tree_focus_2
+		relative_position_id = STR_reclaim_territories_course
 		cost = 5
 		prerequisite = {
-			focus = str_focus_tree_focus_2
+			focus = STR_reclaim_territories_course
 		}
 		mutually_exclusive = {
-			focus = str_focus_tree_focus_7
+			focus = STR_bet_on_diplomacy
 		}
 		search_filters = { FOCUS_FILTER_POLITICAL }
 		ai_will_do = {
 			factor = 5
 		}
 		allow_branch = {
-			NOT = {
-				has_country_flag = STR_diplomacy_path
-			}
+			NOT = { has_country_flag = STR_diplomacy_path }
 		}
 		completion_reward = {
 			set_country_flag = STR_sra_support_unlocked
@@ -118,107 +78,62 @@ focus_tree = {
 			custom_effect_tooltip = STR_support_sra_tt
 		}
 	}
+
 	focus = {
-		id = str_focus_tree_focus_7
+		id = STR_bet_on_diplomacy
 		icon = GFX_goal_generic_improve_relations
 		x = 1
 		y = 1
-		relative_position_id = str_focus_tree_focus_2
+		relative_position_id = STR_reclaim_territories_course
 		cost = 5
 		prerequisite = {
-			focus = str_focus_tree_focus_2
+			focus = STR_reclaim_territories_course
 		}
 		mutually_exclusive = {
-			focus = str_focus_tree_focus_6
+			focus = STR_support_sra
 		}
 		search_filters = { FOCUS_FILTER_POLITICAL }
 		ai_will_do = {
 			factor = 3
 		}
 		allow_branch = {
-			NOT = {
-				has_country_flag = STR_sra_support_unlocked
-			}
+			NOT = { has_country_flag = STR_sra_support_unlocked }
 		}
 		completion_reward = {
 			set_country_flag = STR_diplomacy_path
-			add_political_power = 75
+			add_political_power = 50
 			if = {
-				limit = {
-					country_exists = HLS
-				}
-				add_opinion_modifier = {
-					target = HLS
-					modifier = medium_increase
-				}
+				limit = { country_exists = HLS }
+				add_opinion_modifier = { target = HLS modifier = medium_increase }
+			}
+			if = {
+				limit = { country_exists = BDN }
+				add_opinion_modifier = { target = BDN modifier = medium_increase }
 			}
 			mark_focus_tree_layout_dirty = yes
 			custom_effect_tooltip = STR_diplomacy_path_tt
 		}
 	}
+
 	focus = {
-		id = str_focus_tree_focus_8
-		icon = GFX_goal_generic_construct_civ_factory
-		x = 0
-		y = 1
-		relative_position_id = str_focus_tree_focus_7
-		cost = 10
-		prerequisite = {
-			focus = str_focus_tree_focus_7
-		}
-		ai_will_do = {
-			factor = 1
-		}
-		completion_reward = { }
-	}
-	focus = {
-		id = str_focus_tree_focus_9
-		icon = GFX_goal_generic_construct_civ_factory
-		x = 2
-		y = 1
-		relative_position_id = str_focus_tree_focus_7
-		cost = 10
-		prerequisite = {
-			focus = str_focus_tree_focus_7
-		}
-		ai_will_do = {
-			factor = 1
-		}
-		completion_reward = { }
-	}
-	focus = {
-		id = str_focus_tree_focus_10
+		id = STR_monastyrskyi_ultimatum
 		icon = GFX_goal_generic_demand_territory
 		x = -2
 		y = 1
-		relative_position_id = str_focus_tree_focus_6
+		relative_position_id = STR_support_sra
 		cost = 5
 		prerequisite = {
-			focus = str_focus_tree_focus_6
+			focus = STR_support_sra
 		}
 		search_filters = { FOCUS_FILTER_ANNEXATION }
 		bypass = {
 			OR = {
-				NOT = {
-					country_exists = HLS
-				}
+				NOT = { country_exists = HLS }
 				has_country_flag = STR_sra_west_resolved
 				AND = {
-					NOT = {
-						579 = {
-							is_owned_by = HLS
-						}
-					}
-					NOT = {
-						422 = {
-							is_owned_by = HLS
-						}
-					}
-					NOT = {
-						SRA = {
-							is_subject_of = HLS
-						}
-					}
+					NOT = { 579 = { is_owned_by = HLS } }
+					NOT = { 422 = { is_owned_by = HLS } }
+					NOT = { SRA = { is_subject_of = HLS } }
 				}
 			}
 		}
@@ -227,42 +142,30 @@ focus_tree = {
 		}
 		completion_reward = {
 			HLS = {
-				country_event = {
-					id = str_sra.1
-					days = 1
-				}
+				country_event = { id = str_sra.1 days = 1 }
 			}
 			custom_effect_tooltip = STR_ultimatum_holoskiv_tt
 		}
 	}
+
 	focus = {
-		id = str_focus_tree_focus_11
+		id = STR_zorepadnyi_ultimatum
 		icon = GFX_goal_generic_demand_territory
 		x = 0
 		y = 1
-		relative_position_id = str_focus_tree_focus_6
+		relative_position_id = STR_support_sra
 		cost = 5
 		prerequisite = {
-			focus = str_focus_tree_focus_6
+			focus = STR_support_sra
 		}
 		search_filters = { FOCUS_FILTER_ANNEXATION }
 		bypass = {
 			OR = {
-				NOT = {
-					country_exists = BDN
-				}
+				NOT = { country_exists = BDN }
 				has_country_flag = STR_sra_east_resolved
 				AND = {
-					NOT = {
-						580 = {
-							is_owned_by = BDN
-						}
-					}
-					NOT = {
-						462 = {
-							is_owned_by = BDN
-						}
-					}
+					NOT = { 580 = { is_owned_by = BDN } }
+					NOT = { 462 = { is_owned_by = BDN } }
 				}
 			}
 		}
@@ -271,609 +174,684 @@ focus_tree = {
 		}
 		completion_reward = {
 			BDN = {
-				country_event = {
-					id = str_sra.3
-					days = 1
-				}
+				country_event = { id = str_sra.3 days = 1 }
 			}
 			custom_effect_tooltip = STR_ultimatum_bodnariv_tt
 		}
 	}
+
 	focus = {
-		id = str_focus_tree_focus_12
-		icon = GFX_goal_generic_construct_civ_factory
+		id = STR_monastyrskyi_consensus
+		icon = GFX_goal_generic_national_unity
 		x = 0
-		y = 2
-		relative_position_id = str_focus_tree_focus_5
-		cost = 10
+		y = 1
+		relative_position_id = STR_bet_on_diplomacy
+		cost = 7
 		prerequisite = {
-			focus = str_focus_tree_focus_32
+			focus = STR_bet_on_diplomacy
 		}
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = STR_need_150_roshen_tt
+				check_variable = { var = roshen_chocolates value = 150 compare = greater_than_or_equals }
+			}
+		}
+		bypass = {
+			OR = {
+				NOT = { country_exists = HLS }
+				has_country_flag = STR_sra_west_resolved
+				AND = {
+					owns_state = 579
+					owns_state = 422
+				}
+			}
+		}
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_ANNEXATION }
 		ai_will_do = {
-			factor = 1
+			factor = 5
 		}
-		completion_reward = { }
+		completion_reward = {
+			HLS = {
+				country_event = { id = str_flavor.2 days = 1 }
+			}
+			custom_effect_tooltip = STR_monastyrskyi_consensus_tt
+		}
 	}
+
 	focus = {
-		id = str_focus_tree_focus_13
-		icon = GFX_goal_generic_construct_civ_factory
-		x = 0
-		y = 2
-		relative_position_id = str_focus_tree_focus_12
-		cost = 5
-		prerequisite = {
-			focus = str_focus_tree_focus_12
-		}
-		ai_will_do = {
-			factor = 1
-		}
-		completion_reward = { }
-	}
-	focus = {
-		id = str_focus_tree_focus_14
-		icon = GFX_goal_generic_construct_civ_factory
+		id = STR_zorepadnyi_consensus
+		icon = GFX_goal_generic_national_unity
 		x = 2
-		y = 2
-		relative_position_id = str_focus_tree_focus_12
-		cost = 5
+		y = 1
+		relative_position_id = STR_bet_on_diplomacy
+		cost = 7
 		prerequisite = {
-			focus = str_focus_tree_focus_12
+			focus = STR_bet_on_diplomacy
 		}
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = STR_need_60_roshen_tt
+				check_variable = { var = roshen_chocolates value = 60 compare = greater_than_or_equals }
+			}
+		}
+		bypass = {
+			OR = {
+				NOT = { country_exists = BDN }
+				has_country_flag = STR_sra_east_resolved
+				AND = {
+					owns_state = 580
+					owns_state = 462
+				}
+			}
+		}
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_ANNEXATION }
 		ai_will_do = {
-			factor = 1
+			factor = 5
 		}
-		completion_reward = { }
+		completion_reward = {
+			BDN = {
+				country_event = { id = str_flavor.5 days = 1 }
+			}
+			custom_effect_tooltip = STR_zorepadnyi_consensus_tt
+		}
 	}
+
+	# ==========================================================================
+	# BRANCH B — INTERNAL POLITICS, "U CHOBANIUKA" & BABIANKA (x = 41..52)
+	# ==========================================================================
 	focus = {
-		id = str_focus_tree_focus_15
-		icon = GFX_goal_generic_construct_civ_factory
-		x = -2
-		y = 2
-		relative_position_id = str_focus_tree_focus_12
+		id = STR_one_village_one_leader
+		icon = GFX_goal_support_fascism
+		x = 47
+		y = 1
 		cost = 5
-		prerequisite = {
-			focus = str_focus_tree_focus_12
-		}
+		search_filters = { FOCUS_FILTER_POLITICAL }
 		ai_will_do = {
-			factor = 1
+			factor = 10
 		}
-		completion_reward = { }
+		completion_reward = {
+			set_country_flag = STR_path_dictatorship
+			add_political_power = 75
+			add_popularity = {
+				ideology = fascism
+				popularity = 0.05
+			}
+		}
 	}
+
 	focus = {
-		id = str_focus_tree_focus_16
-		icon = GFX_goal_generic_construct_civ_factory
+		id = STR_oppress_opposition
+		icon = GFX_goal_generic_political_pressure
 		x = 0
 		y = 1
-		relative_position_id = str_focus_tree_focus_13
-		cost = 10
+		relative_position_id = STR_one_village_one_leader
+		cost = 7
 		prerequisite = {
-			focus = str_focus_tree_focus_13
-			focus = str_focus_tree_focus_15
-			focus = str_focus_tree_focus_14
+			focus = STR_one_village_one_leader
 		}
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
 		ai_will_do = {
-			factor = 1
+			factor = 8
 		}
-		completion_reward = { }
+		completion_reward = {
+			add_stability = 0.05
+			add_popularity = {
+				ideology = democratic
+				popularity = -0.10
+			}
+			add_popularity = {
+				ideology = fascism
+				popularity = 0.05
+			}
+			add_ideas = STR_iron_hand
+		}
 	}
+
+	# "U Chobaniuka" Monopoly Sub-Branch (Roshen Economy Synergy)
 	focus = {
-		id = str_focus_tree_focus_17
-		icon = GFX_goal_generic_construct_civ_factory
-		x = 0
+		id = STR_u_chobaniuka
+		icon = GFX_goal_generic_consumer_goods
+		x = -5
 		y = 1
-		relative_position_id = str_focus_tree_focus_16
-		cost = 10
+		relative_position_id = STR_oppress_opposition
+		cost = 7
 		prerequisite = {
-			focus = str_focus_tree_focus_16
+			focus = STR_oppress_opposition
 		}
+		search_filters = { FOCUS_FILTER_INDUSTRY }
 		ai_will_do = {
-			factor = 1
+			factor = 6
 		}
-		completion_reward = { }
+		completion_reward = {
+			49 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = industrial_complex
+					level = 1
+					instant_build = yes
+				}
+			}
+			roshen_recalculate_economy = yes
+		}
 	}
+
 	focus = {
-		id = str_focus_tree_focus_18
-		icon = GFX_goal_generic_construct_civ_factory
+		id = STR_restaurant
+		icon = GFX_goal_generic_trade
 		x = -1
 		y = 1
-		relative_position_id = str_focus_tree_focus_17
+		relative_position_id = STR_u_chobaniuka
+		cost = 5
+		prerequisite = {
+			focus = STR_u_chobaniuka
+		}
+		search_filters = { FOCUS_FILTER_STABILITY FOCUS_FILTER_INDUSTRY }
+		ai_will_do = {
+			factor = 5
+		}
+		completion_reward = {
+			add_ideas = STR_u_chobaniuka_restaurant
+			add_to_variable = { roshen_extra_weekly_income = 2.5 }
+			roshen_recalculate_economy = yes
+			custom_effect_tooltip = STR_roshen_plus_2_5_tt
+		}
+	}
+
+	focus = {
+		id = STR_store
+		icon = GFX_goal_generic_positive_trade_relations
+		x = 1
+		y = 1
+		relative_position_id = STR_u_chobaniuka
+		cost = 5
+		prerequisite = {
+			focus = STR_u_chobaniuka
+		}
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = {
+			factor = 5
+		}
+		completion_reward = {
+			add_ideas = STR_u_chobaniuka_store
+			add_to_variable = { roshen_extra_weekly_income = 2.5 }
+			roshen_recalculate_economy = yes
+			custom_effect_tooltip = STR_roshen_plus_2_5_tt
+		}
+	}
+
+	focus = {
+		id = STR_one_village_one_business
+		icon = GFX_goal_generic_construct_civ_factory
+		x = 1
+		y = 1
+		relative_position_id = STR_restaurant
+		cost = 7
+		prerequisite = {
+			focus = STR_restaurant
+		}
+		prerequisite = {
+			focus = STR_store
+		}
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = {
+			factor = 6
+		}
+		completion_reward = {
+			add_ideas = STR_u_chobaniuka_monopoly_1
+			50 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = industrial_complex
+					level = 1
+					instant_build = yes
+				}
+			}
+			roshen_recalculate_economy = yes
+		}
+	}
+
+	focus = {
+		id = STR_absolute_monopoly
+		icon = GFX_goal_generic_production2
+		x = 0
+		y = 1
+		relative_position_id = STR_one_village_one_business
 		cost = 10
 		prerequisite = {
-			focus = str_focus_tree_focus_17
+			focus = STR_one_village_one_business
+		}
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_POLITICAL }
+		ai_will_do = {
+			factor = 6
+		}
+		completion_reward = {
+			swap_ideas = {
+				remove_idea = STR_u_chobaniuka_monopoly_1
+				add_idea = STR_u_chobaniuka_monopoly_2
+			}
+			add_to_variable = { roshen_chocolates = 40 }
+			add_to_variable = { roshen_extra_weekly_income = 5.0 }
+			roshen_recalculate_economy = yes
+			custom_effect_tooltip = STR_absolute_monopoly_tt
+		}
+	}
+
+	# Babianka Purge Sub-Branch
+	focus = {
+		id = STR_pacify_babianka
+		icon = GFX_goal_generic_military_deal
+		x = 5
+		y = 1
+		relative_position_id = STR_oppress_opposition
+		cost = 5
+		prerequisite = {
+			focus = STR_oppress_opposition
+		}
+		search_filters = { FOCUS_FILTER_WAR_SUPPORT }
+		ai_will_do = {
+			factor = 6
+		}
+		completion_reward = {
+			add_stability = -0.05
+			add_war_support = 0.05
+			add_command_power = 15
+		}
+	}
+
+	focus = {
+		id = STR_spirit_night
+		icon = GFX_goal_generic_secret_weapon
+		x = 0
+		y = 1
+		relative_position_id = STR_pacify_babianka
+		cost = 5
+		prerequisite = {
+			focus = STR_pacify_babianka
+		}
+		search_filters = { FOCUS_FILTER_STABILITY FOCUS_FILTER_WAR_SUPPORT FOCUS_FILTER_INDUSTRY }
+		ai_will_do = {
+			factor = 8
+		}
+		completion_reward = {
+			country_event = { id = str_flavor.1 days = 1 }
+		}
+	}
+
+	# ==========================================================================
+	# BRANCH C — GREAT AI-ZATION, ECOLOGY, SINGULARITY & EXPANSION (x = 44..53)
+	# ==========================================================================
+	focus = {
+		id = STR_great_aization
+		icon = GFX_goal_generic_radar
+		x = 0
+		y = 1
+		relative_position_id = STR_oppress_opposition
+		cost = 7
+		prerequisite = {
+			focus = STR_oppress_opposition
+		}
+		search_filters = { FOCUS_FILTER_RESEARCH FOCUS_FILTER_POLITICAL }
+		ai_will_do = {
+			factor = 8
+		}
+		completion_reward = {
+			set_country_flag = STR_aization_unlocked
+			add_to_variable = { str_ai_power = 5 }
+			add_to_variable = { eco_damage = 5 }
+			STR_aization_recalculate = yes
+			prk_ecology_recalculate = yes
+			custom_effect_tooltip = STR_ai_plus_5_eco_5_tt
+		}
+	}
+
+	focus = {
+		id = STR_build_datacenters
+		icon = GFX_goal_generic_scientific_exchange
+		x = 0
+		y = 1
+		relative_position_id = STR_great_aization
+		cost = 10
+		prerequisite = {
+			focus = STR_great_aization
+		}
+		search_filters = { FOCUS_FILTER_RESEARCH FOCUS_FILTER_INDUSTRY }
+		ai_will_do = {
+			factor = 7
+		}
+		completion_reward = {
+			add_to_variable = { str_ai_power = 5 }
+			add_to_variable = { eco_damage = 8 }
+			subtract_from_variable = { roshen_extra_weekly_income = 2.0 }
+			add_tech_bonus = {
+				name = STR_datacenter_electronics
+				bonus = 1.0
+				uses = 1
+				category = electronics
+			}
+			49 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = industrial_complex
+					level = 1
+					instant_build = yes
+				}
+			}
+			STR_aization_recalculate = yes
+			prk_ecology_recalculate = yes
+			roshen_recalculate_economy = yes
+			custom_effect_tooltip = STR_datacenter_tt
+		}
+	}
+
+	focus = {
+		id = STR_ai_agriculture
+		icon = GFX_goal_generic_construct_infrastructure
+		x = -2
+		y = 1
+		relative_position_id = STR_build_datacenters
+		cost = 5
+		prerequisite = {
+			focus = STR_build_datacenters
+		}
+		search_filters = { FOCUS_FILTER_MANPOWER FOCUS_FILTER_RESEARCH }
+		ai_will_do = {
+			factor = 5
+		}
+		completion_reward = {
+			add_to_variable = { str_ai_power = 5 }
+			add_to_variable = { eco_damage = 4 }
+			add_manpower = 750
+			STR_aization_recalculate = yes
+			prk_ecology_recalculate = yes
+			custom_effect_tooltip = STR_ai_plus_5_eco_4_tt
+		}
+	}
+
+	focus = {
+		id = STR_ai_military
+		icon = GFX_goal_generic_army_doctrines
+		x = 0
+		y = 1
+		relative_position_id = STR_build_datacenters
+		cost = 5
+		prerequisite = {
+			focus = STR_build_datacenters
+		}
+		search_filters = { FOCUS_FILTER_RESEARCH FOCUS_FILTER_ARMY_XP }
+		ai_will_do = {
+			factor = 6
+		}
+		completion_reward = {
+			add_to_variable = { str_ai_power = 5 }
+			add_to_variable = { eco_damage = 4 }
+			army_experience = 15
+			add_tech_bonus = {
+				name = STR_ai_drones_bonus
+				bonus = 0.75
+				uses = 1
+				category = prk_drones_tech
+			}
+			STR_aization_recalculate = yes
+			prk_ecology_recalculate = yes
+			custom_effect_tooltip = STR_ai_plus_5_eco_4_tt
+		}
+	}
+
+	focus = {
+		id = STR_bot_farms
+		icon = GFX_goal_generic_propaganda
+		x = 2
+		y = 1
+		relative_position_id = STR_build_datacenters
+		cost = 5
+		prerequisite = {
+			focus = STR_build_datacenters
+		}
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = {
+			factor = 5
+		}
+		completion_reward = {
+			add_to_variable = { str_ai_power = 5 }
+			add_to_variable = { eco_damage = 4 }
+			add_political_power = 50
+			add_popularity = {
+				ideology = fascism
+				popularity = 0.05
+			}
+			every_neighbor_country = {
+				add_opinion_modifier = { target = STR modifier = small_decrease }
+			}
+			STR_aization_recalculate = yes
+			prk_ecology_recalculate = yes
+			custom_effect_tooltip = STR_ai_plus_5_eco_4_tt
+		}
+	}
+
+	# Optional Ecology Destruction Micro-Branch: Deforestation -> Project Atlantis
+	focus = {
+		id = STR_deforestation
+		icon = GFX_goal_generic_construct_civilian
+		x = 4
+		y = 1
+		relative_position_id = STR_build_datacenters
+		cost = 7
+		prerequisite = {
+			focus = STR_build_datacenters
+		}
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_RESEARCH }
+		ai_will_do = {
+			factor = 4
+		}
+		completion_reward = {
+			set_country_flag = STR_forest_cleared
+			set_global_flag = STR_strupkiv_forest_cleared
+			add_to_variable = { str_ai_power = 10 }
+			add_to_variable = { eco_damage = 15 }
+			49 = {
+				add_extra_state_shared_building_slots = 2
+				add_resource = { type = steel amount = 4 }
+			}
+			if = {
+				limit = { country_exists = FRU }
+				add_opinion_modifier = { target = FRU modifier = medium_decrease }
+			}
+			STR_aization_recalculate = yes
+			prk_ecology_recalculate = yes
+			# Hook point: future trees.bmp -> swappable 3D entity forest clearing around Strupkiv (state 49 / 160)
+			custom_effect_tooltip = STR_deforestation_tt
+		}
+	}
+
+	focus = {
+		id = STR_project_atlantis
+		icon = GFX_goal_generic_navy_cruiser
+		x = 0
+		y = 1
+		relative_position_id = STR_deforestation
+		cost = 10
+		prerequisite = {
+			focus = STR_deforestation
+		}
+		search_filters = { FOCUS_FILTER_RESEARCH FOCUS_FILTER_STABILITY }
+		ai_will_do = {
+			factor = 3
+		}
+		completion_reward = {
+			set_country_flag = STR_atlantis_completed
+			add_to_variable = { str_ai_power = 15 }
+			add_to_variable = { eco_damage = 30 }
+			add_stability = -0.15
+			add_tech_bonus = {
+				name = STR_atlantis_computing
+				bonus = 1.0
+				uses = 2
+				category = computing_tech
+			}
+			if = {
+				limit = { country_exists = FRU }
+				FRU = { country_event = { id = str_flavor.8 days = 2 } }
+			}
+			if = {
+				limit = { country_exists = OTN }
+				OTN = { country_event = { id = str_flavor.8 days = 2 } }
+			}
+			if = {
+				limit = { country_exists = HLS }
+				HLS = { country_event = { id = str_flavor.8 days = 2 } }
+			}
+			STR_aization_recalculate = yes
+			prk_ecology_recalculate = yes
+			custom_effect_tooltip = STR_atlantis_tt
+		}
+	}
+
+	# Convergence: Model "Geminenko" (Atlantis is OPTIONAL!)
+	focus = {
+		id = STR_model_geminenko
+		icon = GFX_goal_generic_radar
+		x = 0
+		y = 2
+		relative_position_id = STR_ai_military
+		cost = 10
+		prerequisite = {
+			focus = STR_ai_agriculture
+		}
+		prerequisite = {
+			focus = STR_ai_military
+		}
+		prerequisite = {
+			focus = STR_bot_farms
+		}
+		search_filters = { FOCUS_FILTER_RESEARCH FOCUS_FILTER_POLITICAL }
+		ai_will_do = {
+			factor = 8
+		}
+		completion_reward = {
+			add_to_variable = { str_ai_power = 5 }
+			add_to_variable = { eco_damage = 5 }
+			add_political_power = 50
+			STR_aization_recalculate = yes
+			prk_ecology_recalculate = yes
+			custom_effect_tooltip = STR_ai_plus_5_eco_5_tt
+		}
+	}
+
+	focus = {
+		id = STR_technofascism
+		icon = GFX_goal_support_fascism
+		x = 0
+		y = 1
+		relative_position_id = STR_model_geminenko
+		cost = 7
+		prerequisite = {
+			focus = STR_model_geminenko
+		}
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_RESEARCH }
+		ai_will_do = {
+			factor = 8
+		}
+		completion_reward = {
+			add_to_variable = { str_ai_power = 5 }
+			add_to_variable = { eco_damage = 5 }
+			add_ideas = STR_technofascism_spirit
+			STR_aization_recalculate = yes
+			prk_ecology_recalculate = yes
+			custom_effect_tooltip = STR_ai_plus_5_eco_5_tt
+		}
+	}
+
+	# Fork: Leader Above All vs. Technological Singularity
+	focus = {
+		id = STR_leader_above_all
+		icon = GFX_goal_generic_political_pressure
+		x = -1
+		y = 1
+		relative_position_id = STR_technofascism
+		cost = 10
+		prerequisite = {
+			focus = STR_technofascism
 		}
 		mutually_exclusive = {
-			focus = str_focus_tree_focus_19
+			focus = STR_tech_singularity
 		}
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
 		ai_will_do = {
-			factor = 1
-		}
-		allow_branch = {
-			NOT = {
-				has_country_flag = STR_path_singularity
-			}
-		}
-		offset = {
-			x = 1
-			y = 0
-			trigger = {
-				has_country_flag = STR_path_leader_above_all
-			}
+			factor = 5
 		}
 		completion_reward = {
 			set_country_flag = STR_path_leader_above_all
-			mark_focus_tree_layout_dirty = yes
+			add_stability = 0.05
+			add_political_power = 100
 		}
 	}
+
 	focus = {
-		id = str_focus_tree_focus_19
-		icon = GFX_goal_generic_construct_civ_factory
+		id = STR_tech_singularity
+		icon = GFX_goal_generic_secret_weapon
 		x = 1
 		y = 1
-		relative_position_id = str_focus_tree_focus_17
+		relative_position_id = STR_technofascism
 		cost = 10
 		prerequisite = {
-			focus = str_focus_tree_focus_17
+			focus = STR_technofascism
 		}
 		mutually_exclusive = {
-			focus = str_focus_tree_focus_18
+			focus = STR_leader_above_all
 		}
+		search_filters = { FOCUS_FILTER_RESEARCH FOCUS_FILTER_POLITICAL }
 		ai_will_do = {
-			factor = 1
-		}
-		allow_branch = {
-			NOT = {
-				has_country_flag = STR_path_leader_above_all
-			}
-		}
-		offset = {
-			x = -1
-			y = 0
-			trigger = {
-				has_country_flag = STR_path_singularity
-			}
+			factor = 5
 		}
 		completion_reward = {
 			set_country_flag = STR_path_singularity
-			mark_focus_tree_layout_dirty = yes
-		}
-	}
-	focus = {
-		id = str_focus_tree_focus_20
-		icon = GFX_goal_generic_construct_civ_factory
-		x = 0
-		y = 1
-		relative_position_id = str_focus_tree_focus_3
-		cost = 5
-		prerequisite = {
-			focus = str_focus_tree_focus_3
-		}
-		ai_will_do = {
-			factor = 1
-		}
-		completion_reward = { }
-	}
-	focus = {
-		id = str_focus_tree_focus_21
-		icon = GFX_goal_generic_construct_civ_factory
-		x = -4
-		y = 1
-		relative_position_id = str_focus_tree_focus_23
-		cost = 5
-		prerequisite = {
-			focus = str_focus_tree_focus_23
-		}
-		mutually_exclusive = {
-			focus = str_focus_tree_focus_3
-		}
-		ai_will_do = {
-			factor = 1
-		}
-		completion_reward = { }
-	}
-	focus = {
-		id = str_focus_tree_focus_22
-		icon = GFX_goal_generic_construct_civ_factory
-		x = 58
-		y = 1
-		cost = 10
-		mutually_exclusive = {
-			focus = str_focus_tree_focus_1
-		}
-		ai_will_do = {
-			factor = 1
-		}
-		allow_branch = {
-			NOT = {
-				has_country_flag = STR_path_dictatorship
+			add_to_variable = { str_ai_power = 10 }
+			add_to_variable = { eco_damage = 5 }
+			recruit_character = STR_geminenko
+			promote_character = {
+				character = STR_geminenko
+				ideology = fascism_ideology
 			}
+			add_ideas = STR_singularity_spirit
+			STR_aization_recalculate = yes
+			prk_ecology_recalculate = yes
+			country_event = { id = str_flavor.9 days = 1 }
+			custom_effect_tooltip = STR_singularity_tt
+		}
+	}
+
+	focus = {
+		id = STR_cult_of_personality
+		icon = GFX_goal_generic_propaganda
+		x = -2
+		y = 1
+		relative_position_id = STR_leader_above_all
+		cost = 5
+		prerequisite = {
+			focus = STR_leader_above_all
+		}
+		search_filters = { FOCUS_FILTER_STABILITY FOCUS_FILTER_POLITICAL }
+		ai_will_do = {
+			factor = 6
 		}
 		completion_reward = {
-			set_country_flag = STR_path_democracy
-			add_political_power = 50
-			mark_focus_tree_layout_dirty = yes
+			add_ideas = STR_cult_of_personality_spirit
 		}
 	}
+
 	focus = {
-		id = str_focus_tree_focus_23
-		icon = GFX_goal_generic_construct_civ_factory
-		x = 0
-		y = 1
-		relative_position_id = str_focus_tree_focus_22
-		cost = 10
-		prerequisite = {
-			focus = str_focus_tree_focus_22
-		}
-		ai_will_do = {
-			factor = 1
-		}
-		completion_reward = { }
-	}
-	focus = {
-		id = str_focus_tree_focus_24
-		icon = GFX_goal_generic_construct_civ_factory
-		x = 0
-		y = 1
-		relative_position_id = str_focus_tree_focus_21
-		cost = 10
-		prerequisite = {
-			focus = str_focus_tree_focus_21
-		}
-		mutually_exclusive = {
-			focus = str_focus_tree_focus_25
-		}
-		ai_will_do = {
-			factor = 1
-		}
-		allow_branch = {
-			NOT = {
-				has_country_flag = STR_babianka_autonomy
-			}
-		}
-		completion_reward = {
-			set_country_flag = STR_babianka_republic
-			mark_focus_tree_layout_dirty = yes
-		}
-	}
-	focus = {
-		id = str_focus_tree_focus_25
-		icon = GFX_goal_generic_construct_civ_factory
-		x = 2
-		y = 1
-		relative_position_id = str_focus_tree_focus_21
-		cost = 10
-		prerequisite = {
-			focus = str_focus_tree_focus_21
-		}
-		mutually_exclusive = {
-			focus = str_focus_tree_focus_24
-		}
-		ai_will_do = {
-			factor = 1
-		}
-		allow_branch = {
-			NOT = {
-				has_country_flag = STR_babianka_republic
-			}
-		}
-		completion_reward = {
-			set_country_flag = STR_babianka_autonomy
-			mark_focus_tree_layout_dirty = yes
-		}
-	}
-	focus = {
-		id = str_focus_tree_focus_26
-		icon = GFX_goal_generic_construct_civ_factory
+		id = STR_project_swarm
+		icon = GFX_goal_generic_air_fighter2
 		x = 1
 		y = 1
-		relative_position_id = str_focus_tree_focus_24
-		cost = 10
-		prerequisite = {
-			focus = str_focus_tree_focus_24
-			focus = str_focus_tree_focus_25
-		}
-		ai_will_do = {
-			factor = 1
-		}
-		completion_reward = {
-			add_political_power = 50
-		}
-	}
-	focus = {
-		id = str_focus_tree_focus_27
-		icon = GFX_goal_generic_construct_civ_factory
-		x = -16
-		y = 2
-		relative_position_id = str_focus_tree_focus_22
-		cost = 10
-		prerequisite = {
-			focus = str_focus_tree_focus_5
-		}
-		ai_will_do = {
-			factor = 1
-		}
-		completion_reward = { }
-	}
-	focus = {
-		id = str_focus_tree_focus_28
-		icon = GFX_goal_generic_construct_civ_factory
-		x = -1
-		y = 1
-		relative_position_id = str_focus_tree_focus_27
+		relative_position_id = STR_tech_singularity
 		cost = 5
 		prerequisite = {
-			focus = str_focus_tree_focus_27
+			focus = STR_tech_singularity
 		}
+		search_filters = { FOCUS_FILTER_RESEARCH }
 		ai_will_do = {
-			factor = 1
-		}
-		completion_reward = { }
-	}
-	focus = {
-		id = str_focus_tree_focus_29
-		icon = GFX_goal_generic_construct_civ_factory
-		x = 1
-		y = 1
-		relative_position_id = str_focus_tree_focus_27
-		cost = 5
-		prerequisite = {
-			focus = str_focus_tree_focus_27
-		}
-		ai_will_do = {
-			factor = 1
-		}
-		completion_reward = { }
-	}
-	focus = {
-		id = str_focus_tree_focus_30
-		icon = GFX_goal_generic_construct_civ_factory
-		x = 1
-		y = 1
-		relative_position_id = str_focus_tree_focus_28
-		cost = 10
-		prerequisite = {
-			focus = str_focus_tree_focus_28
-		}
-		prerequisite = {
-			focus = str_focus_tree_focus_29
-		}
-		ai_will_do = {
-			factor = 1
-		}
-		completion_reward = { }
-	}
-	focus = {
-		id = str_focus_tree_focus_31
-		icon = GFX_goal_generic_construct_civ_factory
-		x = 0
-		y = 1
-		relative_position_id = str_focus_tree_focus_30
-		cost = 10
-		prerequisite = {
-			focus = str_focus_tree_focus_30
-		}
-		ai_will_do = {
-			factor = 1
-		}
-		completion_reward = { }
-	}
-	focus = {
-		id = str_focus_tree_focus_32
-		icon = GFX_goal_generic_construct_civ_factory
-		x = 0
-		y = 1
-		relative_position_id = str_focus_tree_focus_5
-		cost = 10
-		prerequisite = {
-			focus = str_focus_tree_focus_5
-		}
-		ai_will_do = {
-			factor = 1
-		}
-		completion_reward = { }
-	}
-	focus = {
-		id = str_focus_tree_focus_33
-		icon = GFX_goal_generic_construct_civ_factory
-		x = 4
-		y = 2
-		relative_position_id = str_focus_tree_focus_12
-		cost = 10
-		prerequisite = {
-			focus = str_focus_tree_focus_12
-		}
-		ai_will_do = {
-			factor = 1
-		}
-		completion_reward = { }
-	}
-	focus = {
-		id = str_focus_tree_focus_34
-		icon = GFX_goal_generic_construct_civ_factory
-		x = 65
-		y = 1
-		cost = 10
-		ai_will_do = {
-			factor = 1
-		}
-		completion_reward = { }
-	}
-	focus = {
-		id = str_focus_tree_focus_35
-		icon = GFX_goal_generic_construct_civ_factory
-		x = -1
-		y = 1
-		relative_position_id = str_focus_tree_focus_34
-		cost = 10
-		prerequisite = {
-			focus = str_focus_tree_focus_34
-		}
-		ai_will_do = {
-			factor = 1
-		}
-		completion_reward = { }
-	}
-	focus = {
-		id = str_focus_tree_focus_36
-		icon = GFX_goal_generic_construct_civ_factory
-		x = 1
-		y = 1
-		relative_position_id = str_focus_tree_focus_34
-		cost = 10
-		prerequisite = {
-			focus = str_focus_tree_focus_34
-		}
-		ai_will_do = {
-			factor = 1
-		}
-		completion_reward = { }
-	}
-	focus = {
-		id = str_focus_tree_focus_37
-		icon = GFX_goal_generic_construct_civ_factory
-		x = 0
-		y = 1
-		relative_position_id = str_focus_tree_focus_35
-		cost = 10
-		prerequisite = {
-			focus = str_focus_tree_focus_35
-		}
-		ai_will_do = {
-			factor = 1
-		}
-		completion_reward = { }
-	}
-	focus = {
-		id = str_focus_tree_focus_38
-		icon = GFX_goal_generic_construct_civ_factory
-		x = 0
-		y = 1
-		relative_position_id = str_focus_tree_focus_36
-		cost = 5
-		prerequisite = {
-			focus = str_focus_tree_focus_36
-		}
-		ai_will_do = {
-			factor = 1
-		}
-		completion_reward = { }
-	}
-	focus = {
-		id = str_focus_tree_focus_39
-		icon = GFX_goal_generic_construct_civ_factory
-		x = 2
-		y = 1
-		relative_position_id = str_focus_tree_focus_36
-		cost = 5
-		prerequisite = {
-			focus = str_focus_tree_focus_36
-		}
-		ai_will_do = {
-			factor = 1
-		}
-		completion_reward = { }
-	}
-	focus = {
-		id = str_focus_tree_focus_40
-		icon = GFX_goal_generic_construct_civ_factory
-		x = 4
-		y = 1
-		relative_position_id = str_focus_tree_focus_36
-		cost = 5
-		prerequisite = {
-			focus = str_focus_tree_focus_36
-		}
-		ai_will_do = {
-			factor = 1
-		}
-		completion_reward = { }
-	}
-	focus = {
-		id = str_focus_tree_focus_41
-		icon = GFX_goal_generic_construct_civ_factory
-		x = 3
-		y = 1
-		relative_position_id = str_focus_tree_focus_34
-		cost = 10
-		prerequisite = {
-			focus = str_focus_tree_focus_34
-		}
-		ai_will_do = {
-			factor = 1
-		}
-		completion_reward = { }
-	}
-	focus = {
-		id = str_focus_tree_focus_42
-		icon = GFX_goal_generic_construct_civ_factory
-		x = -5
-		y = 1
-		relative_position_id = str_focus_tree_focus_34
-		cost = 5
-		prerequisite = {
-			focus = str_focus_tree_focus_34
-		}
-		ai_will_do = {
-			factor = 1
-		}
-		completion_reward = { }
-	}
-	focus = {
-		id = str_focus_tree_focus_43
-		icon = GFX_goal_generic_construct_civ_factory
-		x = -3
-		y = 1
-		relative_position_id = str_focus_tree_focus_34
-		cost = 5
-		prerequisite = {
-			focus = str_focus_tree_focus_34
-		}
-		ai_will_do = {
-			factor = 1
-		}
-		completion_reward = { }
-	}
-	focus = {
-		id = str_focus_tree_focus_44
-		icon = GFX_goal_generic_construct_civ_factory
-		x = 0
-		y = 1
-		relative_position_id = str_focus_tree_focus_42
-		cost = 5
-		prerequisite = {
-			focus = str_focus_tree_focus_42
-		}
-		ai_will_do = {
-			factor = 1
-		}
-		completion_reward = { }
-	}
-	focus = {
-		id = str_focus_tree_focus_45
-		icon = GFX_goal_generic_construct_civ_factory
-		x = 0
-		y = 1
-		relative_position_id = str_focus_tree_focus_43
-		cost = 5
-		prerequisite = {
-			focus = str_focus_tree_focus_43
-		}
-		ai_will_do = {
-			factor = 1
-		}
-		completion_reward = { }
-	}
-	focus = {
-		id = str_focus_tree_focus_46
-		icon = GFX_goal_generic_construct_civ_factory
-		x = 1
-		y = 1
-		relative_position_id = str_focus_tree_focus_19
-		cost = 5
-		prerequisite = {
-			focus = str_focus_tree_focus_19
-		}
-		ai_will_do = {
-			factor = 1
+			factor = 8
 		}
 		completion_reward = {
 			set_technology = {
@@ -889,18 +867,20 @@ focus_tree = {
 			custom_effect_tooltip = STR_project_swarm_tt
 		}
 	}
+
 	focus = {
-		id = str_focus_tree_focus_47
-		icon = GFX_goal_generic_construct_civ_factory
+		id = STR_army_of_nrk
+		icon = GFX_goal_generic_army_tanks
 		x = 3
 		y = 1
-		relative_position_id = str_focus_tree_focus_19
+		relative_position_id = STR_tech_singularity
 		cost = 5
 		prerequisite = {
-			focus = str_focus_tree_focus_19
+			focus = STR_tech_singularity
 		}
+		search_filters = { FOCUS_FILTER_RESEARCH }
 		ai_will_do = {
-			factor = 1
+			factor = 8
 		}
 		completion_reward = {
 			set_technology = {
@@ -916,117 +896,548 @@ focus_tree = {
 			custom_effect_tooltip = STR_army_of_nrk_tt
 		}
 	}
+
 	focus = {
-		id = str_focus_tree_focus_48
-		icon = GFX_goal_generic_construct_civ_factory
+		id = STR_unified_command
+		icon = GFX_goal_generic_army_doctrines
 		x = 5
 		y = 1
-		relative_position_id = str_focus_tree_focus_19
+		relative_position_id = STR_tech_singularity
 		cost = 5
 		prerequisite = {
-			focus = str_focus_tree_focus_19
+			focus = STR_tech_singularity
 		}
+		search_filters = { FOCUS_FILTER_ARMY_XP }
 		ai_will_do = {
-			factor = 1
+			factor = 6
 		}
-		completion_reward = { }
+		completion_reward = {
+			army_experience = 20
+			add_command_power = 25
+		}
 	}
+
 	focus = {
-		id = str_focus_tree_focus_49
-		icon = GFX_goal_generic_construct_civ_factory
+		id = STR_humans_not_needed
+		icon = GFX_goal_generic_secret_weapon
 		x = 2
 		y = 1
-		relative_position_id = str_focus_tree_focus_46
+		relative_position_id = STR_project_swarm
 		cost = 10
 		prerequisite = {
-			focus = str_focus_tree_focus_46
+			focus = STR_project_swarm
 		}
 		prerequisite = {
-			focus = str_focus_tree_focus_47
+			focus = STR_army_of_nrk
 		}
 		prerequisite = {
-			focus = str_focus_tree_focus_48
+			focus = STR_unified_command
 		}
+		search_filters = { FOCUS_FILTER_MANPOWER FOCUS_FILTER_RESEARCH }
 		ai_will_do = {
-			factor = 1
+			factor = 7
 		}
-		completion_reward = { }
+		completion_reward = {
+			add_to_variable = { str_ai_power = 10 }
+			add_ideas = STR_humans_not_needed_spirit
+			STR_aization_recalculate = yes
+			custom_effect_tooltip = STR_humans_not_needed_tt
+		}
 	}
+
+	# Expansion Capstone (Soft-lock FIXED: OR instead of AND!)
 	focus = {
-		id = str_focus_tree_focus_50
-		icon = GFX_goal_generic_construct_civ_factory
+		id = STR_no_borders
+		icon = GFX_goal_generic_territory_or_war
 		x = 47
 		y = 10
 		cost = 10
 		prerequisite = {
-			focus = str_focus_tree_focus_18
+			focus = STR_leader_above_all
+			focus = STR_tech_singularity
 		}
-		prerequisite = {
-			focus = str_focus_tree_focus_19
-		}
+		search_filters = { FOCUS_FILTER_ANNEXATION FOCUS_FILTER_WAR_SUPPORT }
 		ai_will_do = {
-			factor = 1
+			factor = 5
 		}
-		completion_reward = { }
+		completion_reward = {
+			add_war_support = 0.10
+			add_command_power = 25
+		}
 	}
+
 	focus = {
-		id = str_focus_tree_focus_51
-		icon = GFX_goal_generic_construct_civ_factory
+		id = STR_end_green_plague
+		icon = GFX_goal_generic_major_war
 		x = -1
 		y = 1
-		relative_position_id = str_focus_tree_focus_18
-		cost = 5
-		prerequisite = {
-			focus = str_focus_tree_focus_18
-		}
-		ai_will_do = {
-			factor = 1
-		}
-		completion_reward = { }
-	}
-	focus = {
-		id = str_focus_tree_focus_52
-		icon = GFX_goal_generic_construct_civ_factory
-		x = -1
-		y = 1
-		relative_position_id = str_focus_tree_focus_50
+		relative_position_id = STR_no_borders
 		cost = 10
 		prerequisite = {
-			focus = str_focus_tree_focus_50
+			focus = STR_no_borders
 		}
+		available = {
+			country_exists = FRU
+			NOT = { has_non_aggression_pact_with = FRU }
+		}
+		bypass = {
+			NOT = { country_exists = FRU }
+		}
+		search_filters = { FOCUS_FILTER_ANNEXATION }
 		ai_will_do = {
-			factor = 1
+			factor = 4
 		}
-		completion_reward = { }
+		completion_reward = {
+			every_state = {
+				limit = {
+					OR = {
+						state = 165
+						state = 170
+						state = 182
+						state = 425
+					}
+					NOT = { is_core_of = STR }
+				}
+				add_claim_by = STR
+			}
+			create_wargoal = {
+				type = take_state_focus
+				target = FRU
+				generator = { 165 170 182 425 }
+			}
+		}
 	}
+
 	focus = {
-		id = str_focus_tree_focus_53
-		icon = GFX_goal_generic_construct_civ_factory
+		id = STR_these_are_our_fields
+		icon = GFX_goal_generic_major_war
 		x = 1
 		y = 1
-		relative_position_id = str_focus_tree_focus_50
+		relative_position_id = STR_no_borders
 		cost = 10
 		prerequisite = {
-			focus = str_focus_tree_focus_50
+			focus = STR_no_borders
 		}
+		available = {
+			country_exists = OTN
+			NOT = { has_non_aggression_pact_with = OTN }
+		}
+		bypass = {
+			OR = {
+				NOT = { country_exists = OTN }
+				AND = {
+					owns_state = 346
+					owns_state = 402
+					owns_state = 477
+					owns_state = 577
+				}
+			}
+		}
+		search_filters = { FOCUS_FILTER_ANNEXATION }
 		ai_will_do = {
-			factor = 1
+			factor = 3
 		}
-		completion_reward = { }
+		completion_reward = {
+			every_state = {
+				limit = {
+					OR = {
+						state = 346
+						state = 402
+						state = 477
+						state = 577
+					}
+					NOT = { is_core_of = STR }
+				}
+				add_claim_by = STR
+			}
+			create_wargoal = {
+				type = take_state_focus
+				target = OTN
+				generator = { 346 402 477 577 }
+			}
+		}
 	}
+
 	focus = {
-		id = str_focus_tree_focus_54
-		icon = GFX_goal_generic_construct_civ_factory
+		id = STR_strupkiv_lake
+		icon = GFX_goal_generic_amphibious_assault
 		x = 0
 		y = 2
-		relative_position_id = str_focus_tree_focus_50
+		relative_position_id = STR_no_borders
 		cost = 10
 		prerequisite = {
-			focus = str_focus_tree_focus_50
+			focus = STR_no_borders
 		}
+		available = {
+			OR = {
+				AND = {
+					country_exists = HLS
+					NOT = { has_non_aggression_pact_with = HLS }
+				}
+				AND = {
+					country_exists = OTN
+					NOT = { has_non_aggression_pact_with = OTN }
+				}
+				AND = {
+					country_exists = UHR
+					NOT = { has_non_aggression_pact_with = UHR }
+				}
+			}
+		}
+		bypass = {
+			owns_state = 19
+			owns_state = 120
+		}
+		search_filters = { FOCUS_FILTER_ANNEXATION }
 		ai_will_do = {
-			factor = 1
+			factor = 3
 		}
-		completion_reward = { }
+		completion_reward = {
+			every_state = {
+				limit = {
+					OR = {
+						state = 17
+						state = 18
+						state = 19
+						state = 103
+						state = 118
+						state = 120
+						state = 203
+						state = 373
+						state = 469
+						state = 477
+					}
+					NOT = { is_core_of = STR }
+				}
+				add_claim_by = STR
+			}
+			if = {
+				limit = {
+					country_exists = HLS
+					NOT = { has_non_aggression_pact_with = HLS }
+					HLS = {
+						any_owned_state = {
+							OR = { state = 19 state = 118 state = 120 state = 203 state = 373 state = 469 }
+						}
+					}
+				}
+				create_wargoal = {
+					type = take_state_focus
+					target = HLS
+					generator = { 19 118 120 203 373 469 }
+				}
+			}
+			if = {
+				limit = {
+					country_exists = UHR
+					NOT = { has_non_aggression_pact_with = UHR }
+				}
+				create_wargoal = {
+					type = annex_everything
+					target = UHR
+				}
+			}
+			if = {
+				limit = {
+					country_exists = OTN
+					NOT = { has_non_aggression_pact_with = OTN }
+				}
+				create_wargoal = {
+					type = take_state_focus
+					target = OTN
+					generator = { 17 18 103 477 }
+				}
+			}
+		}
+	}
+
+	# ==========================================================================
+	# BRANCH D — ECONOMY, BRICKWORKS, VET CLINIC, LYCEUM & MIC (x = 60..70)
+	# ==========================================================================
+	focus = {
+		id = STR_econ_development
+		icon = GFX_goal_generic_construct_infrastructure
+		x = 65
+		y = 1
+		cost = 7
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = {
+			factor = 7
+		}
+		completion_reward = {
+			49 = {
+				add_building_construction = {
+					type = infrastructure
+					level = 1
+					instant_build = yes
+				}
+			}
+			50 = {
+				add_building_construction = {
+					type = infrastructure
+					level = 1
+					instant_build = yes
+				}
+			}
+			add_political_power = 25
+		}
+	}
+
+	focus = {
+		id = STR_industry_strupkiv
+		icon = GFX_goal_generic_construct_civ_factory
+		x = -5
+		y = 1
+		relative_position_id = STR_econ_development
+		cost = 5
+		prerequisite = {
+			focus = STR_econ_development
+		}
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = {
+			factor = 6
+		}
+		completion_reward = {
+			49 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = industrial_complex
+					level = 1
+					instant_build = yes
+				}
+			}
+			roshen_recalculate_economy = yes
+		}
+	}
+
+	focus = {
+		id = STR_industry_babianka
+		icon = GFX_goal_generic_construct_civ_factory
+		x = -3
+		y = 1
+		relative_position_id = STR_econ_development
+		cost = 5
+		prerequisite = {
+			focus = STR_econ_development
+		}
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = {
+			factor = 6
+		}
+		completion_reward = {
+			88 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = industrial_complex
+					level = 1
+					instant_build = yes
+				}
+			}
+			roshen_recalculate_economy = yes
+		}
+	}
+
+	focus = {
+		id = STR_mic_hora
+		icon = GFX_goal_generic_construct_mil_factory
+		x = 0
+		y = 1
+		relative_position_id = STR_industry_strupkiv
+		cost = 5
+		prerequisite = {
+			focus = STR_industry_strupkiv
+		}
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = {
+			factor = 6
+		}
+		completion_reward = {
+			50 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = arms_factory
+					level = 1
+					instant_build = yes
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = STR_mic_dolyna
+		icon = GFX_goal_generic_construct_mil_factory
+		x = 0
+		y = 1
+		relative_position_id = STR_industry_babianka
+		cost = 5
+		prerequisite = {
+			focus = STR_industry_babianka
+		}
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = {
+			factor = 6
+		}
+		completion_reward = {
+			87 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = arms_factory
+					level = 1
+					instant_build = yes
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = STR_restore_brickworks
+		icon = GFX_goal_generic_construction
+		x = -1
+		y = 1
+		relative_position_id = STR_econ_development
+		cost = 7
+		prerequisite = {
+			focus = STR_econ_development
+		}
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = {
+			factor = 7
+		}
+		completion_reward = {
+			49 = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = industrial_complex
+					level = 1
+					instant_build = yes
+				}
+			}
+			roshen_recalculate_economy = yes
+		}
+	}
+
+	focus = {
+		id = STR_dig_deeper
+		icon = GFX_goal_generic_construction2
+		x = 0
+		y = 1
+		relative_position_id = STR_restore_brickworks
+		cost = 7
+		prerequisite = {
+			focus = STR_restore_brickworks
+		}
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = {
+			factor = 8
+		}
+		completion_reward = {
+			49 = {
+				add_resource = { type = steel amount = 6 }
+				add_resource = { type = tungsten amount = 2 }
+			}
+			50 = {
+				add_resource = { type = aluminium amount = 4 }
+			}
+		}
+	}
+
+	focus = {
+		id = STR_restore_vet_clinic
+		icon = GFX_goal_generic_consumer_goods
+		x = 1
+		y = 1
+		relative_position_id = STR_econ_development
+		cost = 5
+		prerequisite = {
+			focus = STR_econ_development
+		}
+		search_filters = { FOCUS_FILTER_STABILITY FOCUS_FILTER_MANPOWER }
+		ai_will_do = {
+			factor = 5
+		}
+		completion_reward = {
+			add_stability = 0.03
+			add_manpower = 400
+		}
+	}
+
+	focus = {
+		id = STR_vet_horses
+		icon = GFX_goal_generic_cavalry
+		x = 0
+		y = 1
+		relative_position_id = STR_restore_vet_clinic
+		cost = 5
+		prerequisite = {
+			focus = STR_restore_vet_clinic
+		}
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = {
+			factor = 4
+		}
+		completion_reward = {
+			add_ideas = STR_vet_horses_spirit
+		}
+	}
+
+	focus = {
+		id = STR_vet_cows
+		icon = GFX_goal_generic_positive_trade_relations
+		x = 2
+		y = 1
+		relative_position_id = STR_restore_vet_clinic
+		cost = 5
+		prerequisite = {
+			focus = STR_restore_vet_clinic
+		}
+		search_filters = { FOCUS_FILTER_MANPOWER }
+		ai_will_do = {
+			factor = 4
+		}
+		completion_reward = {
+			add_ideas = STR_vet_cows_spirit
+			add_to_variable = { roshen_extra_weekly_income = 1.0 }
+			roshen_recalculate_economy = yes
+			custom_effect_tooltip = STR_roshen_plus_1_tt
+		}
+	}
+
+	focus = {
+		id = STR_vet_dogs
+		icon = GFX_goal_generic_defence
+		x = 4
+		y = 1
+		relative_position_id = STR_restore_vet_clinic
+		cost = 5
+		prerequisite = {
+			focus = STR_restore_vet_clinic
+		}
+		search_filters = { FOCUS_FILTER_STABILITY }
+		ai_will_do = {
+			factor = 4
+		}
+		completion_reward = {
+			add_ideas = STR_vet_dogs_spirit
+			add_stability = 0.02
+		}
+	}
+
+	focus = {
+		id = STR_strupkiv_lyceum
+		icon = GFX_focus_research
+		x = 3
+		y = 1
+		relative_position_id = STR_econ_development
+		cost = 7
+		prerequisite = {
+			focus = STR_econ_development
+		}
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		ai_will_do = {
+			factor = 9
+		}
+		completion_reward = {
+			add_research_slot = 1
+		}
 	}
 }

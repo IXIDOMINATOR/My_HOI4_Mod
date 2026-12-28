@@ -96,6 +96,10 @@ roshen_recalculate_economy = {
 	set_variable = { roshen_weekly_income = 2 } # Base state income
 	add_to_variable = { roshen_weekly_income = roshen_civ_income }
 	add_to_variable = { roshen_weekly_income = roshen_tax_income }
+	if = {
+		limit = { has_variable = roshen_extra_weekly_income }
+		add_to_variable = { roshen_weekly_income = roshen_extra_weekly_income }
+	}
 
 	# 4. Count Regular, Mercenary, and Drone/NRK Battalions
 	set_temp_variable = { total_bats = num_battalions }

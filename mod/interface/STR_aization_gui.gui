@@ -1,0 +1,98 @@
+guiTypes = {
+	containerWindowType = {
+		name = "STR_aization_ui_window"
+		position = { x = 0 y = 0 }
+		size = { width = 500 height = 145 }
+
+		background = {
+			name = "Background"
+			quadTextureSprite = "GFX_tiled_window_transparent"
+		}
+
+		# ------------------------------------------------------------------
+		# AI POWER SECTION
+		# ------------------------------------------------------------------
+		instantTextboxType = {
+			name = "str_ai_power_title"
+			position = { x = 18 y = 10 }
+			font = "hoi_18mbs"
+			text = "STR_AI_POWER_LABEL"
+			maxWidth = 240
+			maxHeight = 22
+			format = left
+			pdx_tooltip = "STR_AI_POWER_TT"
+		}
+
+		instantTextboxType = {
+			name = "str_ai_power_value"
+			position = { x = 260 y = 10 }
+			font = "hoi_18mbs"
+			text = "STR_AI_POWER_VAL"
+			maxWidth = 210
+			maxHeight = 22
+			format = right
+			pdx_tooltip = "STR_AI_POWER_TT"
+		}
+
+		iconType = {
+			name = "str_ai_power_bar"
+			spriteType = "GFX_migration_prestige_bar"
+			position = { x = 18 y = 36 }
+			pdx_tooltip = "STR_AI_POWER_TT"
+		}
+
+		instantTextboxType = {
+			name = "str_ai_power_info"
+			position = { x = 195 y = 35 }
+			font = "hoi_16mbs"
+			text = "STR_AI_POWER_BONUS_VAL"
+			maxWidth = 275
+			maxHeight = 20
+			format = right
+			pdx_tooltip = "STR_AI_POWER_TT"
+		}
+
+		# ------------------------------------------------------------------
+		# ECOLOGICAL DAMAGE SECTION (SHARED eco_damage)
+		# ------------------------------------------------------------------
+		instantTextboxType = {
+			name = "str_eco_damage_title"
+			position = { x = 18 y = 72 }
+			font = "hoi_18mbs"
+			text = "STR_ECO_DAMAGE_LABEL"
+			maxWidth = 240
+			maxHeight = 22
+			format = left
+			pdx_tooltip = "STR_ECO_DAMAGE_TT"
+		}
+
+		instantTextboxType = {
+			name = "str_eco_damage_value"
+			position = { x = 260 y = 72 }
+			font = "hoi_18mbs"
+			text = "STR_ECO_DAMAGE_VAL"
+			maxWidth = 210
+			maxHeight = 22
+			format = right
+			pdx_tooltip = "STR_ECO_DAMAGE_TT"
+		}
+
+		iconType = {
+			name = "str_eco_damage_bar"
+			spriteType = "GFX_migration_crime_bar"
+			position = { x = 18 y = 98 }
+			pdx_tooltip = "STR_ECO_DAMAGE_TT"
+		}
+
+		instantTextboxType = {
+			name = "str_eco_damage_info"
+			position = { x = 195 y = 97 }
+			font = "hoi_16mbs"
+			text = "STR_ECO_DAMAGE_PENALTY_VAL"
+			maxWidth = 275
+			maxHeight = 20
+			format = right
+			pdx_tooltip = "STR_ECO_DAMAGE_TT"
+		}
+	}
+}

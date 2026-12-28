@@ -1,0 +1,16 @@
+# ==============================================================================
+# STRUPKIV — GREAT AI-ZATION DYNAMIC MODIFIER
+# Scales research speed, planning speed, factory output, and coordination.
+# ==============================================================================
+
+STR_aization_modifier = {
+	enable = {
+		always = yes
+	}
+	icon = GFX_idea_generic_research_bonus
+
+	research_speed_factor = str_ai_research_bonus
+	planning_speed = str_ai_planning_bonus
+	industrial_capacity_factory = str_ai_factory_bonus
+	coordination_bonus = str_ai_coord_bonus
+}

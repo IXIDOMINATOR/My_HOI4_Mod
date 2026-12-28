@@ -1,0 +1,14 @@
+STR_aization_category = {
+	icon = generic_research
+	priority = 90
+
+	scripted_gui = STR_aization_ui
+
+	allowed = {
+		original_tag = STR
+	}
+
+	visible = {
+		has_country_flag = STR_aization_unlocked
+	}
+}
