@@ -18,6 +18,197 @@ prk_pd_reset_draft = {
 	prk_pd_recalculate = yes
 }
 
+# Preset 1: Freeze along current frontline (keep all occupied non-capital states on both sides)
+prk_pd_preset_frontline = {
+	prk_pd_reset_draft = yes
+	for_each_scope_loop = {
+		array = prk_pd_enemy_states
+		if = {
+			limit = {
+				is_controlled_by = ROOT
+				is_capital = no
+			}
+			add_to_array = { ROOT.prk_pd_demand_states = THIS.id }
+		}
+	}
+	for_each_scope_loop = {
+		array = prk_pd_our_states
+		if = {
+			limit = {
+				is_controlled_by = var:ROOT.prk_pd_target
+				is_capital = no
+			}
+			add_to_array = { ROOT.prk_pd_offer_states = THIS.id }
+		}
+	}
+	prk_pd_recalculate = yes
+}
+
+# Preset 3: Auto-calculate logical demands/concessions based on war progress (fills draft without executing)
+prk_pd_preset_auto_draft = {
+	prk_pd_reset_draft = yes
+	if = {
+		limit = {
+			check_variable = { var = prk_pd_acceptance value = 0 compare = greater_than_or_equals }
+		}
+		# Pass 1: Occupied cores/claims (non-capital)
+		for_each_scope_loop = {
+			array = prk_pd_enemy_states
+			if = {
+				limit = {
+					is_controlled_by = ROOT
+					is_capital = no
+					OR = {
+						is_core_of = ROOT
+						is_claimed_by = ROOT
+					}
+					ROOT = { check_variable = { var = prk_pd_acceptance value = 8 compare = greater_than_or_equals } }
+				}
+				add_to_array = { ROOT.prk_pd_demand_states = THIS.id }
+				ROOT = {
+					prk_pd_recalculate = yes
+					if = {
+						limit = { check_variable = { var = prk_pd_acceptance value = 0 compare = less_than } }
+						remove_from_array = { prk_pd_demand_states = PREV.id }
+						prk_pd_recalculate = yes
+					}
+				}
+			}
+		}
+		# Pass 2: Other occupied border states adjacent to ROOT
+		for_each_scope_loop = {
+			array = prk_pd_enemy_states
+			if = {
+				limit = {
+					is_controlled_by = ROOT
+					is_capital = no
+					NOT = { is_in_array = { ROOT.prk_pd_demand_states = THIS.id } }
+					any_neighbor_state = { is_owned_by = ROOT }
+					ROOT = { check_variable = { var = prk_pd_acceptance value = 12 compare = greater_than_or_equals } }
+				}
+				add_to_array = { ROOT.prk_pd_demand_states = THIS.id }
+				ROOT = {
+					prk_pd_recalculate = yes
+					if = {
+						limit = { check_variable = { var = prk_pd_acceptance value = 0 compare = less_than } }
+						remove_from_array = { prk_pd_demand_states = PREV.id }
+						prk_pd_recalculate = yes
+					}
+				}
+			}
+		}
+		# Pass 3: Roshen reparations (if opponent has treasury/industry)
+		set_temp_variable = { auto_t_roshen = 0 }
+		set_temp_variable = { auto_t_civs = 0 }
+		var:prk_pd_target = {
+			set_temp_variable = { auto_t_roshen = roshen_chocolates }
+			set_temp_variable = { auto_t_civs = num_of_civilian_factories }
+		}
+		if = {
+			limit = {
+				check_variable = { var = prk_pd_acceptance value = 12 compare = greater_than_or_equals }
+				check_variable = { var = auto_t_roshen value = 60 compare = greater_than_or_equals }
+			}
+			set_variable = { prk_pd_roshen_once = 75 }
+			prk_pd_recalculate = yes
+			if = {
+				limit = { check_variable = { var = prk_pd_acceptance value = 0 compare = less_than } }
+				set_variable = { prk_pd_roshen_once = 0 }
+				prk_pd_recalculate = yes
+			}
+		}
+		if = {
+			limit = {
+				check_variable = { var = prk_pd_acceptance value = 15 compare = greater_than_or_equals }
+				check_variable = { var = auto_t_civs value = 3 compare = greater_than_or_equals }
+			}
+			set_variable = { prk_pd_roshen_weekly = 5 }
+			prk_pd_recalculate = yes
+			if = {
+				limit = { check_variable = { var = prk_pd_acceptance value = 0 compare = less_than } }
+				set_variable = { prk_pd_roshen_weekly = 0 }
+				prk_pd_recalculate = yes
+			}
+		}
+		# Pass 4: Border DMZ if surplus remains
+		for_each_scope_loop = {
+			array = prk_pd_enemy_states
+			if = {
+				limit = {
+					NOT = { is_in_array = { ROOT.prk_pd_demand_states = THIS.id } }
+					any_neighbor_state = { is_owned_by = ROOT }
+					ROOT = {
+						check_variable = { var = prk_pd_dmz_states^num value = 1 compare = less_than }
+						check_variable = { var = prk_pd_acceptance value = 10 compare = greater_than_or_equals }
+					}
+				}
+				add_to_array = { ROOT.prk_pd_dmz_states = THIS.id }
+				ROOT = {
+					prk_pd_recalculate = yes
+					if = {
+						limit = { check_variable = { var = prk_pd_acceptance value = 0 compare = less_than } }
+						remove_from_array = { prk_pd_dmz_states = PREV.id }
+						prk_pd_recalculate = yes
+					}
+				}
+			}
+		}
+		# Pass 5: Disarmament / Industrial Reparations on high leverage
+		if = {
+			limit = { check_variable = { var = prk_pd_acceptance value = 30 compare = greater_than_or_equals } }
+			set_variable = { prk_pd_disarm = 1 }
+			prk_pd_recalculate = yes
+			if = {
+				limit = { check_variable = { var = prk_pd_acceptance value = 0 compare = less_than } }
+				set_variable = { prk_pd_disarm = 0 }
+				prk_pd_recalculate = yes
+			}
+		}
+		if = {
+			limit = { check_variable = { var = prk_pd_acceptance value = 24 compare = greater_than_or_equals } }
+			set_variable = { prk_pd_ind_rep = 1 }
+			prk_pd_recalculate = yes
+			if = {
+				limit = { check_variable = { var = prk_pd_acceptance value = 0 compare = less_than } }
+				set_variable = { prk_pd_ind_rep = 0 }
+				prk_pd_recalculate = yes
+			}
+		}
+	}
+	else = {
+		# Losing or under pressure: auto-suggest realistic concessions (occupied own states, then solvent Roshen)
+		for_each_scope_loop = {
+			array = prk_pd_our_states
+			if = {
+				limit = {
+					is_controlled_by = var:ROOT.prk_pd_target
+					is_capital = no
+					ROOT = { check_variable = { var = prk_pd_acceptance value = 0 compare = less_than } }
+				}
+				add_to_array = { ROOT.prk_pd_offer_states = THIS.id }
+				ROOT = { prk_pd_recalculate = yes }
+			}
+		}
+		if = {
+			limit = {
+				check_variable = { var = prk_pd_acceptance value = 0 compare = less_than }
+				check_variable = { var = roshen_chocolates value = 100 compare = greater_than_or_equals }
+			}
+			set_variable = { prk_pd_roshen_once = -100 }
+			prk_pd_recalculate = yes
+		}
+		if = {
+			limit = {
+				check_variable = { var = prk_pd_acceptance value = 0 compare = less_than }
+				NOT = { has_country_flag = roshen_deficit_active }
+				check_variable = { var = roshen_chocolates value = 25 compare = greater_than_or_equals }
+			}
+			set_variable = { prk_pd_roshen_weekly = -5 }
+			prk_pd_recalculate = yes
+		}
+	}
+}
+
 # Populate candidate state lists & calculate per-state dynamic costs
 prk_pd_populate_states = {
 	clear_array = prk_pd_enemy_states

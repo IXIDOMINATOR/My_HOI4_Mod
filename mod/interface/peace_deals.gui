@@ -4,8 +4,8 @@ guiTypes = {
 	# ==========================================================================
 	containerWindowType = {
 		name = "prk_peace_deal_window"
-		position = { x = -380 y = -290 }
-		size = { width = 760 height = 580 }
+		position = { x = -380 y = -306 }
+		size = { width = 760 height = 612 }
 		moveable = yes
 		click_to_front = yes
 		orientation = center
@@ -331,10 +331,20 @@ guiTypes = {
 			}
 		}
 
-		# --- FOOTER: Quick Actions + Live Acceptance + Send ---
+		# --- FOOTER ROW 1: 3 Quick Scenario Presets + Clear ---
+		buttonType = {
+			name = "btn_preset_frontline"
+			position = { x = 18 y = 508 }
+			quadTextureSprite = "GFX_button_123x34"
+			buttonFont = "hoi_16mbs"
+			buttonText = "PRK_PD_BTN_FRONTLINE"
+			clicksound = click_default
+			pdx_tooltip = "PRK_PD_BTN_FRONTLINE_TT"
+		}
+
 		buttonType = {
 			name = "btn_white_peace"
-			position = { x = 18 y = 516 }
+			position = { x = 148 y = 508 }
 			quadTextureSprite = "GFX_button_123x34"
 			buttonFont = "hoi_16mbs"
 			buttonText = "PRK_PD_BTN_WHITE_PEACE"
@@ -343,27 +353,38 @@ guiTypes = {
 		}
 
 		buttonType = {
+			name = "btn_preset_auto"
+			position = { x = 278 y = 508 }
+			quadTextureSprite = "GFX_button_123x34"
+			buttonFont = "hoi_16mbs"
+			buttonText = "PRK_PD_BTN_AUTO"
+			clicksound = click_default
+			pdx_tooltip = "PRK_PD_BTN_AUTO_TT"
+		}
+
+		buttonType = {
 			name = "btn_clear_all"
-			position = { x = 148 y = 518 }
+			position = { x = 648 y = 510 }
 			quadTextureSprite = "GFX_button_94x31"
 			buttonFont = "hoi_16mbs"
 			buttonText = "PRK_PD_BTN_CLEAR"
 			clicksound = click_default
 		}
 
+		# --- FOOTER ROW 2: Live Acceptance + Send ---
 		iconType = {
 			name = "accept_icon"
 			spriteType = "GFX_accept_decline_icon"
-			position = { x = 266 y = 518 }
+			position = { x = 22 y = 558 }
 			pdx_tooltip = "PRK_PD_ACCEPTANCE_TT"
 		}
 
 		instantTextboxType = {
 			name = "acceptance_text"
-			position = { x = 304 y = 512 }
+			position = { x = 60 y = 552 }
 			font = "hoi_16mbs"
 			text = "PRK_PD_ACCEPTANCE_SUMMARY"
-			maxWidth = 290
+			maxWidth = 530
 			maxHeight = 44
 			format = left
 			pdx_tooltip = "PRK_PD_ACCEPTANCE_TT"
@@ -371,7 +392,7 @@ guiTypes = {
 
 		buttonType = {
 			name = "btn_send_offer"
-			position = { x = 614 y = 516 }
+			position = { x = 618 y = 556 }
 			quadTextureSprite = "GFX_button_123x34"
 			buttonFont = "hoi_16mbs"
 			buttonText = "PRK_PD_BTN_SEND"

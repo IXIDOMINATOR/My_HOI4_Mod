@@ -66,8 +66,12 @@
  PRK_PD_CLAUSE_OFF:0 "§gOff§!"
  PRK_PD_CLAUSE_ON:0 "§GOn§!"
 
- PRK_PD_BTN_WHITE_PEACE:0 "White Peace"
- PRK_PD_BTN_WHITE_PEACE_TT:0 "Resets all demands and offers to a clean Status Quo White Peace so you can check acceptance immediately."
+ PRK_PD_BTN_FRONTLINE:0 "Frontline Freeze"
+ PRK_PD_BTN_FRONTLINE_TT:0 "§YFreeze Along Frontline§!\nAutomatically selects all occupied non-capital enemy states as demands and all enemy-occupied non-capital states of ours as concessions."
+ PRK_PD_BTN_WHITE_PEACE:0 "Status Quo"
+ PRK_PD_BTN_WHITE_PEACE_TT:0 "§YRestore Pre-War Borders§!\nClears all territorial and economic demands to propose a clean Status Quo White Peace."
+ PRK_PD_BTN_AUTO:0 "Auto-Balance"
+ PRK_PD_BTN_AUTO_TT:0 "§YAuto-Calculate Fair Treaty§!\nAutomatically constructs a logical set of demands (cores, border states, Roshen, DMZ, disarmament) if winning — or realistic concessions if losing — tailored to current war progress."
  PRK_PD_BTN_CLEAR:0 "Clear"
  PRK_PD_BTN_SEND:0 "Send Offer"
 

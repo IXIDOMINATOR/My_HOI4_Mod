@@ -181,9 +181,15 @@ scripted_gui = {
 				prk_pd_recalculate = yes
 			}
 
-			# --- Footer Controls ---
+			# --- Footer Preset & Action Controls ---
+			btn_preset_frontline_click = {
+				prk_pd_preset_frontline = yes
+			}
 			btn_white_peace_click = {
 				prk_pd_reset_draft = yes
+			}
+			btn_preset_auto_click = {
+				prk_pd_preset_auto_draft = yes
 			}
 			btn_clear_all_click = {
 				prk_pd_reset_draft = yes
