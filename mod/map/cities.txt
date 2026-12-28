@@ -2,10 +2,10 @@ types_source = "map/cities.bmp"
 pixel_step_x = 2
 pixel_step_y = 2
 
-# Western cities (index 15 only; index 0 is intentionally omitted so road corridors stay building-free)
+# Procedural citysprawl disabled (custom baked 3D houses are used instead)
 city_group = {
 	color_index = 15
-	density = 0.9
+	density = 0.0
 
 	building = {
 		distance = 1

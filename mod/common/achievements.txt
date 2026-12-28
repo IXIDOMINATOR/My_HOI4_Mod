@@ -1,0 +1,1 @@
+# Intentionally empty to prevent vanilla country achievements from parsing on startup
