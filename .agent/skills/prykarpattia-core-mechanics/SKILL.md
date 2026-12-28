@@ -42,6 +42,7 @@ This skill documents the shared, multinational gameplay systems of **My HOI4 Mod
     - *Coalition & Unique-Front Realism:* Counts only unique enemy blocs (independent non-faction states or faction leaders) so 1 alliance != 4 fronts; credits coalition/subject occupation and `0.7×` subject divisions; applies **Faction Backing Loyalty (`-45`)** to minor faction members while their leader is undefeated (`<50%` surrender).
     - *Homeland Core Defense:* Metropole nations strongly resist ceding their own national cores that are not cores of the proposer (`-16` occ / `-26` unocc, `×1.25` for `>=15`-state metropoles, eroded only above `65%` collapse).
     - *Existential Resolve:* Capital (`-75`), Vassalization (`-90`), Ideology (`-35`), and `>=35%` state share trigger convex resistance amplified by defender War Support (`0.75×..1.5×`), eroded only above `50%` occupation.
+    - *Total-Core Anti-Separatist Guard:* AI regimes refuse partial peace deals that would leave a rump enclave containing only the AI's own national cores (`NOT = { all_owned_state = { is_core_of = ROOT } }`, plus explicit `BBK ↔ STR` AI guard).
     - *Ideology & Leadership:* Opponent ideology (`dem +10`, `neu +3`, `com -5`, `fas -12`), same-ideology affinity (`+8`) vs. ideological clash (`-10`), and leader traits (`±8`).
 - **Unified AI ↔ AI & AI → Player Diplomacy:**
   - AI ↔ AI uses the **exact same engine** via `prk_pd_ai_build_and_propose` (greedy knapsack: cores/claims → adjacent border states → solvency-checked Roshen → DMZ → disarmament/ind. rep), protected by symmetric `Finishing Blow Guard`, operational lull checks, `is_historical_focus_on` stricter thresholds, `prk_peace_deals_ai_rule`, race-condition guard when player UI is open, and `prk_pd_sync_hls_crisis` (called by both manual treaties and `prk_peace.1.a`).
@@ -86,11 +87,15 @@ This skill documents the shared, multinational gameplay systems of **My HOI4 Mod
 
 ---
 
-## 5. Modular Hybrid Ecology System (PLANNED)
-- Global lightweight variable `eco_damage` (`0..100`), silent at `0` for ordinary villages so it never adds clutter.
-- Activates UI, domestic penalties (population growth, stability, migration prestige), and diplomatic fallout for heavy polluters (`STR` datacenters/clear-cutting/Atlantis, `OKC` chemical/narcotics labs, `KSR` heavy industry), giving `FRU` (Forest Union) reactive diplomatic/military hooks.
+## 5. Modular Hybrid Ecology System (IMPLEMENTED)
+- Core files: `mod/common/dynamic_modifiers/prk_ecology_modifiers.txt`, `mod/common/scripted_effects/prk_ecology_effects.txt`, `mod/common/on_actions/prk_ecology_on_actions.txt`, `mod/localisation/english/prk_ecology_l_english.yml` (+ `ukrainian/`).
+- Global lightweight variable `eco_damage` (`0..100`), **silent at `0`** for ordinary villages so it never adds clutter or removes/skips `prk_ecology_damage_modifier`.
+- Smooth penalties at `>0`: Stability (`-0.25%/pt`, max `-25%`), Monthly Population (`-0.40%/pt`, max `-40%`), War Support (`-0.10%/pt`, max `-10%`), Factory Output (`-0.10%/pt`, max `-10%`).
+- Wired into `STR` (AI-zation, *Deforestation*, *Project Atlantis*, *Clean Oprashyna*, and *Uhornyky Lake Sanctuary* joint focus).
 
----
+## 6. Joint Focus Branch — Uhornyky Lake Pact (IMPLEMENTED)
+- `mod/common/national_focus/PRK_uhornyky_lake_joint_focus.txt` (Saadabad-Pact style `joint_focus` tree, 5 nodes: `UHR_LAKE_joint_pact`, fishing, tourism, boat ferries, clean sanctuary).
+- Shared across `STR`, `OTN`, `HLS`, and `UHR` once `STR` sets `PRK_uhornyky_lake_pact_active` via `STR_uhornyky_lake_initiative`.
 
-## 6. Soft Power, Trade, Sanctions & Embargoes (PLANNED)
+## 7. Soft Power, Trade, Sanctions & Embargoes (PLANNED)
 - Expand Roshen diplomacy/trade (`roshen_trade_mockup`) into a full non-military influence layer: Roshen investments, trade pacts, sanctions, embargoes (amplified by railway control), and peaceful state buyouts.

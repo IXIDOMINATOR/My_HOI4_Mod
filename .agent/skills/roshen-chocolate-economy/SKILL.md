@@ -31,7 +31,8 @@ This skill documents the **Roshen Chocolate Economy** in `mod/`, including popul
 ### 2. Industry & Base Income
 - Base state income: `2.0` Roshen/week.
 - Civilian factory income: `roshen_civ_income = num_of_civilian_factories * 1.5`.
-- Total weekly income: `roshen_weekly_income = 2 + roshen_civ_income + roshen_tax_income`.
+- Optional bonus/upkeep variable: `roshen_extra_weekly_income` (defaults to `0` when unset; used by `STR` *"U Chobaniuka"*, datacenter upkeep, democratic village shops, and `UHR_LAKE` joint focuses).
+- Total weekly income: `roshen_weekly_income = 2 + roshen_civ_income + roshen_tax_income + roshen_extra_weekly_income`.
 
 ### 3. Battalion Upkeep, State Budget Allocation & Deficit
 - **Budget Allocation (`0..200%`, step `10%`, neutral at `100%`):**
