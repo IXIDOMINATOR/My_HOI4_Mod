@@ -1,0 +1,23 @@
+opinion_modifiers = {
+	VLS_saucepan_diplomacy_op = {
+		value = 25
+		decay = 1
+	}
+
+	VLS_suspicious_aluminum_op = {
+		value = -35
+		decay = 0.5
+	}
+
+	VLS_enemy_of_district_op = {
+		value = -150
+		min_trust = -100
+		decay = 0
+	}
+
+	VLS_aluminum_apocalypse_op = {
+		value = -200
+		min_trust = -100
+		decay = 0
+	}
+}
