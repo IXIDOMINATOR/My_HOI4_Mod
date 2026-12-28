@@ -141,24 +141,25 @@ HLN_border_wars_category = {
 		}
 		timeout_effect = {
 			set_country_flag = HLN_fru_bw_done
+			white_peace = FRU
 			if = {
 				limit = {
-					controls_state = 77
-					controls_state = 83
-					controls_state = 161
-					controls_state = 163
-					controls_state = 171
+					OR = {
+						controls_state = 77
+						controls_state = 83
+						controls_state = 161
+						controls_state = 163
+						controls_state = 171
+					}
 				}
-				white_peace = FRU
-				77 = { add_core_of = HLN transfer_state_to = HLN }
-				83 = { add_core_of = HLN transfer_state_to = HLN }
-				161 = { add_core_of = HLN transfer_state_to = HLN }
-				163 = { add_core_of = HLN transfer_state_to = HLN }
-				171 = { add_core_of = HLN transfer_state_to = HLN }
+				if = { limit = { controls_state = 77 } 77 = { add_core_of = HLN transfer_state_to = HLN } }
+				if = { limit = { controls_state = 83 } 83 = { add_core_of = HLN transfer_state_to = HLN } }
+				if = { limit = { controls_state = 161 } 161 = { add_core_of = HLN transfer_state_to = HLN } }
+				if = { limit = { controls_state = 163 } 163 = { add_core_of = HLN transfer_state_to = HLN } }
+				if = { limit = { controls_state = 171 } 171 = { add_core_of = HLN transfer_state_to = HLN } }
 				country_event = { id = hln_events.3 }
 			}
 			else = {
-				white_peace = FRU
 				add_stability = -0.05
 				country_event = { id = hln_events.4 }
 			}
@@ -243,24 +244,64 @@ HLN_border_wars_category = {
 		}
 		timeout_effect = {
 			set_country_flag = HLN_smn_bw_done
+			white_peace = SMN
 			if = {
 				limit = {
-					controls_state = 158
-					controls_state = 75
-					controls_state = 164
-					controls_state = 246
+					OR = {
+						controls_state = 158
+						controls_state = 75
+						controls_state = 164
+						controls_state = 246
+					}
 				}
-				white_peace = SMN
-				158 = { add_core_of = HLN transfer_state_to = HLN }
-				75 = { add_core_of = HLN transfer_state_to = HLN }
-				164 = { add_core_of = HLN transfer_state_to = HLN }
-				246 = { add_core_of = HLN transfer_state_to = HLN }
+				if = { limit = { controls_state = 158 } 158 = { add_core_of = HLN transfer_state_to = HLN } }
+				if = { limit = { controls_state = 75 } 75 = { add_core_of = HLN transfer_state_to = HLN } }
+				if = { limit = { controls_state = 164 } 164 = { add_core_of = HLN transfer_state_to = HLN } }
+				if = { limit = { controls_state = 246 } 246 = { add_core_of = HLN transfer_state_to = HLN } }
 				country_event = { id = hln_events.3 }
 			}
 			else = {
-				white_peace = SMN
 				add_stability = -0.05
 				country_event = { id = hln_events.4 }
+			}
+		}
+	}
+}
+
+HLN_snowdrop_trade_category = {
+	HLN_snowdrop_trade_neighbor = {
+		icon = GFX_decision_generic_trade
+		allowed = { original_tag = HLN }
+		target_trigger = {
+			FROM = {
+				exists = yes
+				is_neighbor_of = ROOT
+			}
+		}
+		visible = {
+			has_completed_focus = HLN_snowdrop_trade
+			FROM = {
+				exists = yes
+				is_neighbor_of = ROOT
+			}
+		}
+		available = {
+			FROM = {
+				exists = yes
+				is_neighbor_of = ROOT
+				NOT = { has_war_with = ROOT }
+			}
+		}
+		cost = 25
+		days_remove = 30
+		days_re_enable = 60
+		ai_will_do = { factor = 15 }
+		remove_effect = {
+			add_political_power = 35
+			add_timed_idea = { idea = HLN_snowdrop_trade_hln_idea days = 60 }
+			FROM = {
+				add_timed_idea = { idea = HLN_snowdrop_trade_partner_idea days = 60 }
+				add_opinion_modifier = { target = ROOT modifier = small_increase }
 			}
 		}
 	}

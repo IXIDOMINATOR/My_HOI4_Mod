@@ -1,0 +1,26 @@
+ideas = {
+	country = {
+		HLN_snowdrop_trade_hln_idea = {
+			picture = generic_goods_red_bonus
+			allowed = { always = no }
+			removal_cost = -1
+			modifier = {
+				consumer_goods_factor = -0.05
+				political_power_gain = 0.10
+				trade_opinion_factor = 0.25
+				stability_factor = 0.05
+			}
+		}
+
+		HLN_snowdrop_trade_partner_idea = {
+			picture = generic_goods_red_bonus
+			allowed = { always = no }
+			removal_cost = -1
+			modifier = {
+				consumer_goods_factor = -0.02
+				political_power_gain = 0.05
+				stability_factor = 0.02
+			}
+		}
+	}
+}

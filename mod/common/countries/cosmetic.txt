@@ -2,3 +2,8 @@ HLS_subject_color = {
 	color = rgb { 50 217 186 }
 	color_ui = rgb { 50 217 186 }
 }
+
+GREAT_MAIDAN = {
+	color = rgb { 28 74 42 }
+	color_ui = rgb { 38 96 54 }
+}

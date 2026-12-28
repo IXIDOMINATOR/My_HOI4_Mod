@@ -156,7 +156,7 @@ PRK_formable_nations_category = {
 		}
 	}
 
-	# YELLOW ZONE: Yavir Agro (YVA)
+	# YELLOW ZONE: Yavir Agro (ALL 12 YVA states)
 	great_maidan_integrate_yavir = {
 		icon = GFX_decision_generic_form_nation
 
@@ -173,16 +173,19 @@ PRK_formable_nations_category = {
 
 		highlight_states = {
 			highlight_state_targets = {
-				state = 107 state = 247 state = 249 state = 250
-				state = 251 state = 252 state = 551
+				state = 247 state = 249 state = 250 state = 251
+				state = 252 state = 253 state = 268
+				state = 1063 state = 1064 state = 1065
+				state = 1590 state = 1591
 			}
 		}
 
 		available = {
 			has_cosmetic_tag = GREAT_MAIDAN
-			controls_state = 107 controls_state = 247 controls_state = 249
-			controls_state = 250 controls_state = 251 controls_state = 252
-			controls_state = 551
+			controls_state = 247 controls_state = 249 controls_state = 250
+			controls_state = 251 controls_state = 252 controls_state = 253
+			controls_state = 268 controls_state = 1063 controls_state = 1064
+			controls_state = 1065 controls_state = 1590 controls_state = 1591
 		}
 
 		cost = 40
@@ -196,18 +199,23 @@ PRK_formable_nations_category = {
 			add_war_support = 0.03
 			custom_effect_tooltip = great_maidan_integrate_yavir_tt
 			hidden_effect = {
-				107 = { add_core_of = ROOT }
 				247 = { add_core_of = ROOT }
 				249 = { add_core_of = ROOT }
 				250 = { add_core_of = ROOT }
 				251 = { add_core_of = ROOT }
 				252 = { add_core_of = ROOT }
-				551 = { add_core_of = ROOT }
+				253 = { add_core_of = ROOT }
+				268 = { add_core_of = ROOT }
+				1063 = { add_core_of = ROOT }
+				1064 = { add_core_of = ROOT }
+				1065 = { add_core_of = ROOT }
+				1590 = { add_core_of = ROOT }
+				1591 = { add_core_of = ROOT }
 			}
 		}
 	}
 
-	# BLUE ZONE: Kubaivka Basin (FRU Kubaivka states)
+	# BLUE ZONE: Hlynky-FRU Border Strip & Kubaivka Basin (19 states)
 	great_maidan_integrate_kubaivka = {
 		icon = GFX_decision_generic_form_nation
 
@@ -224,6 +232,9 @@ PRK_formable_nations_category = {
 
 		highlight_states = {
 			highlight_state_targets = {
+				# Hlynky-FRU Border Strip
+				state = 77 state = 83 state = 161 state = 163 state = 171
+				# Kubaivka Basin
 				state = 138 state = 156 state = 162 state = 166 state = 173
 				state = 174 state = 178 state = 180 state = 221 state = 334
 				state = 382 state = 440 state = 480 state = 550
@@ -232,6 +243,10 @@ PRK_formable_nations_category = {
 
 		available = {
 			has_cosmetic_tag = GREAT_MAIDAN
+			# Hlynky-FRU Border Strip
+			controls_state = 77 controls_state = 83 controls_state = 161
+			controls_state = 163 controls_state = 171
+			# Kubaivka Basin
 			controls_state = 138 controls_state = 156 controls_state = 162
 			controls_state = 166 controls_state = 173 controls_state = 174
 			controls_state = 178 controls_state = 180 controls_state = 221
@@ -250,6 +265,11 @@ PRK_formable_nations_category = {
 			add_war_support = 0.05
 			custom_effect_tooltip = great_maidan_integrate_kubaivka_tt
 			hidden_effect = {
+				77 = { add_core_of = ROOT }
+				83 = { add_core_of = ROOT }
+				161 = { add_core_of = ROOT }
+				163 = { add_core_of = ROOT }
+				171 = { add_core_of = ROOT }
 				138 = { add_core_of = ROOT }
 				156 = { add_core_of = ROOT }
 				162 = { add_core_of = ROOT }

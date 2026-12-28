@@ -12,13 +12,14 @@ focus_tree = {
 	default = no
 
 	# ==========================================================================
-	# FORTRESS HLYNKY — CZECHOSLOVAKIA-STYLE 8-FOCUS FORTIFICATION BRANCH
+	# FORTRESS & SURVIVAL DOCTRINE BRANCH (x = 9..15, y = 0..7)
+	# Two genuinely distinct multi-focus defense paths + survival draft fork
 	# ==========================================================================
 
 	focus = {
 		id = HLN_fortification_studies
 		icon = GFX_goal_generic_fortify_city
-		x = 10
+		x = 12
 		y = 0
 		cost = 5
 		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_MANPOWER }
@@ -41,35 +42,7 @@ focus_tree = {
 		}
 	}
 
-	focus = {
-		id = HLN_fallback_lines
-		icon = GFX_goal_generic_construct_military
-		x = 8
-		y = 1
-		cost = 7
-		prerequisite = { focus = HLN_fortification_studies }
-		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_MANPOWER }
-		ai_will_do = { factor = 20 }
-		completion_reward = {
-			add_manpower = 150
-			114 = {
-				add_building_construction = {
-					type = bunker
-					level = 2
-					instant_build = yes
-					province = { all_provinces = yes }
-				}
-			}
-			185 = {
-				add_building_construction = {
-					type = bunker
-					level = 2
-					instant_build = yes
-					province = { all_provinces = yes }
-				}
-			}
-		}
-	}
+	# --- LEFT DEFENSE PATH (x = 9..11): CONCRETE BORDER RING (Static Turtle Fortress) ---
 
 	focus = {
 		id = HLN_early_fortifications
@@ -78,80 +51,11 @@ focus_tree = {
 		y = 1
 		cost = 7
 		prerequisite = { focus = HLN_fortification_studies }
+		mutually_exclusive = { focus = HLN_fallback_lines }
 		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_MANPOWER }
-		ai_will_do = { factor = 30 }
+		ai_will_do = { factor = 25 }
 		completion_reward = {
 			add_manpower = 150
-			every_owned_state = {
-				limit = { is_core_of = HLN }
-				add_building_construction = {
-					type = bunker
-					level = 2
-					instant_build = yes
-					province = {
-						all_provinces = yes
-						limit_to_border = yes
-					}
-				}
-			}
-		}
-	}
-
-	focus = {
-		id = HLN_internal_redoubts
-		icon = GFX_goal_generic_construct_military
-		x = 12
-		y = 1
-		cost = 7
-		prerequisite = { focus = HLN_fortification_studies }
-		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_MANPOWER }
-		ai_will_do = { factor = 20 }
-		completion_reward = {
-			add_manpower = 150
-			custom_effect_tooltip = HLN_aa_umbrella_idea_dm_tt
-			hidden_effect = {
-				if = {
-					limit = { NOT = { has_dynamic_modifier = { modifier = HLN_fortress_dm } } }
-					add_dynamic_modifier = { modifier = HLN_fortress_dm }
-				}
-				add_to_variable = { HLN_fort_aa_spd = 0.25 }
-				add_to_variable = { HLN_fort_air_dmg = -0.15 }
-			}
-			113 = {
-				add_building_construction = {
-					type = bunker
-					level = 2
-					instant_build = yes
-					province = { all_provinces = yes }
-				}
-				add_building_construction = {
-					type = anti_air_building
-					level = 2
-					instant_build = yes
-				}
-			}
-			572 = {
-				add_building_construction = {
-					type = bunker
-					level = 2
-					instant_build = yes
-					province = { all_provinces = yes }
-				}
-			}
-		}
-	}
-
-	focus = {
-		id = HLN_advanced_fortifications
-		icon = GFX_goal_generic_construct_military
-		x = 10
-		y = 2
-		cost = 7
-		prerequisite = { focus = HLN_early_fortifications }
-		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_MANPOWER }
-		ai_will_do = { factor = 30 }
-		completion_reward = {
-			add_manpower = 200
 			custom_effect_tooltip = HLN_concrete_citadel_idea_dm_tt
 			hidden_effect = {
 				if = {
@@ -161,29 +65,6 @@ focus_tree = {
 				add_to_variable = { HLN_fort_bunk_spd = 0.25 }
 				add_to_variable = { HLN_fort_dig_spd = 0.2 }
 				add_to_variable = { HLN_fort_dig_in = 5 }
-			}
-			custom_effect_tooltip = HLN_underground_depots_idea_dm_tt
-			hidden_effect = {
-				if = {
-					limit = { NOT = { has_dynamic_modifier = { modifier = HLN_fortress_dm } } }
-					add_dynamic_modifier = { modifier = HLN_fortress_dm }
-				}
-				add_to_variable = { HLN_fort_nsg = 72 }
-				add_to_variable = { HLN_fort_attr = -0.15 }
-				add_to_variable = { HLN_fort_sup_con = -0.1 }
-			}
-			113 = {
-				add_building_construction = {
-					type = infrastructure
-					level = 2
-					instant_build = yes
-				}
-				add_building_construction = {
-					type = supply_node
-					level = 1
-					instant_build = yes
-					province = 10250
-				}
 			}
 			every_owned_state = {
 				limit = { is_core_of = HLN }
@@ -202,57 +83,243 @@ focus_tree = {
 
 	focus = {
 		id = HLN_maidan_line
-		icon = GFX_goal_generic_defence
-		x = 8
-		y = 3
+		icon = GFX_goal_generic_construct_military
+		x = 9
+		y = 2
 		cost = 7
-		prerequisite = { focus = HLN_advanced_fortifications }
+		prerequisite = { focus = HLN_early_fortifications }
 		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_MANPOWER }
 		ai_will_do = { factor = 20 }
 		completion_reward = {
-			add_manpower = 200
-			96 = {
-				add_building_construction = {
-					type = bunker
-					level = 2
-					instant_build = yes
-					province = { all_provinces = yes }
+			add_manpower = 150
+			custom_effect_tooltip = HLN_casemate_guns_idea_dm_tt
+			hidden_effect = {
+				if = {
+					limit = { NOT = { has_dynamic_modifier = { modifier = HLN_fortress_dm } } }
+					add_dynamic_modifier = { modifier = HLN_fortress_dm }
 				}
+				add_to_variable = { HLN_fort_def = 0.10 }
+				add_to_variable = { HLN_fort_art_def = 0.10 }
+			}
+			96 = {
+				add_building_construction = { type = bunker level = 2 instant_build = yes province = { all_provinces = yes } }
 			}
 			134 = {
-				add_building_construction = {
-					type = bunker
-					level = 2
-					instant_build = yes
-					province = { all_provinces = yes }
-				}
+				add_building_construction = { type = bunker level = 2 instant_build = yes province = { all_provinces = yes } }
 			}
 			149 = {
-				add_building_construction = {
-					type = bunker
-					level = 2
-					instant_build = yes
-					province = { all_provinces = yes }
-				}
+				add_building_construction = { type = bunker level = 2 instant_build = yes province = { all_provinces = yes } }
 			}
 			564 = {
-				add_building_construction = {
-					type = bunker
-					level = 2
-					instant_build = yes
-					province = { all_provinces = yes }
-				}
+				add_building_construction = { type = bunker level = 2 instant_build = yes province = { all_provinces = yes } }
 			}
 		}
 	}
 
 	focus = {
-		id = HLN_final_fortifications
-		icon = GFX_goal_generic_army_artillery2
+		id = HLN_forest_union_line
+		icon = GFX_goal_generic_fortify_city
+		x = 11
+		y = 2
+		cost = 7
+		prerequisite = { focus = HLN_early_fortifications }
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_MANPOWER }
+		ai_will_do = { factor = 20 }
+		completion_reward = {
+			add_manpower = 150
+			custom_effect_tooltip = HLN_impregnable_citadel_idea_dm_tt
+			hidden_effect = {
+				if = {
+					limit = { NOT = { has_dynamic_modifier = { modifier = HLN_fortress_dm } } }
+					add_dynamic_modifier = { modifier = HLN_fortress_dm }
+				}
+				add_to_variable = { HLN_fort_def = 0.10 }
+				add_to_variable = { HLN_fort_surr = 0.20 }
+				add_to_variable = { HLN_fort_morale = 0.15 }
+			}
+			114 = {
+				add_building_construction = { type = bunker level = 2 instant_build = yes province = { all_provinces = yes } }
+			}
+			185 = {
+				add_building_construction = { type = bunker level = 2 instant_build = yes province = { all_provinces = yes } }
+			}
+			572 = {
+				add_building_construction = { type = bunker level = 2 instant_build = yes province = { all_provinces = yes } }
+			}
+		}
+	}
+
+	focus = {
+		id = HLN_advanced_fortifications
+		icon = GFX_goal_generic_construct_infrastructure
 		x = 10
 		y = 3
+		cost = 7
+		prerequisite = {
+			focus = HLN_maidan_line
+			focus = HLN_forest_union_line
+		}
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_MANPOWER }
+		ai_will_do = { factor = 25 }
+		completion_reward = {
+			add_manpower = 200
+			custom_effect_tooltip = HLN_underground_depots_idea_dm_tt
+			hidden_effect = {
+				if = {
+					limit = { NOT = { has_dynamic_modifier = { modifier = HLN_fortress_dm } } }
+					add_dynamic_modifier = { modifier = HLN_fortress_dm }
+				}
+				add_to_variable = { HLN_fort_nsg = 72 }
+				add_to_variable = { HLN_fort_attr = -0.15 }
+				add_to_variable = { HLN_fort_sup_con = -0.10 }
+			}
+			113 = {
+				add_building_construction = { type = infrastructure level = 2 instant_build = yes }
+				add_building_construction = { type = supply_node level = 1 instant_build = yes province = 10250 }
+				add_building_construction = { type = bunker level = 2 instant_build = yes province = { all_provinces = yes } }
+			}
+		}
+	}
+
+	# --- RIGHT DEFENSE PATH (x = 13..15): ELASTIC FOX DEFENSE (Mobile Counter-Punch) ---
+
+	focus = {
+		id = HLN_fallback_lines
+		icon = GFX_goal_generic_army_doctrines
+		x = 14
+		y = 1
+		cost = 7
+		prerequisite = { focus = HLN_fortification_studies }
+		mutually_exclusive = { focus = HLN_early_fortifications }
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_MANPOWER }
+		ai_will_do = { factor = 25 }
+		completion_reward = {
+			add_manpower = 150
+			custom_effect_tooltip = HLN_elastic_defense_dm_tt
+			hidden_effect = {
+				if = {
+					limit = { NOT = { has_dynamic_modifier = { modifier = HLN_fortress_dm } } }
+					add_dynamic_modifier = { modifier = HLN_fortress_dm }
+				}
+				add_to_variable = { HLN_fort_atk = 0.05 }
+				add_to_variable = { HLN_fort_dig_spd = 0.20 }
+				add_to_variable = { HLN_fort_morale = 0.10 }
+			}
+			114 = {
+				add_building_construction = { type = bunker level = 2 instant_build = yes province = { all_provinces = yes } }
+			}
+			185 = {
+				add_building_construction = { type = bunker level = 2 instant_build = yes province = { all_provinces = yes } }
+			}
+		}
+	}
+
+	focus = {
+		id = HLN_mobile_counter_batteries
+		icon = GFX_goal_generic_army_artillery
+		x = 13
+		y = 2
+		cost = 7
+		prerequisite = { focus = HLN_fallback_lines }
+		search_filters = { FOCUS_FILTER_RESEARCH FOCUS_FILTER_INDUSTRY }
+		ai_will_do = { factor = 20 }
+		completion_reward = {
+			add_manpower = 150
+			add_tech_bonus = {
+				name = HLN_mobile_counter_batteries
+				bonus = 1.0
+				uses = 1
+				category = artillery
+			}
+			custom_effect_tooltip = HLN_mobile_counter_batteries_dm_tt
+			hidden_effect = {
+				if = {
+					limit = { NOT = { has_dynamic_modifier = { modifier = HLN_fortress_dm } } }
+					add_dynamic_modifier = { modifier = HLN_fortress_dm }
+				}
+				add_to_variable = { HLN_fort_art_atk = 0.12 }
+				add_to_variable = { HLN_fort_art_def = 0.10 }
+			}
+			113 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = arms_factory level = 1 instant_build = yes }
+			}
+		}
+	}
+
+	focus = {
+		id = HLN_internal_redoubts
+		icon = GFX_goal_generic_construct_military
+		x = 15
+		y = 2
+		cost = 7
+		prerequisite = { focus = HLN_fallback_lines }
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_MANPOWER }
+		ai_will_do = { factor = 20 }
+		completion_reward = {
+			add_manpower = 150
+			custom_effect_tooltip = HLN_aa_umbrella_idea_dm_tt
+			hidden_effect = {
+				if = {
+					limit = { NOT = { has_dynamic_modifier = { modifier = HLN_fortress_dm } } }
+					add_dynamic_modifier = { modifier = HLN_fortress_dm }
+				}
+				add_to_variable = { HLN_fort_aa_spd = 0.25 }
+				add_to_variable = { HLN_fort_air_dmg = -0.15 }
+			}
+			113 = {
+				add_building_construction = { type = bunker level = 2 instant_build = yes province = { all_provinces = yes } }
+				add_building_construction = { type = anti_air_building level = 2 instant_build = yes }
+			}
+			572 = {
+				add_building_construction = { type = bunker level = 2 instant_build = yes province = { all_provinces = yes } }
+			}
+		}
+	}
+
+	focus = {
+		id = HLN_ambush_strongpoints
+		icon = GFX_goal_generic_special_forces
+		x = 14
+		y = 3
+		cost = 7
+		prerequisite = {
+			focus = HLN_mobile_counter_batteries
+			focus = HLN_internal_redoubts
+		}
+		search_filters = { FOCUS_FILTER_ARMY_XP FOCUS_FILTER_MANPOWER }
+		ai_will_do = { factor = 25 }
+		completion_reward = {
+			army_experience = 25
+			add_manpower = 150
+			custom_effect_tooltip = HLN_ambush_strongpoints_dm_tt
+			hidden_effect = {
+				if = {
+					limit = { NOT = { has_dynamic_modifier = { modifier = HLN_fortress_dm } } }
+					add_dynamic_modifier = { modifier = HLN_fortress_dm }
+				}
+				add_to_variable = { HLN_fort_atk = 0.08 }
+				add_to_variable = { HLN_fort_morale = 0.15 }
+				add_to_variable = { HLN_fort_sup_con = -0.10 }
+			}
+			113 = {
+				add_building_construction = { type = infrastructure level = 1 instant_build = yes }
+			}
+		}
+	}
+
+	# --- SHARED FORTIFICATION CAPSTONE (y = 4) ---
+
+	focus = {
+		id = HLN_final_fortifications
+		icon = GFX_goal_generic_army_artillery2
+		x = 12
+		y = 4
 		cost = 10
-		prerequisite = { focus = HLN_advanced_fortifications }
+		prerequisite = {
+			focus = HLN_advanced_fortifications
+			focus = HLN_ambush_strongpoints
+		}
 		search_filters = { FOCUS_FILTER_STABILITY FOCUS_FILTER_WAR_SUPPORT FOCUS_FILTER_MANPOWER }
 		ai_will_do = { factor = 35 }
 		completion_reward = {
@@ -266,112 +333,31 @@ focus_tree = {
 			add_manpower = 300
 			add_stability = 0.10
 			add_war_support = 0.10
-			custom_effect_tooltip = HLN_casemate_guns_idea_dm_tt
-			hidden_effect = {
-				if = {
-					limit = { NOT = { has_dynamic_modifier = { modifier = HLN_fortress_dm } } }
-					add_dynamic_modifier = { modifier = HLN_fortress_dm }
-				}
-				add_to_variable = { HLN_fort_def = 0.1 }
-				add_to_variable = { HLN_fort_art_def = 0.1 }
-			}
-			custom_effect_tooltip = HLN_impregnable_citadel_idea_dm_tt
-			hidden_effect = {
-				if = {
-					limit = { NOT = { has_dynamic_modifier = { modifier = HLN_fortress_dm } } }
-					add_dynamic_modifier = { modifier = HLN_fortress_dm }
-				}
-				add_to_variable = { HLN_fort_def = 0.1 }
-				add_to_variable = { HLN_fort_surr = 0.2 }
-				add_to_variable = { HLN_fort_morale = 0.15 }
-			}
 			113 = {
 				add_extra_state_shared_building_slots = 2
-				add_building_construction = {
-					type = industrial_complex
-					level = 1
-					instant_build = yes
-				}
-				add_building_construction = {
-					type = arms_factory
-					level = 1
-					instant_build = yes
-				}
-				add_building_construction = {
-					type = bunker
-					level = 3
-					instant_build = yes
-					province = { all_provinces = yes }
-				}
-			}
-			114 = {
-				add_building_construction = {
-					type = bunker
-					level = 2
-					instant_build = yes
-					province = { all_provinces = yes }
-				}
-			}
-			572 = {
-				add_building_construction = {
-					type = bunker
-					level = 2
-					instant_build = yes
-					province = { all_provinces = yes }
-				}
-			}
-		}
-	}
-
-	focus = {
-		id = HLN_forest_union_line
-		icon = GFX_goal_generic_fortify_city
-		x = 12
-		y = 3
-		cost = 7
-		prerequisite = { focus = HLN_advanced_fortifications }
-		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_MANPOWER }
-		ai_will_do = { factor = 20 }
-		completion_reward = {
-			add_manpower = 200
-			114 = {
-				add_building_construction = {
-					type = bunker
-					level = 2
-					instant_build = yes
-					province = { all_provinces = yes }
-				}
-			}
-			185 = {
-				add_building_construction = {
-					type = bunker
-					level = 2
-					instant_build = yes
-					province = { all_provinces = yes }
-				}
-			}
-			572 = {
-				add_building_construction = {
-					type = bunker
-					level = 2
-					instant_build = yes
-					province = { all_provinces = yes }
-				}
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+				add_building_construction = { type = arms_factory level = 1 instant_build = yes }
+				add_building_construction = { type = bunker level = 2 instant_build = yes province = { all_provinces = yes } }
 			}
 		}
 	}
 
 	# ==========================================================================
-	# DESPERATE MANPOWER DRAIN BRANCH (Stacking Permanent Debuffs, x = 0..4)
+	# DESPERATE MANPOWER DRAIN FORK (x = 10..14, y = 5..7)
+	# Real survival choice: Factory Conscription VS Refugee Camps -> Last Stand
 	# ==========================================================================
 
 	focus = {
 		id = HLN_desperate_draft_law
 		icon = GFX_goal_generic_forceful_treaty
-		x = 10
-		y = 4
+		x = 12
+		y = 5
 		cost = 5
-		prerequisite = { focus = HLN_final_fortifications }
+		prerequisite = {
+			focus = HLN_advanced_fortifications
+			focus = HLN_ambush_strongpoints
+			focus = HLN_final_fortifications
+		}
 		search_filters = { FOCUS_FILTER_MANPOWER }
 		ai_will_do = { factor = 10 }
 		completion_reward = {
@@ -398,23 +384,24 @@ focus_tree = {
 	focus = {
 		id = HLN_empty_the_workshops
 		icon = GFX_goal_generic_production2
-		x = 8
-		y = 5
+		x = 10
+		y = 6
 		cost = 7
 		prerequisite = { focus = HLN_desperate_draft_law }
+		mutually_exclusive = { focus = HLN_refugee_conscription_camps }
 		search_filters = { FOCUS_FILTER_MANPOWER }
-		ai_will_do = { factor = 5 }
+		ai_will_do = { factor = 6 }
 		completion_reward = {
-			add_manpower = 250
+			add_manpower = 350
 			custom_effect_tooltip = HLN_empty_the_workshops_tt
 			hidden_effect = {
 				if = {
 					limit = { NOT = { has_dynamic_modifier = { modifier = HLN_manpower_drain_dm } } }
 					add_dynamic_modifier = { modifier = HLN_manpower_drain_dm }
 				}
-				add_to_variable = { HLN_drain_consc = 0.02 }
-				add_to_variable = { HLN_drain_ic = -0.05 }
-				add_to_variable = { HLN_drain_bld = -0.05 }
+				add_to_variable = { HLN_drain_consc = 0.03 }
+				add_to_variable = { HLN_drain_ic = -0.06 }
+				add_to_variable = { HLN_drain_bld = -0.06 }
 				add_to_variable = { HLN_drain_stab = -0.04 }
 				add_to_variable = { HLN_drain_res = -0.03 }
 				clamp_variable = { var = HLN_drain_ic min = -0.20 max = 0 }
@@ -426,12 +413,13 @@ focus_tree = {
 	focus = {
 		id = HLN_refugee_conscription_camps
 		icon = GFX_goal_generic_improve_relations
-		x = 10
-		y = 5
+		x = 14
+		y = 6
 		cost = 7
 		prerequisite = { focus = HLN_desperate_draft_law }
+		mutually_exclusive = { focus = HLN_empty_the_workshops }
 		search_filters = { FOCUS_FILTER_MANPOWER }
-		ai_will_do = { factor = 5 }
+		ai_will_do = { factor = 6 }
 		completion_reward = {
 			add_manpower = 150
 			custom_effect_tooltip = HLN_refugee_conscription_camps_tt
@@ -440,8 +428,8 @@ focus_tree = {
 					limit = { NOT = { has_dynamic_modifier = { modifier = HLN_manpower_drain_dm } } }
 					add_dynamic_modifier = { modifier = HLN_manpower_drain_dm }
 				}
-				add_to_variable = { HLN_drain_wk_mp = 8 }
-				add_to_variable = { HLN_drain_cg = 0.04 }
+				add_to_variable = { HLN_drain_wk_mp = 12 }
+				add_to_variable = { HLN_drain_cg = 0.05 }
 				add_to_variable = { HLN_drain_stab = -0.04 }
 				add_to_variable = { HLN_drain_ic = -0.03 }
 				clamp_variable = { var = HLN_drain_ic min = -0.20 max = 0 }
@@ -455,9 +443,12 @@ focus_tree = {
 		id = HLN_every_soul_to_the_wall
 		icon = GFX_goal_generic_military_sphere
 		x = 12
-		y = 5
+		y = 7
 		cost = 7
-		prerequisite = { focus = HLN_desperate_draft_law }
+		prerequisite = {
+			focus = HLN_empty_the_workshops
+			focus = HLN_refugee_conscription_camps
+		}
 		search_filters = { FOCUS_FILTER_MANPOWER }
 		ai_will_do = { factor = 3 }
 		completion_reward = {
@@ -483,13 +474,14 @@ focus_tree = {
 	}
 
 	# ==========================================================================
-	# INDUSTRIAL BRANCH (Czechoslovakia-Style 11-Focus Layout, x = -8..-4)
+	# INDUSTRIAL & ECONOMIC STRATEGY BRANCH (x = 0..6, y = 0..5)
+	# Two genuinely distinct 5-focus wings: Fortress Autarky VS Carpathian Hub
 	# ==========================================================================
 
 	focus = {
 		id = HLN_industrial_legacy
 		icon = GFX_goal_generic_production
-		x = 2
+		x = 3
 		y = 0
 		cost = 5
 		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_RESEARCH }
@@ -508,10 +500,12 @@ focus_tree = {
 		}
 	}
 
+	# --- LEFT ECONOMIC PATH (x = 0..2): FORTRESS AUTARKY (Steel, MILs & Tractors) ---
+
 	focus = {
 		id = HLN_hlynky_core_industry
-		icon = GFX_goal_generic_construct_civ_factory
-		x = 0
+		icon = GFX_goal_generic_construct_mil_factory
+		x = 1
 		y = 1
 		cost = 7
 		prerequisite = { focus = HLN_industrial_legacy }
@@ -528,15 +522,181 @@ focus_tree = {
 			}
 			113 = {
 				add_extra_state_shared_building_slots = 2
-				add_building_construction = { type = industrial_complex level = 2 instant_build = yes }
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+				add_building_construction = { type = arms_factory level = 1 instant_build = yes }
 			}
 		}
 	}
 
 	focus = {
+		id = HLN_industrial_heartlands
+		icon = GFX_goal_generic_construct_civ_factory
+		x = 0
+		y = 2
+		cost = 7
+		prerequisite = { focus = HLN_hlynky_core_industry }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = { factor = 20 }
+		completion_reward = {
+			custom_effect_tooltip = HLN_fortress_industry_idea_dm_tt
+			hidden_effect = {
+				if = {
+					limit = { NOT = { has_dynamic_modifier = { modifier = HLN_economy_dm } } }
+					add_dynamic_modifier = { modifier = HLN_economy_dm }
+				}
+				add_to_variable = { HLN_eco_ic = 0.10 }
+				add_to_variable = { HLN_eco_stab = -0.05 }
+			}
+			113 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = arms_factory level = 1 instant_build = yes }
+			}
+		}
+	}
+
+	focus = {
+		id = HLN_underground_steel_foundry
+		icon = GFX_goal_generic_construction2
+		x = 2
+		y = 2
+		cost = 7
+		prerequisite = { focus = HLN_hlynky_core_industry }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = { factor = 20 }
+		completion_reward = {
+			572 = {
+				add_resource = { type = steel amount = 10 }
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = arms_factory level = 1 instant_build = yes }
+			}
+			custom_effect_tooltip = HLN_underground_steel_foundry_dm_tt
+			hidden_effect = {
+				if = {
+					limit = { NOT = { has_dynamic_modifier = { modifier = HLN_economy_dm } } }
+					add_dynamic_modifier = { modifier = HLN_economy_dm }
+				}
+				add_to_variable = { HLN_eco_res = 0.08 }
+				add_to_variable = { HLN_eco_ic = 0.05 }
+			}
+		}
+	}
+
+	focus = {
+		id = HLN_armored_tractor_workshops
+		icon = GFX_goal_generic_army_tanks
+		x = 0
+		y = 3
+		cost = 7
+		prerequisite = { focus = HLN_industrial_heartlands }
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_RESEARCH }
+		ai_will_do = { factor = 20 }
+		completion_reward = {
+			army_experience = 20
+			add_tech_bonus = {
+				name = HLN_armored_tractor_workshops
+				bonus = 1.0
+				uses = 1
+				category = armor
+			}
+			114 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = arms_factory level = 1 instant_build = yes }
+			}
+		}
+	}
+
+	focus = {
+		id = HLN_new_industry_towns
+		icon = GFX_goal_generic_construct_civ_factory
+		x = 2
+		y = 3
+		cost = 7
+		prerequisite = { focus = HLN_underground_steel_foundry }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = { factor = 20 }
+		completion_reward = {
+			114 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+			}
+			185 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+			}
+		}
+	}
+
+	focus = {
+		id = HLN_autarky_citadel
+		icon = GFX_goal_generic_allies_build_infantry
+		x = 1
+		y = 4
+		cost = 10
+		prerequisite = {
+			focus = HLN_armored_tractor_workshops
+			focus = HLN_new_industry_towns
+		}
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_MANPOWER }
+		ai_will_do = { factor = 25 }
+		completion_reward = {
+			if = {
+				limit = { has_idea = HLN_encircled_microstate_2 }
+				remove_ideas = HLN_encircled_microstate_2
+			}
+			else_if = {
+				limit = { has_idea = HLN_encircled_microstate }
+				remove_ideas = HLN_encircled_microstate
+			}
+			if = {
+				limit = { has_idea = HLN_acute_manpower_crisis }
+				remove_ideas = HLN_acute_manpower_crisis
+			}
+			add_manpower = 250
+			113 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = arms_factory level = 1 instant_build = yes }
+			}
+			custom_effect_tooltip = HLN_autarky_citadel_dm_tt
+			hidden_effect = {
+				if = {
+					limit = { NOT = { has_dynamic_modifier = { modifier = HLN_economy_dm } } }
+					add_dynamic_modifier = { modifier = HLN_economy_dm }
+				}
+				add_to_variable = { HLN_eco_ic = 0.10 }
+				add_to_variable = { HLN_eco_consc = 0.02 }
+				add_to_variable = { HLN_eco_mob_spd = 0.10 }
+			}
+			custom_effect_tooltip = HLN_home_guard_militia_tt
+			hidden_effect = {
+				division_template = {
+					name = "Hlynky Fortress Guard"
+					regiments = {
+						infantry = { x = 0 y = 0 }
+						infantry = { x = 0 y = 1 }
+						infantry = { x = 1 y = 0 }
+						infantry = { x = 1 y = 1 }
+					}
+				}
+				113 = {
+					create_unit = {
+						division = "name = \"1st Hlynky Fortress Guard\" division_template = \"Hlynky Fortress Guard\" start_experience_factor = 0.2"
+						owner = ROOT
+					}
+					create_unit = {
+						division = "name = \"2nd Hlynky Fortress Guard\" division_template = \"Hlynky Fortress Guard\" start_experience_factor = 0.2"
+						owner = ROOT
+					}
+				}
+			}
+		}
+	}
+
+	# --- RIGHT ECONOMIC PATH (x = 4..6): CARPATHIAN TRADING HUB (CIVs, Roshen & Trade) ---
+
+	focus = {
 		id = HLN_balanced_investments
 		icon = GFX_goal_generic_construction
-		x = 2
+		x = 5
 		y = 1
 		cost = 7
 		prerequisite = { focus = HLN_industrial_legacy }
@@ -565,14 +725,15 @@ focus_tree = {
 
 	focus = {
 		id = HLN_arms_exports
-		icon = GFX_goal_generic_construct_mil_factory
+		icon = GFX_goal_generic_positive_trade_relations
 		x = 4
-		y = 1
+		y = 2
 		cost = 7
-		prerequisite = { focus = HLN_industrial_legacy }
-		search_filters = { FOCUS_FILTER_INDUSTRY }
+		prerequisite = { focus = HLN_balanced_investments }
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_POLITICAL }
 		ai_will_do = { factor = 20 }
 		completion_reward = {
+			add_political_power = 50
 			custom_effect_tooltip = HLN_arms_exports_idea_dm_tt
 			hidden_effect = {
 				if = {
@@ -583,34 +744,7 @@ focus_tree = {
 				add_to_variable = { HLN_eco_trade_op = 0.15 }
 			}
 			113 = {
-				add_extra_state_shared_building_slots = 2
-				add_building_construction = { type = arms_factory level = 2 instant_build = yes }
-			}
-		}
-	}
-
-	focus = {
-		id = HLN_industrial_heartlands
-		icon = GFX_goal_generic_construct_civ_factory
-		x = 0
-		y = 2
-		cost = 7
-		prerequisite = { focus = HLN_hlynky_core_industry }
-		search_filters = { FOCUS_FILTER_INDUSTRY }
-		ai_will_do = { factor = 20 }
-		completion_reward = {
-			custom_effect_tooltip = HLN_fortress_industry_idea_dm_tt
-			hidden_effect = {
-				if = {
-					limit = { NOT = { has_dynamic_modifier = { modifier = HLN_economy_dm } } }
-					add_dynamic_modifier = { modifier = HLN_economy_dm }
-				}
-				add_to_variable = { HLN_eco_ic = 0.1 }
-				add_to_variable = { HLN_eco_stab = -0.05 }
-			}
-			113 = {
-				add_extra_state_shared_building_slots = 2
-				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+				add_extra_state_shared_building_slots = 1
 				add_building_construction = { type = arms_factory level = 1 instant_build = yes }
 			}
 		}
@@ -619,15 +753,20 @@ focus_tree = {
 	focus = {
 		id = HLN_joint_planning_commission
 		icon = GFX_goal_generic_national_unity
-		x = 2
+		x = 6
 		y = 2
 		cost = 7
 		prerequisite = { focus = HLN_balanced_investments }
-		search_filters = { FOCUS_FILTER_STABILITY FOCUS_FILTER_POLITICAL }
+		search_filters = { FOCUS_FILTER_STABILITY FOCUS_FILTER_RESEARCH }
 		ai_will_do = { factor = 20 }
 		completion_reward = {
 			add_stability = 0.05
-			add_political_power = 50
+			add_tech_bonus = {
+				name = HLN_joint_planning_commission
+				bonus = 1.0
+				uses = 1
+				category = construction_tech
+			}
 			custom_effect_tooltip = HLN_planning_idea_dm_tt
 			hidden_effect = {
 				if = {
@@ -643,14 +782,41 @@ focus_tree = {
 	}
 
 	focus = {
-		id = HLN_export_subsidies
-		icon = GFX_goal_generic_production2
+		id = HLN_roshen_chocolate_vaults
+		icon = GFX_goal_generic_consumer_goods
 		x = 4
-		y = 2
+		y = 3
 		cost = 7
 		prerequisite = { focus = HLN_arms_exports }
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 20 }
+		completion_reward = {
+			add_political_power = 50
+			113 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+			}
+			custom_effect_tooltip = HLN_roshen_chocolate_vaults_dm_tt
+			hidden_effect = {
+				if = {
+					limit = { NOT = { has_dynamic_modifier = { modifier = HLN_economy_dm } } }
+					add_dynamic_modifier = { modifier = HLN_economy_dm }
+				}
+				add_to_variable = { HLN_eco_cg = -0.05 }
+				add_to_variable = { HLN_eco_trade_op = 0.15 }
+			}
+		}
+	}
+
+	focus = {
+		id = HLN_export_subsidies
+		icon = GFX_goal_generic_production2
+		x = 6
+		y = 3
+		cost = 7
+		prerequisite = { focus = HLN_joint_planning_commission }
 		search_filters = { FOCUS_FILTER_INDUSTRY }
-		ai_will_do = { factor = 18 }
+		ai_will_do = { factor = 20 }
 		completion_reward = {
 			custom_effect_tooltip = HLN_export_subsidies_idea_dm_tt
 			hidden_effect = {
@@ -659,73 +825,15 @@ focus_tree = {
 					add_dynamic_modifier = { modifier = HLN_economy_dm }
 				}
 				add_to_variable = { HLN_eco_cg = -0.05 }
-				add_to_variable = { HLN_eco_res = 0.1 }
+				add_to_variable = { HLN_eco_res = 0.10 }
 			}
-			114 = {
-				add_extra_state_shared_building_slots = 1
-				add_building_construction = { type = arms_factory level = 1 instant_build = yes }
-			}
-		}
-	}
-
-	focus = {
-		id = HLN_new_industry_towns
-		icon = GFX_goal_generic_construct_civ_factory
-		x = 0
-		y = 3
-		cost = 7
-		prerequisite = { focus = HLN_industrial_heartlands }
-		search_filters = { FOCUS_FILTER_INDUSTRY }
-		ai_will_do = { factor = 20 }
-		completion_reward = {
-			114 = {
-				add_extra_state_shared_building_slots = 2
-				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
-				add_building_construction = { type = arms_factory level = 1 instant_build = yes }
-			}
-		}
-	}
-
-	focus = {
-		id = HLN_local_specialisation
-		icon = GFX_goal_generic_construct_infrastructure
-		x = 2
-		y = 3
-		cost = 7
-		prerequisite = { focus = HLN_joint_planning_commission }
-		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_RESEARCH }
-		ai_will_do = { factor = 20 }
-		completion_reward = {
-			add_tech_bonus = {
-				name = HLN_local_specialisation
-				bonus = 1.0
-				uses = 1
-				category = construction_tech
-			}
-			185 = {
-				add_extra_state_shared_building_slots = 1
-				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
-			}
-			572 = {
-				add_extra_state_shared_building_slots = 1
-				add_building_construction = { type = arms_factory level = 1 instant_build = yes }
-			}
-		}
-	}
-
-	focus = {
-		id = HLN_equal_access_guarantee
-		icon = GFX_goal_generic_consumer_goods
-		x = 4
-		y = 3
-		cost = 7
-		prerequisite = { focus = HLN_export_subsidies }
-		search_filters = { FOCUS_FILTER_INDUSTRY }
-		ai_will_do = { factor = 18 }
-		completion_reward = {
 			149 = {
 				add_extra_state_shared_building_slots = 1
 				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+			}
+			185 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = arms_factory level = 1 instant_build = yes }
 			}
 		}
 	}
@@ -733,13 +841,12 @@ focus_tree = {
 	focus = {
 		id = HLN_united_population
 		icon = GFX_goal_generic_allies_build_infantry
-		x = 2
+		x = 5
 		y = 4
 		cost = 10
 		prerequisite = {
-			focus = HLN_new_industry_towns
-			focus = HLN_local_specialisation
-			focus = HLN_equal_access_guarantee
+			focus = HLN_roshen_chocolate_vaults
+			focus = HLN_export_subsidies
 		}
 		search_filters = { FOCUS_FILTER_MANPOWER FOCUS_FILTER_STABILITY }
 		ai_will_do = { factor = 25 }
@@ -758,6 +865,10 @@ focus_tree = {
 			}
 			add_stability = 0.10
 			add_manpower = 350
+			114 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+			}
 			custom_effect_tooltip = HLN_home_guard_idea_dm_tt
 			hidden_effect = {
 				if = {
@@ -765,7 +876,7 @@ focus_tree = {
 					add_dynamic_modifier = { modifier = HLN_economy_dm }
 				}
 				add_to_variable = { HLN_eco_consc = 0.02 }
-				add_to_variable = { HLN_eco_mob_spd = 0.1 }
+				add_to_variable = { HLN_eco_mob_spd = 0.10 }
 			}
 			custom_effect_tooltip = HLN_home_guard_militia_tt
 			hidden_effect = {
@@ -780,15 +891,35 @@ focus_tree = {
 				}
 				113 = {
 					create_unit = {
-						division = "name = \"1st Hlynky Fortress Guard\" division_template = \"Hlynky Fortress Guard\" start_experience_factor = 0.3"
+						division = "name = \"1st Hlynky Fortress Guard\" division_template = \"Hlynky Fortress Guard\" start_experience_factor = 0.2"
 						owner = ROOT
 					}
 					create_unit = {
-						division = "name = \"2nd Hlynky Fortress Guard\" division_template = \"Hlynky Fortress Guard\" start_experience_factor = 0.3"
+						division = "name = \"2nd Hlynky Fortress Guard\" division_template = \"Hlynky Fortress Guard\" start_experience_factor = 0.2"
 						owner = ROOT
 					}
 				}
 			}
+		}
+	}
+
+	# --- SHARED ECONOMIC FINALE (y = 5) ---
+
+	focus = {
+		id = HLN_snowdrop_trade
+		icon = GFX_goal_generic_positive_trade_relations
+		x = 3
+		y = 5
+		cost = 7
+		prerequisite = {
+			focus = HLN_autarky_citadel
+			focus = HLN_united_population
+		}
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 25 }
+		completion_reward = {
+			add_political_power = 40
+			custom_effect_tooltip = HLN_snowdrop_trade_tt
 		}
 	}
 
@@ -1267,7 +1398,7 @@ focus_tree = {
 	focus = {
 		id = HLN_headlamp_doctrine
 		icon = GFX_goal_generic_special_forces
-		x = 36
+		x = 38
 		y = 0
 		cost = 5
 		search_filters = { FOCUS_FILTER_ARMY_XP FOCUS_FILTER_WAR_SUPPORT }
@@ -1316,7 +1447,7 @@ focus_tree = {
 	focus = {
 		id = HLN_expand_hlynky_airfield
 		icon = GFX_goal_generic_build_airforce
-		x = 38
+		x = 42
 		y = 1
 		cost = 7
 		prerequisite = { focus = HLN_headlamp_doctrine }
@@ -1372,7 +1503,7 @@ focus_tree = {
 	focus = {
 		id = HLN_fortress_interceptors
 		icon = GFX_goal_generic_air_fighter
-		x = 38
+		x = 42
 		y = 2
 		cost = 7
 		prerequisite = { focus = HLN_expand_hlynky_airfield }
@@ -1402,13 +1533,10 @@ focus_tree = {
 	focus = {
 		id = HLN_cas_support_doctrine
 		icon = GFX_goal_generic_CAS
-		x = 36
+		x = 42
 		y = 3
 		cost = 7
-		prerequisite = {
-			focus = HLN_tunnel_ambush_tactics
-			focus = HLN_fortress_interceptors
-		}
+		prerequisite = { focus = HLN_fortress_interceptors }
 		search_filters = { FOCUS_FILTER_RESEARCH }
 		ai_will_do = { factor = 20 }
 		completion_reward = {
@@ -1434,10 +1562,14 @@ focus_tree = {
 	focus = {
 		id = HLN_cornered_fox_triumph
 		icon = GFX_goal_generic_major_war
-		x = 36
-		y = 4
+		x = 38
+		y = 5
 		cost = 10
-		prerequisite = { focus = HLN_cas_support_doctrine }
+		prerequisite = {
+			focus = HLN_underground_rifles_cache
+			focus = HLN_headlamp_signal_corps
+			focus = HLN_underground_fuel_depots
+		}
 		search_filters = { FOCUS_FILTER_WAR_SUPPORT FOCUS_FILTER_MANPOWER FOCUS_FILTER_INDUSTRY }
 		ai_will_do = { factor = 25 }
 		completion_reward = {
@@ -1451,88 +1583,6 @@ focus_tree = {
 					level = 1
 					instant_build = yes
 				}
-			}
-		}
-	}
-
-	# ==========================================================================
-	# EXPANDED INDUSTRIAL CAPSTONES (x = 0..4, y = 5)
-	# ==========================================================================
-
-	focus = {
-		id = HLN_underground_steel_foundry
-		icon = GFX_goal_generic_construction2
-		x = 0
-		y = 5
-		cost = 7
-		prerequisite = { focus = HLN_united_population }
-		search_filters = { FOCUS_FILTER_INDUSTRY }
-		ai_will_do = { factor = 20 }
-		completion_reward = {
-			572 = {
-				add_resource = { type = steel amount = 8 }
-				add_extra_state_shared_building_slots = 1
-				add_building_construction = { type = arms_factory level = 1 instant_build = yes }
-			}
-			custom_effect_tooltip = HLN_underground_steel_foundry_dm_tt
-			hidden_effect = {
-				if = {
-					limit = { NOT = { has_dynamic_modifier = { modifier = HLN_economy_dm } } }
-					add_dynamic_modifier = { modifier = HLN_economy_dm }
-				}
-				add_to_variable = { HLN_eco_res = 0.08 }
-				add_to_variable = { HLN_eco_ic = 0.05 }
-			}
-		}
-	}
-
-	focus = {
-		id = HLN_roshen_chocolate_vaults
-		icon = GFX_goal_generic_consumer_goods
-		x = 2
-		y = 5
-		cost = 7
-		prerequisite = { focus = HLN_united_population }
-		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_POLITICAL }
-		ai_will_do = { factor = 20 }
-		completion_reward = {
-			add_political_power = 50
-			113 = {
-				add_extra_state_shared_building_slots = 1
-				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
-			}
-			custom_effect_tooltip = HLN_roshen_chocolate_vaults_dm_tt
-			hidden_effect = {
-				if = {
-					limit = { NOT = { has_dynamic_modifier = { modifier = HLN_economy_dm } } }
-					add_dynamic_modifier = { modifier = HLN_economy_dm }
-				}
-				add_to_variable = { HLN_eco_cg = -0.05 }
-				add_to_variable = { HLN_eco_trade_op = 0.15 }
-			}
-		}
-	}
-
-	focus = {
-		id = HLN_armored_tractor_workshops
-		icon = GFX_goal_generic_army_tanks
-		x = 4
-		y = 5
-		cost = 7
-		prerequisite = { focus = HLN_united_population }
-		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_RESEARCH }
-		ai_will_do = { factor = 18 }
-		completion_reward = {
-			army_experience = 20
-			add_tech_bonus = {
-				name = HLN_armored_tractor_workshops
-				bonus = 1.0
-				uses = 1
-				category = armor
-			}
-			114 = {
-				add_extra_state_shared_building_slots = 1
-				add_building_construction = { type = arms_factory level = 1 instant_build = yes }
 			}
 		}
 	}
@@ -1594,7 +1644,7 @@ focus_tree = {
 	focus = {
 		id = HLN_bunker_radar_network
 		icon = GFX_goal_generic_radar
-		x = 36
+		x = 38
 		y = 1
 		cost = 7
 		prerequisite = { focus = HLN_headlamp_doctrine }
@@ -1624,10 +1674,10 @@ focus_tree = {
 	focus = {
 		id = HLN_underground_fuel_depots
 		icon = GFX_goal_generic_oil_refinery
-		x = 34
-		y = 3
+		x = 42
+		y = 4
 		cost = 7
-		prerequisite = { focus = HLN_tunnel_ambush_tactics }
+		prerequisite = { focus = HLN_cas_support_doctrine }
 		search_filters = { FOCUS_FILTER_INDUSTRY }
 		ai_will_do = { factor = 16 }
 		completion_reward = {
@@ -1645,7 +1695,7 @@ focus_tree = {
 		x = 38
 		y = 3
 		cost = 7
-		prerequisite = { focus = HLN_fortress_interceptors }
+		prerequisite = { focus = HLN_fox_officer_academy }
 		search_filters = { FOCUS_FILTER_RESEARCH }
 		ai_will_do = { factor = 20 }
 		completion_reward = {
@@ -1670,8 +1720,8 @@ focus_tree = {
 	focus = {
 		id = HLN_miracle_of_hlynky
 		icon = GFX_focus_research
-		x = 36
-		y = 5
+		x = 38
+		y = 6
 		cost = 10
 		prerequisite = { focus = HLN_cornered_fox_triumph }
 		search_filters = { FOCUS_FILTER_RESEARCH FOCUS_FILTER_STABILITY }
@@ -1686,6 +1736,99 @@ focus_tree = {
 					add_dynamic_modifier = { modifier = HLN_fortress_dm }
 				}
 				add_to_variable = { HLN_fort_surr = 0.15 }
+			}
+		}
+	}
+	focus = {
+		id = HLN_trench_mortar_teams
+		icon = GFX_goal_generic_army_artillery2
+		x = 34
+		y = 3
+		cost = 7
+		prerequisite = { focus = HLN_tunnel_ambush_tactics }
+		search_filters = { FOCUS_FILTER_RESEARCH FOCUS_FILTER_INDUSTRY }
+		ai_will_do = { factor = 18 }
+		completion_reward = {
+			army_experience = 15
+			add_tech_bonus = {
+				name = HLN_trench_mortar_teams
+				bonus = 1.0
+				uses = 1
+				category = infantry_weapons
+			}
+			113 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = arms_factory level = 1 instant_build = yes }
+			}
+		}
+	}
+
+	focus = {
+		id = HLN_underground_rifles_cache
+		icon = GFX_goal_generic_small_arms
+		x = 34
+		y = 4
+		cost = 7
+		prerequisite = { focus = HLN_trench_mortar_teams }
+		search_filters = { FOCUS_FILTER_MANPOWER FOCUS_FILTER_INDUSTRY }
+		ai_will_do = { factor = 18 }
+		completion_reward = {
+			add_manpower = 100
+			add_equipment_to_stockpile = {
+				type = infantry_equipment
+				amount = 600
+				producer = HLN
+			}
+			add_equipment_to_stockpile = {
+				type = support_equipment
+				amount = 80
+				producer = HLN
+			}
+		}
+	}
+
+	# --- New Generals / Officer Corps Wing Nodes (x = 38) ---
+	focus = {
+		id = HLN_fox_officer_academy
+		icon = GFX_goal_generic_army_doctrines
+		x = 38
+		y = 2
+		cost = 7
+		prerequisite = { focus = HLN_bunker_radar_network }
+		search_filters = { FOCUS_FILTER_ARMY_XP FOCUS_FILTER_RESEARCH }
+		ai_will_do = { factor = 22 }
+		completion_reward = {
+			army_experience = 35
+			add_doctrine_cost_reduction = {
+				name = HLN_fox_officer_academy
+				cost_reduction = 0.50
+				uses = 1
+				category = land_doctrine
+			}
+			HLN_gen_petro_okopnyi = { add_defense = 1 }
+			HLN_gen_andriy_betonenko = { add_defense = 1 }
+			HLN_gen_bohdan_lisiuk = { add_defense = 1 }
+		}
+	}
+
+	focus = {
+		id = HLN_headlamp_signal_corps
+		icon = GFX_goal_generic_military_sphere
+		x = 38
+		y = 4
+		cost = 7
+		prerequisite = { focus = HLN_drone_spotter_corps }
+		search_filters = { FOCUS_FILTER_ARMY_XP FOCUS_FILTER_WAR_SUPPORT }
+		ai_will_do = { factor = 20 }
+		completion_reward = {
+			army_experience = 15
+			add_command_power = 25
+			add_war_support = 0.05
+			add_tech_bonus = {
+				name = HLN_headlamp_signal_corps
+				bonus = 1.0
+				uses = 1
+				category = signal_company_tech
 			}
 		}
 	}

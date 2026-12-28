@@ -115,4 +115,59 @@ characters = {
 			ai_will_do = { factor = 2.0 }
 		}
 	}
+
+	# --- Defensive Generals & Field Marshal ---
+	HLN_gen_petro_okopnyi = {
+		name = HLN_gen_petro_okopnyi
+		portraits = {
+			army = {
+				large = "GFX_portrait_HLN_gen_petro_okopnyi"
+			}
+		}
+		field_marshal = {
+			traits = { defensive_doctrine unyielding_defender }
+			skill = 3
+			attack_skill = 1
+			defense_skill = 4
+			planning_skill = 3
+			logistics_skill = 3
+			legacy_id = -1
+		}
+	}
+
+	HLN_gen_andriy_betonenko = {
+		name = HLN_gen_andriy_betonenko
+		portraits = {
+			army = {
+				large = "GFX_portrait_HLN_gen_andriy_betonenko"
+			}
+		}
+		corps_commander = {
+			traits = { engineer_officer ambusher trait_cautious }
+			skill = 3
+			attack_skill = 1
+			defense_skill = 4
+			planning_skill = 2
+			logistics_skill = 3
+			legacy_id = -1
+		}
+	}
+
+	HLN_gen_bohdan_lisiuk = {
+		name = HLN_gen_bohdan_lisiuk
+		portraits = {
+			army = {
+				large = "GFX_portrait_HLN_gen_bohdan_lisiuk"
+			}
+		}
+		corps_commander = {
+			traits = { ranger commando infantry_officer }
+			skill = 2
+			attack_skill = 2
+			defense_skill = 3
+			planning_skill = 2
+			logistics_skill = 2
+			legacy_id = -1
+		}
+	}
 }
