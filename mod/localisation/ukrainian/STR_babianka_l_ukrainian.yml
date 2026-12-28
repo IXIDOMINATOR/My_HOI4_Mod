@@ -1,0 +1,46 @@
+﻿l_ukrainian:
+ # Країна BBK
+ BBK:0 "Баб’янецька вільна громада"
+ BBK_DEF:0 "Баб’янецької вільної громади"
+ BBK_ADJ:0 "Баб’янецька"
+ BBK_neutrality:0 "Баб’янецька вільна громада"
+ BBK_neutrality_DEF:0 "Баб’янецької вільної громади"
+ BBK_democratic:0 "Баб’янецька сільська рада"
+ BBK_democratic_DEF:0 "Баб’янецької сільської ради"
+
+ # Ідеї
+ STR_babianka_quiet:0 "Тихе бурчання в Баб’янці"
+ STR_babianka_rebellion_imminent:0 "Назріваючий бунт у Баб’янці"
+ STR_babianka_blood_in_streets:0 "Кров на вулицях Баб’янки"
+
+ # Категорії та Scripted GUI
+ STR_babianka_category:0 "Криза Баб’янецького сепаратизму"
+ STR_babianka_foreign_category:0 "Таємні операції в Баб’янці"
+ STR_BBK_UNREST_LABEL:0 "Градус бунту Баб’янки"
+ STR_BBK_UNREST_VAL:0 "§R[?bbk_unrest|0]/100§!"
+ STR_BBK_DIVS_VAL:0 "Осередки: §Y[?bbk_rebel_divs|0]§! див. | Таймер: §R[?bbk_crisis_weeks|0]/8т§!"
+ STR_BBK_PREP_LABEL:0 "Підготовка «Спиртної ночі»"
+ STR_BBK_PREP_VAL:0 "§G[?bbk_raid_prep|0]/100§!"
+ STR_BBK_PREP_INFO_VAL:0 "40+: Кривавий | 75+: Чистий рейд"
+
+ # Рішення
+ STR_bbk_bribe_elders:0 "Підкупити старійшину Баб’янки"
+ STR_bbk_infiltrate_tavern:0 "Впровадити інформатора в корчму"
+ STR_bbk_block_river_crossing:0 "Перекрити переправу до Отинії"
+ STR_bbk_deliver_tech_alcohol:0 "Завезти цистерну технічного спирту"
+ OTN_support_babianka_smugglers:0 "Озброїти баб’янецьких контрабандистів"
+ FRU_shelter_babianka_leaders:0 "Прихистити ватажків Баб’янки"
+
+ # Вартості
+ STR_cost_15_cp:0 "§Y15 КП, 10 ПВ§!"
+ STR_cost_15_cp_blocked:0 "§R15 КП, 10 ПВ§!"
+
+ # Івенти
+ str_bab.1.t:0 "Ідеальна Спиртна ніч"
+ str_bab.2.t:0 "Кривавий рейд"
+ str_bab.3.t:0 "Провал «Спиртної ночі»!"
+ str_bab.4.t:0 "Баб’янка підняла відкрите повстання!"
+ str_bab.5.t:0 "Отинійська контрабанда в Баб’янці"
+ str_bab.6.t:0 "Лісовий Союз ховає ватажків Баб’янки"
+ STR_babianka_mutiny_shock:0 "Шок від заколоту в Баб’янці"
+ BBK_freedom_fervor:0 "Свобода для Баб’янки"

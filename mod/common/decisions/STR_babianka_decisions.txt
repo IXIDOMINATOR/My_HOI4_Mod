@@ -1,0 +1,204 @@
+STR_babianka_category = {
+	STR_bbk_bribe_elders = {
+		icon = generic_political_actions
+		cost = 0
+		days_re_enable = 21
+
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = STR_need_25_roshen_tt
+				check_variable = { var = roshen_chocolates value = 25 compare = greater_than_or_equals }
+			}
+		}
+
+		complete_effect = {
+			subtract_from_variable = { roshen_chocolates = 25 }
+			subtract_from_variable = { bbk_unrest = 10 }
+			if = {
+				limit = { has_country_flag = STR_babianka_prep_unlocked }
+				add_to_variable = { bbk_raid_prep = 25 }
+			}
+			STR_babianka_recalculate = yes
+			roshen_recalculate_economy = yes
+			custom_effect_tooltip = STR_bbk_bribe_tt
+		}
+
+		ai_will_do = {
+			base = 4
+			modifier = {
+				factor = 4
+				check_variable = { var = bbk_unrest value = 55 compare = greater_than_or_equals }
+			}
+		}
+	}
+
+	STR_bbk_infiltrate_tavern = {
+		icon = generic_prepare_civil_war
+		cost = 15
+		days_re_enable = 21
+
+		visible = {
+			has_country_flag = STR_babianka_prep_unlocked
+		}
+
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = STR_bbk_prep_below_100_tt
+				check_variable = { var = bbk_raid_prep value = 100 compare = less_than }
+			}
+		}
+
+		complete_effect = {
+			add_to_variable = { bbk_raid_prep = 25 }
+			subtract_from_variable = { bbk_unrest = 5 }
+			STR_babianka_recalculate = yes
+			custom_effect_tooltip = STR_bbk_infiltrate_tt
+		}
+
+		ai_will_do = {
+			base = 10
+		}
+	}
+
+	STR_bbk_block_river_crossing = {
+		icon = generic_army_support
+		cost = 10
+		days_re_enable = 21
+
+		visible = {
+			has_country_flag = STR_babianka_prep_unlocked
+		}
+
+		custom_cost_trigger = {
+			command_power > 14
+		}
+		custom_cost_text = STR_cost_15_cp
+
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = STR_bbk_prep_below_100_tt
+				check_variable = { var = bbk_raid_prep value = 100 compare = less_than }
+			}
+		}
+
+		complete_effect = {
+			add_command_power = -15
+			add_to_variable = { bbk_raid_prep = 25 }
+			subtract_from_variable = { bbk_unrest = 10 }
+			STR_babianka_recalculate = yes
+			custom_effect_tooltip = STR_bbk_block_tt
+		}
+
+		ai_will_do = {
+			base = 10
+		}
+	}
+
+	STR_bbk_deliver_tech_alcohol = {
+		icon = generic_ignite_civil_war
+		cost = 0
+		fire_only_once = yes
+
+		visible = {
+			has_country_flag = STR_babianka_prep_unlocked
+		}
+
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = STR_need_15_roshen_tt
+				check_variable = { var = roshen_chocolates value = 15 compare = greater_than_or_equals }
+			}
+		}
+
+		complete_effect = {
+			subtract_from_variable = { roshen_chocolates = 15 }
+			add_to_variable = { bbk_raid_prep = 30 }
+			STR_babianka_recalculate = yes
+			roshen_recalculate_economy = yes
+			custom_effect_tooltip = STR_bbk_alcohol_tt
+		}
+
+		ai_will_do = {
+			base = 20
+		}
+	}
+}
+
+STR_babianka_foreign_category = {
+	OTN_support_babianka_smugglers = {
+		icon = generic_prepare_civil_war
+		cost = 20
+		days_re_enable = 45
+
+		visible = {
+			original_tag = OTN
+		}
+
+		available = {
+			has_equipment = { infantry_equipment > 99 }
+			NOT = { has_non_aggression_pact_with = STR }
+			NOT = { is_in_faction_with = STR }
+		}
+
+		complete_effect = {
+			add_equipment_to_stockpile = {
+				type = infantry_equipment
+				amount = -100
+			}
+			STR = {
+				add_to_variable = { bbk_unrest = 12 }
+				add_to_variable = { bbk_rebel_divs = 1 }
+				STR_babianka_recalculate = yes
+				country_event = { id = str_bab.5 days = 1 }
+			}
+			custom_effect_tooltip = OTN_support_babianka_tt
+		}
+
+		ai_will_do = {
+			base = 2
+			modifier = {
+				factor = 4
+				has_opinion = { target = STR value < 0 }
+			}
+		}
+	}
+
+	FRU_shelter_babianka_leaders = {
+		icon = generic_ignite_civil_war
+		cost = 20
+		days_re_enable = 45
+
+		visible = {
+			original_tag = FRU
+		}
+
+		available = {
+			NOT = { has_non_aggression_pact_with = STR }
+			NOT = { is_in_faction_with = STR }
+		}
+
+		complete_effect = {
+			STR = {
+				if = {
+					limit = { has_country_flag = STR_forest_cleared }
+					add_to_variable = { bbk_unrest = 18 }
+				}
+				else = {
+					add_to_variable = { bbk_unrest = 12 }
+				}
+				add_to_variable = { bbk_rebel_divs = 1 }
+				STR_babianka_recalculate = yes
+				country_event = { id = str_bab.6 days = 1 }
+			}
+			custom_effect_tooltip = FRU_shelter_babianka_tt
+		}
+
+		ai_will_do = {
+			base = 2
+			modifier = {
+				factor = 6
+				STR = { has_country_flag = STR_forest_cleared }
+			}
+		}
+	}
+}

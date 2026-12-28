@@ -1,0 +1,34 @@
+STR_babianka_category = {
+	icon = generic_prepare_civil_war
+	priority = 92
+
+	scripted_gui = STR_babianka_ui
+
+	allowed = {
+		original_tag = STR
+	}
+
+	visible = {
+		NOT = { has_country_flag = STR_babianka_resolved }
+	}
+}
+
+STR_babianka_foreign_category = {
+	icon = generic_political_actions
+	priority = 65
+
+	allowed = {
+		OR = {
+			original_tag = OTN
+			original_tag = FRU
+		}
+	}
+
+	visible = {
+		country_exists = STR
+		STR = {
+			NOT = { has_country_flag = STR_babianka_resolved }
+			check_variable = { var = bbk_unrest value = 40 compare = greater_than_or_equals }
+		}
+	}
+}

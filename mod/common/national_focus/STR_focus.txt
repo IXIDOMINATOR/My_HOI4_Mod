@@ -431,6 +431,11 @@ focus_tree = {
 			}
 			add_to_variable = { roshen_chocolates = 40 }
 			add_to_variable = { roshen_extra_weekly_income = 5.0 }
+			if = {
+				limit = { NOT = { has_country_flag = STR_babianka_resolved } }
+				add_to_variable = { bbk_unrest = 10 }
+				STR_babianka_recalculate = yes
+			}
 			roshen_recalculate_economy = yes
 			custom_effect_tooltip = STR_absolute_monopoly_tt
 		}
@@ -452,9 +457,16 @@ focus_tree = {
 			factor = 6
 		}
 		completion_reward = {
+			set_country_flag = STR_babianka_prep_unlocked
 			add_stability = -0.05
 			add_war_support = 0.05
 			add_command_power = 15
+			if = {
+				limit = { NOT = { has_country_flag = STR_babianka_resolved } }
+				add_to_variable = { bbk_unrest = 10 }
+				STR_babianka_recalculate = yes
+			}
+			custom_effect_tooltip = STR_pacify_babianka_tt
 		}
 	}
 
@@ -472,8 +484,22 @@ focus_tree = {
 		ai_will_do = {
 			factor = 8
 		}
+		bypass = {
+			has_country_flag = STR_babianka_resolved
+		}
 		completion_reward = {
-			country_event = { id = str_flavor.1 days = 1 }
+			if = {
+				limit = { check_variable = { var = bbk_raid_prep value = 75 compare = greater_than_or_equals } }
+				country_event = { id = str_bab.1 days = 1 }
+			}
+			else_if = {
+				limit = { check_variable = { var = bbk_raid_prep value = 40 compare = greater_than_or_equals } }
+				country_event = { id = str_bab.2 days = 1 }
+			}
+			else = {
+				country_event = { id = str_bab.3 days = 1 }
+			}
+			custom_effect_tooltip = STR_spirit_night_tt
 		}
 	}
 
@@ -656,6 +682,11 @@ focus_tree = {
 				limit = { country_exists = FRU }
 				add_opinion_modifier = { target = FRU modifier = medium_decrease }
 			}
+			if = {
+				limit = { NOT = { has_country_flag = STR_babianka_resolved } }
+				add_to_variable = { bbk_unrest = 10 }
+				STR_babianka_recalculate = yes
+			}
 			STR_aization_recalculate = yes
 			prk_ecology_recalculate = yes
 			# Hook point: future trees.bmp -> swappable 3D entity forest clearing around Strupkiv (state 49 / 160)
@@ -699,6 +730,11 @@ focus_tree = {
 			if = {
 				limit = { country_exists = HLS }
 				HLS = { country_event = { id = str_flavor.8 days = 2 } }
+			}
+			if = {
+				limit = { NOT = { has_country_flag = STR_babianka_resolved } }
+				add_to_variable = { bbk_unrest = 15 }
+				STR_babianka_recalculate = yes
 			}
 			STR_aization_recalculate = yes
 			prk_ecology_recalculate = yes

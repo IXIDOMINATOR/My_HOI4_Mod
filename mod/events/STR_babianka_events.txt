@@ -1,0 +1,114 @@
+add_namespace = str_bab
+
+# 1. Clean Spirit Night (bbk_raid_prep >= 75)
+country_event = {
+	id = str_bab.1
+	title = str_bab.1.t
+	desc = str_bab.1.d
+	picture = GFX_report_event_generic_riot
+	is_triggered_only = yes
+
+	option = {
+		name = str_bab.1.a
+		set_country_flag = STR_babianka_resolved
+		STR_babianka_recalculate = yes
+		add_stability = 0.05
+		add_war_support = 0.10
+		add_manpower = -100
+		if = {
+			limit = { 88 = { is_owned_and_controlled_by = STR } }
+			88 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = arms_factory
+					level = 1
+					instant_build = yes
+				}
+			}
+		}
+		custom_effect_tooltip = str_bab.1.tt
+	}
+}
+
+# 2. Messy Spirit Night (40 <= bbk_raid_prep < 75)
+country_event = {
+	id = str_bab.2
+	title = str_bab.2.t
+	desc = str_bab.2.d
+	picture = GFX_report_event_generic_riot
+	is_triggered_only = yes
+
+	option = {
+		name = str_bab.2.a
+		set_country_flag = STR_babianka_resolved
+		STR_babianka_recalculate = yes
+		add_stability = -0.05
+		add_war_support = 0.05
+		add_manpower = -250
+		add_timed_idea = {
+			idea = STR_babianka_blood_in_streets
+			days = 180
+		}
+		custom_effect_tooltip = str_bab.2.tt
+	}
+}
+
+# 3. Botched Spirit Night (bbk_raid_prep < 40) -> Immediate BBK Uprising
+country_event = {
+	id = str_bab.3
+	title = str_bab.3.t
+	desc = str_bab.3.d
+	picture = GFX_report_event_generic_riot
+	is_triggered_only = yes
+
+	option = {
+		name = str_bab.3.a
+		STR_spawn_bbk_uprising = yes
+		custom_effect_tooltip = str_bab.3.tt
+	}
+}
+
+# 4. Unrest Threshold Uprising (bbk_unrest >= 70 for 8 weeks)
+country_event = {
+	id = str_bab.4
+	title = str_bab.4.t
+	desc = str_bab.4.d
+	picture = GFX_report_event_generic_riot
+	is_triggered_only = yes
+
+	option = {
+		name = str_bab.4.a
+		add_war_support = 0.05
+		custom_effect_tooltip = str_bab.4.tt
+	}
+}
+
+# 5. Alert: OTN Smugglers Arming Babianka
+country_event = {
+	id = str_bab.5
+	title = str_bab.5.t
+	desc = str_bab.5.d
+	picture = GFX_report_event_generic_riot
+	is_triggered_only = yes
+
+	option = {
+		name = str_bab.5.a
+		add_opinion_modifier = { target = OTN modifier = small_decrease }
+		custom_effect_tooltip = str_bab.5.tt
+	}
+}
+
+# 6. Alert: FRU Sheltering Babianka Leaders
+country_event = {
+	id = str_bab.6
+	title = str_bab.6.t
+	desc = str_bab.6.d
+	picture = GFX_report_event_generic_riot
+	is_triggered_only = yes
+
+	option = {
+		name = str_bab.6.a
+		add_opinion_modifier = { target = FRU modifier = small_decrease }
+		custom_effect_tooltip = str_bab.6.tt
+	}
+}

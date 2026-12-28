@@ -1,0 +1,231 @@
+# ==============================================================================
+# STRUPKIV — BABIANKA SEPARATISM CRISIS (UNREST, RAID PREP, BBK UPRISING)
+# ==============================================================================
+
+STR_babianka_init = {
+	if = {
+		limit = { NOT = { has_country_flag = STR_babianka_initialized } }
+		set_country_flag = STR_babianka_initialized
+		set_variable = { bbk_unrest = 35 }
+		set_variable = { bbk_raid_prep = 0 }
+		set_variable = { bbk_rebel_divs = 5 }
+		set_variable = { bbk_crisis_weeks = 0 }
+		STR_babianka_recalculate = yes
+	}
+}
+
+STR_babianka_recalculate = {
+	clamp_variable = { var = bbk_unrest min = 0 max = 100 }
+	clamp_variable = { var = bbk_raid_prep min = 0 max = 100 }
+	clamp_variable = { var = bbk_rebel_divs min = 5 max = 9 }
+	clamp_variable = { var = bbk_crisis_weeks min = 0 max = 8 }
+
+	# Sync 51-frame GUI bars (1..51)
+	set_variable = { bbk_unrest_bar_frame = bbk_unrest }
+	divide_variable = { bbk_unrest_bar_frame = 2 }
+	round_variable = bbk_unrest_bar_frame
+	add_to_variable = { bbk_unrest_bar_frame = 1 }
+	clamp_variable = { var = bbk_unrest_bar_frame min = 1 max = 51 }
+
+	set_variable = { bbk_prep_bar_frame = bbk_raid_prep }
+	divide_variable = { bbk_prep_bar_frame = 2 }
+	round_variable = bbk_prep_bar_frame
+	add_to_variable = { bbk_prep_bar_frame = 1 }
+	clamp_variable = { var = bbk_prep_bar_frame min = 1 max = 51 }
+
+	if = {
+		limit = { NOT = { has_country_flag = STR_babianka_resolved } }
+		if = {
+			limit = { check_variable = { var = bbk_unrest value = 70 compare = greater_than_or_equals } }
+			if = { limit = { has_idea = STR_babianka_quiet } remove_ideas = STR_babianka_quiet }
+			if = { limit = { has_idea = STR_babianka_unrest } remove_ideas = STR_babianka_unrest }
+			if = { limit = { NOT = { has_idea = STR_babianka_rebellion_imminent } } add_ideas = STR_babianka_rebellion_imminent }
+		}
+		else_if = {
+			limit = { check_variable = { var = bbk_unrest value = 35 compare = greater_than_or_equals } }
+			if = { limit = { has_idea = STR_babianka_quiet } remove_ideas = STR_babianka_quiet }
+			if = { limit = { has_idea = STR_babianka_rebellion_imminent } remove_ideas = STR_babianka_rebellion_imminent }
+			if = { limit = { NOT = { has_idea = STR_babianka_unrest } } add_ideas = STR_babianka_unrest }
+		}
+		else = {
+			if = { limit = { has_idea = STR_babianka_unrest } remove_ideas = STR_babianka_unrest }
+			if = { limit = { has_idea = STR_babianka_rebellion_imminent } remove_ideas = STR_babianka_rebellion_imminent }
+			if = { limit = { NOT = { has_idea = STR_babianka_quiet } } add_ideas = STR_babianka_quiet }
+		}
+	}
+	else = {
+		if = { limit = { has_idea = STR_babianka_quiet } remove_ideas = STR_babianka_quiet }
+		if = { limit = { has_idea = STR_babianka_unrest } remove_ideas = STR_babianka_unrest }
+		if = { limit = { has_idea = STR_babianka_rebellion_imminent } remove_ideas = STR_babianka_rebellion_imminent }
+	}
+}
+
+STR_babianka_weekly_tick = {
+	if = {
+		limit = {
+			tag = STR
+			NOT = { has_country_flag = STR_babianka_resolved }
+		}
+		STR_babianka_init = yes
+
+		# Tax pressure on Babianka
+		if = {
+			limit = { check_variable = { var = roshen_tax_rate value = 40 compare = greater_than_or_equals } }
+			add_to_variable = { bbk_unrest = 2 }
+		}
+		else_if = {
+			limit = { check_variable = { var = roshen_tax_rate value = 15 compare = less_than_or_equals } }
+			subtract_from_variable = { bbk_unrest = 1 }
+		}
+
+		# Ecology backlash
+		if = {
+			limit = { check_variable = { var = eco_damage value = 30 compare = greater_than_or_equals } }
+			add_to_variable = { bbk_unrest = 1 }
+		}
+
+		STR_babianka_recalculate = yes
+
+		# Escalation timer when unrest >= 70
+		if = {
+			limit = { check_variable = { var = bbk_unrest value = 70 compare = greater_than_or_equals } }
+			add_to_variable = { bbk_crisis_weeks = 1 }
+			if = {
+				limit = { check_variable = { var = bbk_crisis_weeks value = 8 compare = greater_than_or_equals } }
+				STR_spawn_bbk_uprising = yes
+				country_event = { id = str_bab.4 }
+			}
+		}
+		else = {
+			subtract_from_variable = { bbk_crisis_weeks = 1 }
+			clamp_variable = { var = bbk_crisis_weeks min = 0 max = 8 }
+		}
+	}
+}
+
+STR_spawn_bbk_uprising = {
+	set_country_flag = STR_babianka_resolved
+	set_country_flag = STR_bbk_uprising_triggered
+	if = { limit = { has_idea = STR_babianka_quiet } remove_ideas = STR_babianka_quiet }
+	if = { limit = { has_idea = STR_babianka_unrest } remove_ideas = STR_babianka_unrest }
+	if = { limit = { has_idea = STR_babianka_rebellion_imminent } remove_ideas = STR_babianka_rebellion_imminent }
+
+	# Mutiny shock on STR (defections, stolen rifles, disrupted command)
+	add_timed_idea = {
+		idea = STR_babianka_mutiny_shock
+		days = 90
+	}
+	add_manpower = -300
+	add_equipment_to_stockpile = {
+		type = infantry_equipment
+		amount = -150
+	}
+
+	hidden_effect = {
+		every_state = {
+			limit = {
+				OR = {
+					state = 87
+					state = 88
+					state = 89
+					state = 160
+					state = 431
+					state = 449
+					state = 517
+				}
+				is_owned_by = STR
+			}
+			add_core_of = BBK
+			transfer_state_to = BBK
+		}
+
+		BBK = {
+			roshen_init_economy = yes
+			add_ideas = BBK_freedom_fervor
+			if = {
+				limit = { NOT = { has_country_flag = BBK_template_created } }
+				set_country_flag = BBK_template_created
+				division_template = {
+					name = "Babianka Village Militia"
+					regiments = {
+						infantry = { x = 0 y = 0 }
+						infantry = { x = 0 y = 1 }
+						infantry = { x = 0 y = 2 }
+						infantry = { x = 1 y = 0 }
+					}
+				}
+			}
+		}
+
+		# Guarantee at least 1 garrison division in each key Babianka hub (87, 88, 89)
+		if = {
+			limit = { 88 = { is_owned_by = BBK } }
+			88 = {
+				create_unit = {
+					division = "name = \"1st Babianka Militia\" division_template = \"Babianka Village Militia\" start_experience_factor = 0.30 start_equipment_factor = 1.0"
+					owner = BBK
+				}
+			}
+		}
+		if = {
+			limit = { 87 = { is_owned_by = BBK } }
+			87 = {
+				create_unit = {
+					division = "name = \"2nd Babianka Militia\" division_template = \"Babianka Village Militia\" start_experience_factor = 0.30 start_equipment_factor = 1.0"
+					owner = BBK
+				}
+			}
+		}
+		if = {
+			limit = { 89 = { is_owned_by = BBK } }
+			89 = {
+				create_unit = {
+					division = "name = \"3rd Babianka Militia\" division_template = \"Babianka Village Militia\" start_experience_factor = 0.30 start_equipment_factor = 1.0"
+					owner = BBK
+				}
+			}
+		}
+
+		# Spawn remaining rebel divisions (total bbk_rebel_divs = 5..9)
+		set_temp_variable = { t_bbk_spawn = STR.bbk_rebel_divs }
+		clamp_temp_variable = { var = t_bbk_spawn min = 5 max = 9 }
+		subtract_from_temp_variable = { t_bbk_spawn = 3 }
+		while_loop_effect = {
+			limit = { check_variable = { var = t_bbk_spawn value = 0 compare = greater_than } }
+			subtract_from_temp_variable = { t_bbk_spawn = 1 }
+			if = {
+				limit = { 88 = { is_owned_by = BBK } }
+				88 = {
+					create_unit = {
+						division = "name = \"Babianka Reserve Militia\" division_template = \"Babianka Village Militia\" start_experience_factor = 0.25 start_equipment_factor = 1.0"
+						owner = BBK
+					}
+				}
+			}
+			else_if = {
+				limit = { 87 = { is_owned_by = BBK } }
+				87 = {
+					create_unit = {
+						division = "name = \"Babianka Reserve Militia\" division_template = \"Babianka Village Militia\" start_experience_factor = 0.25 start_equipment_factor = 1.0"
+						owner = BBK
+					}
+				}
+			}
+		}
+
+		BBK = {
+			if = {
+				limit = {
+					exists = yes
+					country_exists = STR
+					NOT = { has_war_with = STR }
+				}
+				declare_war_on = {
+					target = STR
+					type = annex_everything
+				}
+			}
+		}
+		roshen_recalculate_economy = yes
+	}
+}

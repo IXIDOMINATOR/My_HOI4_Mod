@@ -1,0 +1,20 @@
+on_actions = {
+	on_startup = {
+		effect = {
+			STR = {
+				STR_babianka_init = yes
+			}
+		}
+	}
+	on_weekly = {
+		effect = {
+			if = {
+				limit = {
+					tag = STR
+					NOT = { has_country_flag = STR_babianka_resolved }
+				}
+				STR_babianka_weekly_tick = yes
+			}
+		}
+	}
+}

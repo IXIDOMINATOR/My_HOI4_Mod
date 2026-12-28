@@ -6,6 +6,7 @@ state = {
 	history = {
 		owner = STR
 		add_core_of = STR
+		add_core_of = BBK
 		buildings = {
 			infrastructure = 4
 			arms_factory = 0

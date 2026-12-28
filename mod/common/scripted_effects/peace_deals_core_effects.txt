@@ -1380,6 +1380,16 @@ prk_peace_ai_weekly_check = {
 						STR = { has_war_with = HLS }
 					}
 				}
+				# Anti-Separatist Total-Core Guard: AI never signs a partial peace leaving a rump state of its own national cores
+				NOT = {
+					all_owned_state = { is_core_of = ROOT }
+				}
+				NOT = {
+					AND = {
+						tag = STR
+						ROOT = { tag = BBK }
+					}
+				}
 			}
 			# Symmetric Finishing Blow Guard: never sign AI peace if EITHER side is actively crushing the other
 			set_temp_variable = { ai_target_surr = surrender_progress }

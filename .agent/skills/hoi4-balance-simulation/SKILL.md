@@ -39,6 +39,7 @@ Never ship a complex interactive, diplomatic, or economic mechanic to in-game te
 5. **Layer 5 — Discrete-Time Monte Carlo Timeline Simulator (200+ runs):** Simulates multi-month trajectories (stalemates, offensives, attrition, existential defense) and asserts healthy statistical pacing bounds (median resolution week, resistance rate, zero deadlocks).
 
 - **Canonical reference:** `tools/audit_peace_deals.py` (746+ total checks across all 5 layers: 46 named scenarios + 500 fuzz + 200 Monte Carlo + static scanner, running in `<0.2s`). Keep `tools/audit_*.py` synced 1-to-1 whenever tuning constants in `mod/common/scripted_effects/`.
+- **Crisis + Uprising War Combat Check (`tools/audit_babianka.py`):** For political separatism crises, never simulate only the decision timer — always include a **Lanchester-style combat simulation** comparing real parent vs. rebel battalion counts, `core_defence` / fervor spirits, mutiny shock debuffs, and wartime Roshen factory loss. Also enforce the **Total-Core Anti-Separatist Guard** inside `peace_deals_core_effects.txt` (`NOT = { all_owned_state = { is_core_of = ROOT } }`) so AI regimes never sign partial peace treaties leaving rump enclaves containing their own national cores.
 - **Engine gate:** Always finish with `python3 tools/validate_mod.py` (`0` errors) and check `logs/error.log` after launch.
 
 ---

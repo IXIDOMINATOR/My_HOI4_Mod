@@ -1,0 +1,98 @@
+guiTypes = {
+	containerWindowType = {
+		name = "STR_babianka_ui_window"
+		position = { x = 0 y = 0 }
+		size = { width = 500 height = 145 }
+
+		background = {
+			name = "Background"
+			quadTextureSprite = "GFX_tiled_window_transparent"
+		}
+
+		# ------------------------------------------------------------------
+		# BABIANKA UNREST SECTION
+		# ------------------------------------------------------------------
+		instantTextboxType = {
+			name = "bbk_unrest_title"
+			position = { x = 18 y = 10 }
+			font = "hoi_18mbs"
+			text = "STR_BBK_UNREST_LABEL"
+			maxWidth = 240
+			maxHeight = 22
+			format = left
+			pdx_tooltip = "STR_BBK_UNREST_TT"
+		}
+
+		instantTextboxType = {
+			name = "bbk_unrest_value"
+			position = { x = 260 y = 10 }
+			font = "hoi_18mbs"
+			text = "STR_BBK_UNREST_VAL"
+			maxWidth = 210
+			maxHeight = 22
+			format = right
+			pdx_tooltip = "STR_BBK_UNREST_TT"
+		}
+
+		iconType = {
+			name = "bbk_unrest_bar"
+			spriteType = "GFX_migration_crime_bar"
+			position = { x = 18 y = 36 }
+			pdx_tooltip = "STR_BBK_UNREST_TT"
+		}
+
+		instantTextboxType = {
+			name = "bbk_unrest_info"
+			position = { x = 195 y = 35 }
+			font = "hoi_16mbs"
+			text = "STR_BBK_DIVS_VAL"
+			maxWidth = 275
+			maxHeight = 20
+			format = right
+			pdx_tooltip = "STR_BBK_UNREST_TT"
+		}
+
+		# ------------------------------------------------------------------
+		# SPIRIT NIGHT RAID PREPARATION SECTION
+		# ------------------------------------------------------------------
+		instantTextboxType = {
+			name = "bbk_prep_title"
+			position = { x = 18 y = 72 }
+			font = "hoi_18mbs"
+			text = "STR_BBK_PREP_LABEL"
+			maxWidth = 240
+			maxHeight = 22
+			format = left
+			pdx_tooltip = "STR_BBK_PREP_TT"
+		}
+
+		instantTextboxType = {
+			name = "bbk_prep_value"
+			position = { x = 260 y = 72 }
+			font = "hoi_18mbs"
+			text = "STR_BBK_PREP_VAL"
+			maxWidth = 210
+			maxHeight = 22
+			format = right
+			pdx_tooltip = "STR_BBK_PREP_TT"
+		}
+
+		iconType = {
+			name = "bbk_prep_bar"
+			spriteType = "GFX_migration_prestige_bar"
+			position = { x = 18 y = 98 }
+			pdx_tooltip = "STR_BBK_PREP_TT"
+		}
+
+		instantTextboxType = {
+			name = "bbk_prep_info"
+			position = { x = 195 y = 97 }
+			font = "hoi_16mbs"
+			text = "STR_BBK_PREP_INFO_VAL"
+			maxWidth = 275
+			maxHeight = 20
+			format = right
+			pdx_tooltip = "STR_BBK_PREP_TT"
+		}
+	}
+}

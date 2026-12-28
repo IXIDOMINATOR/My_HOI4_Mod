@@ -1,0 +1,19 @@
+scripted_gui = {
+	STR_babianka_ui = {
+		context_type = decision_category
+		window_name = "STR_babianka_ui_window"
+
+		visible = {
+			NOT = { has_country_flag = STR_babianka_resolved }
+		}
+
+		properties = {
+			bbk_unrest_bar = {
+				frame = bbk_unrest_bar_frame
+			}
+			bbk_prep_bar = {
+				frame = bbk_prep_bar_frame
+			}
+		}
+	}
+}
