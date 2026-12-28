@@ -29,7 +29,12 @@ add_ideas = {
 add_manpower = 900
 add_equipment_to_stockpile = {
 	type = infantry_equipment
-	amount = 600
+	amount = 2000
+	producer = HLN
+}
+add_equipment_to_stockpile = {
+	type = support_equipment
+	amount = 150
 	producer = HLN
 }
 

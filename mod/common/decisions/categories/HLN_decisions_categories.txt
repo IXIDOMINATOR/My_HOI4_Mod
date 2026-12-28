@@ -9,3 +9,18 @@ HLN_desperate_draft_category = {
 		has_completed_focus = HLN_desperate_draft_law
 	}
 }
+
+HLN_border_wars_category = {
+	icon = GFX_decision_category_border_conflicts
+
+	allowed = {
+		original_tag = HLN
+	}
+
+	visible = {
+		OR = {
+			has_completed_focus = HLN_the_maidan_question
+			has_completed_focus = HLN_the_havrylivka_situation
+		}
+	}
+}

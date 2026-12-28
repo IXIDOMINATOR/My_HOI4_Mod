@@ -59,3 +59,209 @@ HLN_desperate_draft_category = {
 		}
 	}
 }
+
+HLN_border_wars_category = {
+	# === LIMITED BORDER WAR: FOREST UNION (FRU) ===
+	HLN_prep_border_war_fru = {
+		icon = GFX_decision_generic_ignite_civil_war
+		allowed = { original_tag = HLN }
+		visible = {
+			has_completed_focus = HLN_the_havrylivka_situation
+			country_exists = FRU
+			NOT = { has_country_flag = HLN_fru_bw_done }
+		}
+		available = {
+			country_exists = FRU
+			NOT = { has_war_with = FRU }
+			NOT = { is_in_faction_with = FRU }
+		}
+		highlight_states = {
+			highlight_state_targets = {
+				state = 77 state = 83 state = 161 state = 163 state = 171
+			}
+		}
+		cost = 40
+		days_remove = 50
+		fire_only_once = yes
+		ai_will_do = { factor = 15 }
+		complete_effect = {
+			custom_effect_tooltip = HLN_prep_border_war_fru_tt
+			FRU = {
+				country_event = { id = hln_events.1 days = 1 }
+			}
+		}
+		remove_effect = {
+			if = {
+				limit = {
+					country_exists = FRU
+					NOT = { is_in_faction_with = FRU }
+				}
+				declare_war_on = {
+					target = FRU
+					type = take_state_focus
+				}
+				activate_mission = HLN_hold_fru_border_mission
+			}
+		}
+	}
+
+	HLN_hold_fru_border_mission = {
+		icon = GFX_decision_generic_military
+		allowed = { always = no }
+		available = {
+			controls_state = 77
+			controls_state = 83
+			controls_state = 161
+			controls_state = 163
+			controls_state = 171
+		}
+		cancel_trigger = {
+			OR = {
+				NOT = { has_war_with = FRU }
+				NOT = { country_exists = FRU }
+			}
+		}
+		highlight_states = {
+			highlight_state_targets = {
+				state = 77 state = 83 state = 161 state = 163 state = 171
+			}
+		}
+		days_mission_timeout = 60
+		is_good = no
+		fire_only_once = yes
+		complete_effect = {
+			set_country_flag = HLN_fru_bw_done
+			white_peace = FRU
+			77 = { add_core_of = HLN transfer_state_to = HLN }
+			83 = { add_core_of = HLN transfer_state_to = HLN }
+			161 = { add_core_of = HLN transfer_state_to = HLN }
+			163 = { add_core_of = HLN transfer_state_to = HLN }
+			171 = { add_core_of = HLN transfer_state_to = HLN }
+			country_event = { id = hln_events.3 }
+		}
+		timeout_effect = {
+			set_country_flag = HLN_fru_bw_done
+			if = {
+				limit = {
+					controls_state = 77
+					controls_state = 83
+					controls_state = 161
+					controls_state = 163
+					controls_state = 171
+				}
+				white_peace = FRU
+				77 = { add_core_of = HLN transfer_state_to = HLN }
+				83 = { add_core_of = HLN transfer_state_to = HLN }
+				161 = { add_core_of = HLN transfer_state_to = HLN }
+				163 = { add_core_of = HLN transfer_state_to = HLN }
+				171 = { add_core_of = HLN transfer_state_to = HLN }
+				country_event = { id = hln_events.3 }
+			}
+			else = {
+				white_peace = FRU
+				add_stability = -0.05
+				country_event = { id = hln_events.4 }
+			}
+		}
+	}
+
+	# === LIMITED BORDER WAR: SEREDNII MAIDAN (SMN) ===
+	HLN_prep_border_war_smn = {
+		icon = GFX_decision_generic_ignite_civil_war
+		allowed = { original_tag = HLN }
+		visible = {
+			has_completed_focus = HLN_the_maidan_question
+			country_exists = SMN
+			NOT = { has_country_flag = HLN_smn_bw_done }
+		}
+		available = {
+			country_exists = SMN
+			NOT = { has_war_with = SMN }
+			NOT = { is_in_faction_with = SMN }
+		}
+		highlight_states = {
+			highlight_state_targets = {
+				state = 158 state = 75 state = 164 state = 246
+			}
+		}
+		cost = 40
+		days_remove = 50
+		fire_only_once = yes
+		ai_will_do = { factor = 15 }
+		complete_effect = {
+			custom_effect_tooltip = HLN_prep_border_war_smn_tt
+			SMN = {
+				country_event = { id = hln_events.2 days = 1 }
+			}
+		}
+		remove_effect = {
+			if = {
+				limit = {
+					country_exists = SMN
+					NOT = { is_in_faction_with = SMN }
+				}
+				declare_war_on = {
+					target = SMN
+					type = take_state_focus
+				}
+				activate_mission = HLN_hold_smn_border_mission
+			}
+		}
+	}
+
+	HLN_hold_smn_border_mission = {
+		icon = GFX_decision_generic_military
+		allowed = { always = no }
+		available = {
+			controls_state = 158
+			controls_state = 75
+			controls_state = 164
+			controls_state = 246
+		}
+		cancel_trigger = {
+			OR = {
+				NOT = { has_war_with = SMN }
+				NOT = { country_exists = SMN }
+			}
+		}
+		highlight_states = {
+			highlight_state_targets = {
+				state = 158 state = 75 state = 164 state = 246
+			}
+		}
+		days_mission_timeout = 60
+		is_good = no
+		fire_only_once = yes
+		complete_effect = {
+			set_country_flag = HLN_smn_bw_done
+			white_peace = SMN
+			158 = { add_core_of = HLN transfer_state_to = HLN }
+			75 = { add_core_of = HLN transfer_state_to = HLN }
+			164 = { add_core_of = HLN transfer_state_to = HLN }
+			246 = { add_core_of = HLN transfer_state_to = HLN }
+			country_event = { id = hln_events.3 }
+		}
+		timeout_effect = {
+			set_country_flag = HLN_smn_bw_done
+			if = {
+				limit = {
+					controls_state = 158
+					controls_state = 75
+					controls_state = 164
+					controls_state = 246
+				}
+				white_peace = SMN
+				158 = { add_core_of = HLN transfer_state_to = HLN }
+				75 = { add_core_of = HLN transfer_state_to = HLN }
+				164 = { add_core_of = HLN transfer_state_to = HLN }
+				246 = { add_core_of = HLN transfer_state_to = HLN }
+				country_event = { id = hln_events.3 }
+			}
+			else = {
+				white_peace = SMN
+				add_stability = -0.05
+				country_event = { id = hln_events.4 }
+			}
+		}
+	}
+}
