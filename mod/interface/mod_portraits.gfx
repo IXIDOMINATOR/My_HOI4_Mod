@@ -103,4 +103,8 @@ spriteTypes = {
 		name = "GFX_portrait_FT5_leader"
 		texturefile = "gfx/leaders/FT5/portrait_FT5_leader.dds"
 	}
+	spriteType = {
+		name = "GFX_portrait_HLN_leader"
+		texturefile = "gfx/leaders/HLN/portrait_HLN_leader.dds"
+	}
 }

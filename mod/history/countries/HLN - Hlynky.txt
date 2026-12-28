@@ -1,6 +1,8 @@
 capital = 113
 oob = "HLN_1936"
 
+recruit_character = HLN_commander_hlynky
+
 set_research_slots = 3
 set_stability = 0.55
 set_war_support = 0.30
