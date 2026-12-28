@@ -8,6 +8,9 @@ set_technology = {
 	fpv_civilian_retrofits = 1
 	uav_tactical_wing_1 = 1
 }
+add_ideas = {
+	STR_babianka_unrest
+}
 recruit_character = STR_ivan_chobaniuk
 set_politics = {
 	ruling_party = fascism

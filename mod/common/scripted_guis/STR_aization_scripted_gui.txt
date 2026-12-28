@@ -1,0 +1,19 @@
+scripted_gui = {
+	STR_aization_ui = {
+		context_type = decision_category
+		window_name = "STR_aization_ui_window"
+
+		visible = {
+			has_country_flag = STR_aization_unlocked
+		}
+
+		properties = {
+			str_ai_power_bar = {
+				frame = str_ai_bar_frame
+			}
+			str_eco_damage_bar = {
+				frame = str_eco_bar_frame
+			}
+		}
+	}
+}

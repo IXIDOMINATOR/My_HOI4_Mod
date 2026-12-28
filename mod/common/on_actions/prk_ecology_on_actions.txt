@@ -1,0 +1,19 @@
+# ==============================================================================
+# PRYKARPATTIA — MODULAR HYBRID ECOLOGY ON_ACTIONS
+# ==============================================================================
+
+on_actions = {
+	on_weekly = {
+		effect = {
+			if = {
+				limit = {
+					OR = {
+						check_variable = { var = eco_damage value = 0 compare = greater_than }
+						has_dynamic_modifier = { modifier = prk_ecology_damage_modifier }
+					}
+				}
+				prk_ecology_recalculate = yes
+			}
+		}
+	}
+}

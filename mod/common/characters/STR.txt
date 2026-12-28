@@ -7,7 +7,22 @@ characters = {
 			}
 		}
 		country_leader = {
-			ideology = centrism
+			ideology = fascism_ideology
+			traits = { }
+			expire = "1965.1.1.1"
+			id = -1
+		}
+	}
+
+	STR_geminenko = {
+		name = STR_geminenko
+		portraits = {
+			civilian = {
+				large = GFX_portrait_STR_geminenko
+			}
+		}
+		country_leader = {
+			ideology = fascism_ideology
 			traits = { }
 			expire = "1965.1.1.1"
 			id = -1

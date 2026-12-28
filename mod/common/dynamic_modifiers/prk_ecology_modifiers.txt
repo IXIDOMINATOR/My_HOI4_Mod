@@ -1,0 +1,16 @@
+# ==============================================================================
+# PRYKARPATTIA — MODULAR HYBRID ECOLOGY SYSTEM (DYNAMIC MODIFIER)
+# Silent at eco_damage = 0 so ordinary villages see zero clutter or penalty.
+# ==============================================================================
+
+prk_ecology_damage_modifier = {
+	enable = {
+		always = yes
+	}
+	icon = GFX_idea_generic_disjointed_gov
+
+	stability_factor = eco_stability_pen
+	monthly_population = eco_pop_pen
+	war_support_factor = eco_war_support_pen
+	industrial_capacity_factory = eco_factory_pen
+}

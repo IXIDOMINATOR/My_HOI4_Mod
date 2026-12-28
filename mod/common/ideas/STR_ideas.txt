@@ -1,0 +1,156 @@
+ideas = {
+	country = {
+		STR_babianka_unrest = {
+			picture = generic_disjointed_gov
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				stability_factor = -0.05
+				consumer_goods_factor = 0.05
+				political_power_factor = -0.05
+			}
+		}
+
+		STR_iron_hand = {
+			picture = generic_intel_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				political_power_factor = 0.10
+				stability_factor = 0.05
+				fascism_drift = 0.02
+			}
+		}
+
+		STR_u_chobaniuka_restaurant = {
+			picture = generic_goods_red_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				stability_factor = 0.03
+				monthly_population = 0.05
+			}
+		}
+
+		STR_u_chobaniuka_store = {
+			picture = generic_goods_red_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				consumer_goods_factor = -0.03
+			}
+		}
+
+		STR_u_chobaniuka_monopoly_1 = {
+			picture = generic_goods_red_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				consumer_goods_factor = -0.05
+				stability_factor = 0.02
+				production_speed_industrial_complex_factor = 0.05
+			}
+		}
+
+		STR_u_chobaniuka_monopoly_2 = {
+			picture = generic_goods_red_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				consumer_goods_factor = -0.08
+				stability_factor = -0.05
+				political_power_factor = 0.10
+				industrial_capacity_factory = 0.05
+			}
+		}
+
+		STR_technofascism_spirit = {
+			picture = generic_research_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				fascism_drift = 0.03
+				research_speed_factor = 0.05
+				production_speed_buildings_factor = 0.05
+			}
+		}
+
+		STR_cult_of_personality_spirit = {
+			picture = generic_morale_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				stability_factor = 0.10
+				political_power_factor = 0.15
+				war_support_factor = 0.05
+				army_core_defence_factor = 0.05
+			}
+		}
+
+		STR_singularity_spirit = {
+			picture = generic_research_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				research_speed_factor = 0.10
+				planning_speed = 0.10
+				stability_factor = -0.05
+			}
+		}
+
+		STR_humans_not_needed_spirit = {
+			picture = generic_manpower_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				conscription_factor = -0.10
+				army_org_factor = 0.05
+				army_attack_factor = 0.05
+				stability_factor = -0.05
+			}
+		}
+
+		STR_vet_horses_spirit = {
+			picture = generic_supply_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				supply_consumption_factor = -0.05
+				army_speed_factor = 0.05
+			}
+		}
+
+		STR_vet_cows_spirit = {
+			picture = generic_goods_red_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				monthly_population = 0.05
+				consumer_goods_factor = -0.02
+			}
+		}
+
+		STR_vet_dogs_spirit = {
+			picture = generic_intel_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				resistance_growth = -0.05
+				recon_factor = 0.05
+			}
+		}
+	}
+}
