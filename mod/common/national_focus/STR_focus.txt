@@ -11,6 +11,7 @@ focus_tree = {
 	reset_on_civilwar = no
 	shared_focus = SHARED_ARMY_reform
 	shared_focus = SHARED_SHARED_MIGRATION_FOCUS_start
+	shared_focus = UHR_LAKE_joint_pact
 	continuous_focus_position = {
 		x = 50
 		y = 1000
@@ -265,6 +266,9 @@ focus_tree = {
 		x = 47
 		y = 1
 		cost = 5
+		mutually_exclusive = {
+			focus = STR_strupkiv_democracy
+		}
 		search_filters = { FOCUS_FILTER_POLITICAL }
 		ai_will_do = {
 			factor = 10
@@ -1188,12 +1192,387 @@ focus_tree = {
 	}
 
 	# ==========================================================================
-	# BRANCH D — ECONOMY, BRICKWORKS, VET CLINIC, LYCEUM & MIC (x = 60..70)
+	# BRANCH E — DEMOCRATIC BRANCH "KICK VANIA OUT!" (x = 57..67, y = 1..6)
+	# ==========================================================================
+	focus = {
+		id = STR_strupkiv_democracy
+		icon = GFX_goal_support_democracy
+		x = 62
+		y = 1
+		cost = 5
+		mutually_exclusive = {
+			focus = STR_one_village_one_leader
+		}
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = {
+			factor = 4
+		}
+		completion_reward = {
+			add_political_power = 50
+			add_popularity = {
+				ideology = democratic
+				popularity = 0.15
+			}
+			add_stability = 0.03
+		}
+	}
+
+	focus = {
+		id = STR_kick_vania_out
+		icon = GFX_goal_generic_forceful_treaty
+		x = 0
+		y = 1
+		relative_position_id = STR_strupkiv_democracy
+		cost = 7
+		prerequisite = {
+			focus = STR_strupkiv_democracy
+		}
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = {
+			factor = 10
+		}
+		completion_reward = {
+			country_event = { id = str_dem.1 days = 1 }
+			custom_effect_tooltip = STR_kick_vania_out_tt
+		}
+	}
+
+	focus = {
+		id = STR_legacy_of_hryhoruk
+		icon = GFX_goal_generic_national_unity
+		x = -5
+		y = 1
+		relative_position_id = STR_kick_vania_out
+		cost = 7
+		prerequisite = {
+			focus = STR_kick_vania_out
+		}
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
+		ai_will_do = { factor = 7 }
+		completion_reward = {
+			add_ideas = STR_hryhoruk_parliament
+		}
+	}
+
+	focus = {
+		id = STR_vintoniak_press
+		icon = GFX_goal_generic_scientific_exchange
+		x = 0
+		y = 1
+		relative_position_id = STR_legacy_of_hryhoruk
+		cost = 5
+		prerequisite = {
+			focus = STR_legacy_of_hryhoruk
+		}
+		search_filters = { FOCUS_FILTER_RESEARCH FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 6 }
+		completion_reward = {
+			add_ideas = STR_vintoniak_press_spirit
+			add_to_variable = { mig_prestige_perm_bonus = 5 }
+		}
+	}
+
+	focus = {
+		id = STR_compromise_with_babianka
+		icon = GFX_goal_generic_improve_relations
+		x = -2
+		y = 1
+		relative_position_id = STR_kick_vania_out
+		cost = 5
+		prerequisite = {
+			focus = STR_kick_vania_out
+		}
+		search_filters = { FOCUS_FILTER_STABILITY FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 9 }
+		completion_reward = {
+			if = {
+				limit = {
+					country_exists = BBK
+					has_war_with = BBK
+				}
+				BBK = { country_event = { id = str_dem.2 days = 1 } }
+			}
+			else = {
+				set_country_flag = STR_babianka_resolved
+				set_variable = { bbk_unrest = 0 }
+				STR_babianka_recalculate = yes
+				add_stability = 0.05
+			}
+			custom_effect_tooltip = STR_compromise_babianka_tt
+		}
+	}
+
+	focus = {
+		id = STR_sbr_republic
+		icon = GFX_goal_generic_national_unity
+		x = -1
+		y = 1
+		relative_position_id = STR_compromise_with_babianka
+		cost = 7
+		prerequisite = {
+			focus = STR_compromise_with_babianka
+		}
+		mutually_exclusive = {
+			focus = STR_local_autonomy
+		}
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
+		ai_will_do = { factor = 6 }
+		completion_reward = {
+			set_cosmetic_tag = STR_SBR
+			add_stability = 0.10
+			every_state = {
+				limit = {
+					OR = { state = 86 state = 346 state = 402 }
+					NOT = { is_core_of = STR }
+					NOT = { is_claimed_by = STR }
+				}
+				add_claim_by = STR
+			}
+			custom_effect_tooltip = STR_sbr_republic_tt
+		}
+	}
+
+	focus = {
+		id = STR_local_autonomy
+		icon = GFX_goal_generic_construct_civ_factory
+		x = 1
+		y = 1
+		relative_position_id = STR_compromise_with_babianka
+		cost = 7
+		prerequisite = {
+			focus = STR_compromise_with_babianka
+		}
+		mutually_exclusive = {
+			focus = STR_sbr_republic
+		}
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_MANPOWER }
+		ai_will_do = { factor = 5 }
+		completion_reward = {
+			add_ideas = STR_local_autonomy_spirit
+			if = {
+				limit = { 88 = { is_owned_by = STR } }
+				88 = { add_extra_state_shared_building_slots = 1 }
+			}
+			if = {
+				limit = { 89 = { is_owned_by = STR } }
+				89 = { add_extra_state_shared_building_slots = 1 }
+			}
+		}
+	}
+
+	focus = {
+		id = STR_reintegrate_eastern_lands
+		icon = GFX_goal_generic_positive_trade_relations
+		x = 1
+		y = 1
+		relative_position_id = STR_sbr_republic
+		cost = 7
+		prerequisite = {
+			focus = STR_sbr_republic
+			focus = STR_local_autonomy
+		}
+		search_filters = { FOCUS_FILTER_ANNEXATION FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 6 }
+		completion_reward = {
+			add_political_power = 50
+			if = {
+				limit = {
+					country_exists = BDN
+					NOT = { has_country_flag = STR_sra_east_resolved }
+					check_variable = { var = roshen_chocolates value = 60 compare = greater_than_or_equals }
+				}
+				BDN = { country_event = { id = str_flavor.5 days = 1 } }
+			}
+			if = {
+				limit = {
+					country_exists = HLS
+					NOT = { has_country_flag = STR_sra_west_resolved }
+					check_variable = { var = roshen_chocolates value = 150 compare = greater_than_or_equals }
+				}
+				HLS = { country_event = { id = str_flavor.2 days = 1 } }
+			}
+		}
+	}
+
+	focus = {
+		id = STR_koropetskyi_school
+		icon = GFX_goal_generic_consumer_goods
+		x = 2
+		y = 1
+		relative_position_id = STR_kick_vania_out
+		cost = 7
+		prerequisite = {
+			focus = STR_kick_vania_out
+		}
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = { factor = 7 }
+		completion_reward = {
+			add_ideas = STR_koropetskyi_economics
+		}
+	}
+
+	focus = {
+		id = STR_shop_furashka
+		icon = GFX_goal_generic_trade
+		x = -1
+		y = 1
+		relative_position_id = STR_koropetskyi_school
+		cost = 5
+		prerequisite = {
+			focus = STR_koropetskyi_school
+		}
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = { factor = 5 }
+		completion_reward = {
+			add_ideas = STR_shop_furashka_spirit
+			add_to_variable = { roshen_extra_weekly_income = 1.5 }
+			roshen_recalculate_economy = yes
+			custom_effect_tooltip = STR_roshen_plus_1_5_tt
+		}
+	}
+
+	focus = {
+		id = STR_shop_u_kyryla
+		icon = GFX_goal_generic_positive_trade_relations
+		x = 1
+		y = 1
+		relative_position_id = STR_koropetskyi_school
+		cost = 5
+		prerequisite = {
+			focus = STR_koropetskyi_school
+		}
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = { factor = 5 }
+		completion_reward = {
+			add_ideas = STR_shop_u_kyryla_spirit
+			add_to_variable = { roshen_extra_weekly_income = 1.5 }
+			roshen_recalculate_economy = yes
+			custom_effect_tooltip = STR_roshen_plus_1_5_tt
+		}
+	}
+
+	focus = {
+		id = STR_shop_styl
+		icon = GFX_goal_generic_consumer_goods
+		x = 0
+		y = 1
+		relative_position_id = STR_shop_furashka
+		cost = 5
+		prerequisite = {
+			focus = STR_shop_furashka
+		}
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = { factor = 5 }
+		completion_reward = {
+			add_ideas = STR_shop_styl_spirit
+			add_to_variable = { roshen_extra_weekly_income = 1.5 }
+			add_to_variable = { mig_prestige_perm_bonus = 5 }
+			roshen_recalculate_economy = yes
+			custom_effect_tooltip = STR_roshen_plus_1_5_tt
+		}
+	}
+
+	focus = {
+		id = STR_shop_prydorozhnii
+		icon = GFX_goal_generic_construct_infrastructure
+		x = 0
+		y = 1
+		relative_position_id = STR_shop_u_kyryla
+		cost = 5
+		prerequisite = {
+			focus = STR_shop_u_kyryla
+		}
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = { factor = 5 }
+		completion_reward = {
+			add_ideas = STR_shop_prydorozhnii_spirit
+			add_to_variable = { roshen_extra_weekly_income = 2.0 }
+			roshen_recalculate_economy = yes
+			custom_effect_tooltip = STR_roshen_plus_2_0_tt
+		}
+	}
+
+	focus = {
+		id = STR_strupkiv_free_market
+		icon = GFX_goal_generic_construct_civ_factory
+		x = 1
+		y = 1
+		relative_position_id = STR_shop_styl
+		cost = 7
+		prerequisite = {
+			focus = STR_shop_styl
+		}
+		prerequisite = {
+			focus = STR_shop_prydorozhnii
+		}
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = { factor = 8 }
+		completion_reward = {
+			49 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = industrial_complex
+					level = 1
+					instant_build = yes
+				}
+			}
+			add_to_variable = { roshen_extra_weekly_income = 3.0 }
+			roshen_recalculate_economy = yes
+			custom_effect_tooltip = STR_roshen_plus_3_0_tt
+		}
+	}
+
+	focus = {
+		id = STR_clean_oprashyna
+		icon = GFX_goal_generic_construct_infrastructure
+		x = 5
+		y = 1
+		relative_position_id = STR_kick_vania_out
+		cost = 5
+		prerequisite = {
+			focus = STR_kick_vania_out
+		}
+		search_filters = { FOCUS_FILTER_STABILITY FOCUS_FILTER_MANPOWER }
+		ai_will_do = { factor = 6 }
+		completion_reward = {
+			add_ideas = STR_clean_oprashyna_spirit
+			subtract_from_variable = { eco_damage = 15 }
+			prk_ecology_recalculate = yes
+			if = {
+				limit = { country_exists = FRU }
+				add_opinion_modifier = { target = FRU modifier = medium_increase }
+			}
+			custom_effect_tooltip = STR_clean_oprashyna_tt
+		}
+	}
+
+	focus = {
+		id = STR_uhornyky_lake_initiative
+		icon = GFX_goal_generic_national_unity
+		x = 0
+		y = 1
+		relative_position_id = STR_clean_oprashyna
+		cost = 5
+		prerequisite = {
+			focus = STR_clean_oprashyna
+		}
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_INDUSTRY }
+		ai_will_do = { factor = 8 }
+		completion_reward = {
+			set_global_flag = PRK_uhornyky_lake_pact_active
+			mark_focus_tree_layout_dirty = yes
+			add_political_power = 25
+			custom_effect_tooltip = STR_uhornyky_lake_init_tt
+		}
+	}
+
+	# ==========================================================================
+	# BRANCH D — ECONOMY, BRICKWORKS, VET CLINIC, LYCEUM & MIC (x = 71..81)
 	# ==========================================================================
 	focus = {
 		id = STR_econ_development
 		icon = GFX_goal_generic_construct_infrastructure
-		x = 65
+		x = 76
 		y = 1
 		cost = 7
 		search_filters = { FOCUS_FILTER_INDUSTRY }

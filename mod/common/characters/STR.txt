@@ -28,4 +28,19 @@ characters = {
 			id = -1
 		}
 	}
+
+	STR_oleh_smoliak = {
+		name = STR_oleh_smoliak
+		portraits = {
+			civilian = {
+				large = GFX_portrait_STR_oleh_smoliak
+			}
+		}
+		country_leader = {
+			ideology = liberalism
+			traits = { }
+			expire = "1965.1.1.1"
+			id = -1
+		}
+	}
 }

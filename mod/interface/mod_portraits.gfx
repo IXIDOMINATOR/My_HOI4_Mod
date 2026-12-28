@@ -36,6 +36,10 @@ spriteTypes = {
 		texturefile = "gfx/leaders/STR/portrait_STR_ivan_chobaniuk.dds" # Placeholder until custom AI portrait is added
 	}
 	spriteType = {
+		name = "GFX_portrait_STR_oleh_smoliak"
+		texturefile = "gfx/leaders/STR/portrait_STR_oleh_smoliak.dds"
+	}
+	spriteType = {
 		name = "GFX_portrait_STN_yaroslav_tsyferblat"
 		texturefile = "gfx/leaders/STN/portrait_STN_yaroslav_tsyferblat.dds"
 	}

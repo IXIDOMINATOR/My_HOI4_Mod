@@ -1,0 +1,221 @@
+# ==============================================================================
+# JOINT FOCUS BRANCH: UHORNYKY LAKE PACT (STR + OTN + HLS + UHR)
+# Styled after Vanilla HOI4 Saadabad Pact / FRU_FT_joint_focus
+# ==============================================================================
+
+joint_focus = {
+	id = UHR_LAKE_joint_pact
+	icon = GFX_goal_generic_national_unity
+	x = 0
+	y = 0
+	cost = 5
+
+	offset = {
+		x = 87
+		y = 1
+		trigger = {
+			original_tag = STR
+		}
+	}
+
+	offset = {
+		x = 36
+		y = 1
+		trigger = {
+			OR = {
+				original_tag = OTN
+				original_tag = HLS
+				original_tag = UHR
+			}
+		}
+	}
+
+	allow_branch = {
+		has_global_flag = PRK_uhornyky_lake_pact_active
+		OR = {
+			original_tag = STR
+			original_tag = OTN
+			original_tag = HLS
+			original_tag = UHR
+		}
+	}
+
+	joint_trigger = {
+		OR = {
+			original_tag = STR
+			original_tag = OTN
+			original_tag = HLS
+			original_tag = UHR
+		}
+	}
+
+	available = {
+		has_war = no
+		has_global_flag = PRK_uhornyky_lake_pact_active
+	}
+
+	search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_INDUSTRY }
+	ai_will_do = { factor = 8 }
+
+	completion_reward_joint_originator = {
+		add_political_power = 35
+		add_stability = 0.03
+		add_to_variable = { roshen_extra_weekly_income = 1.0 }
+		roshen_recalculate_economy = yes
+		custom_effect_tooltip = UHR_LAKE_pact_tt
+	}
+
+	completion_reward_joint_member = {
+		add_political_power = 25
+		add_stability = 0.03
+		add_to_variable = { roshen_extra_weekly_income = 1.0 }
+		roshen_recalculate_economy = yes
+		custom_effect_tooltip = UHR_LAKE_pact_tt
+	}
+}
+
+joint_focus = {
+	id = UHR_LAKE_joint_fishing
+	icon = GFX_goal_generic_positive_trade_relations
+	x = -2
+	y = 1
+	relative_position_id = UHR_LAKE_joint_pact
+	cost = 5
+	prerequisite = {
+		focus = UHR_LAKE_joint_pact
+	}
+	search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_MANPOWER }
+	ai_will_do = { factor = 6 }
+
+	completion_reward_joint_originator = {
+		add_to_variable = { roshen_extra_weekly_income = 1.5 }
+		add_manpower = 300
+		roshen_recalculate_economy = yes
+		custom_effect_tooltip = UHR_LAKE_fishing_tt
+	}
+
+	completion_reward_joint_member = {
+		add_to_variable = { roshen_extra_weekly_income = 1.5 }
+		add_manpower = 250
+		roshen_recalculate_economy = yes
+		custom_effect_tooltip = UHR_LAKE_fishing_tt
+	}
+}
+
+joint_focus = {
+	id = UHR_LAKE_joint_tourism
+	icon = GFX_goal_generic_trade
+	x = 0
+	y = 1
+	relative_position_id = UHR_LAKE_joint_pact
+	cost = 5
+	prerequisite = {
+		focus = UHR_LAKE_joint_pact
+	}
+	search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_STABILITY }
+	ai_will_do = { factor = 6 }
+
+	completion_reward_joint_originator = {
+		add_to_variable = { roshen_extra_weekly_income = 2.0 }
+		add_stability = 0.03
+		roshen_recalculate_economy = yes
+		custom_effect_tooltip = UHR_LAKE_tourism_tt
+	}
+
+	completion_reward_joint_member = {
+		add_to_variable = { roshen_extra_weekly_income = 2.0 }
+		add_stability = 0.03
+		roshen_recalculate_economy = yes
+		custom_effect_tooltip = UHR_LAKE_tourism_tt
+	}
+}
+
+joint_focus = {
+	id = UHR_LAKE_joint_boats
+	icon = GFX_goal_generic_construct_infrastructure
+	x = 2
+	y = 1
+	relative_position_id = UHR_LAKE_joint_pact
+	cost = 5
+	prerequisite = {
+		focus = UHR_LAKE_joint_pact
+	}
+	search_filters = { FOCUS_FILTER_INDUSTRY }
+	ai_will_do = { factor = 6 }
+
+	completion_reward_joint_originator = {
+		capital_scope = {
+			add_building_construction = {
+				type = infrastructure
+				level = 1
+				instant_build = yes
+			}
+		}
+		add_to_variable = { mig_prestige_perm_bonus = 5 }
+		custom_effect_tooltip = UHR_LAKE_boats_tt
+	}
+
+	completion_reward_joint_member = {
+		capital_scope = {
+			add_building_construction = {
+				type = infrastructure
+				level = 1
+				instant_build = yes
+			}
+		}
+		add_to_variable = { mig_prestige_perm_bonus = 5 }
+		custom_effect_tooltip = UHR_LAKE_boats_tt
+	}
+}
+
+joint_focus = {
+	id = UHR_LAKE_joint_sanctuary
+	icon = GFX_goal_generic_construct_civ_factory
+	x = 0
+	y = 2
+	relative_position_id = UHR_LAKE_joint_pact
+	cost = 7
+	prerequisite = {
+		focus = UHR_LAKE_joint_fishing
+	}
+	prerequisite = {
+		focus = UHR_LAKE_joint_tourism
+	}
+	prerequisite = {
+		focus = UHR_LAKE_joint_boats
+	}
+	search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_STABILITY }
+	ai_will_do = { factor = 8 }
+
+	completion_reward_joint_originator = {
+		subtract_from_variable = { eco_damage = 10 }
+		prk_ecology_recalculate = yes
+		add_stability = 0.05
+		capital_scope = {
+			add_extra_state_shared_building_slots = 1
+			add_building_construction = {
+				type = industrial_complex
+				level = 1
+				instant_build = yes
+			}
+		}
+		roshen_recalculate_economy = yes
+		custom_effect_tooltip = UHR_LAKE_sanctuary_tt
+	}
+
+	completion_reward_joint_member = {
+		subtract_from_variable = { eco_damage = 10 }
+		prk_ecology_recalculate = yes
+		add_stability = 0.05
+		capital_scope = {
+			add_extra_state_shared_building_slots = 1
+			add_building_construction = {
+				type = industrial_complex
+				level = 1
+				instant_build = yes
+			}
+		}
+		roshen_recalculate_economy = yes
+		custom_effect_tooltip = UHR_LAKE_sanctuary_tt
+	}
+}

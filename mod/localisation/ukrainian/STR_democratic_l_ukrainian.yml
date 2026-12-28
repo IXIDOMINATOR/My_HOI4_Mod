@@ -1,0 +1,40 @@
+﻿l_ukrainian:
+ # Персонаж
+ STR_oleh_smoliak:0 "Олег Смоляк"
+
+ # Косметичний тег
+ STR_SBR_democratic:0 "Струпково-Баб’янецька Республіка"
+ STR_SBR_democratic_DEF:0 "Струпково-Баб’янецької Республіки"
+ STR_SBR_neutrality:0 "Струпково-Баб’янецька Республіка"
+ STR_SBR_neutrality_DEF:0 "Струпково-Баб’янецької Республіки"
+ STR_SBR_ADJ:0 "Струпково-Баб’янецька"
+
+ # Фокуси
+ STR_strupkiv_democracy:0 "Струпківська демократія"
+ STR_kick_vania_out:0 "Ваню геть!"
+ STR_legacy_of_hryhoruk:0 "Спадщина посла Григорука"
+ STR_vintoniak_press:0 "Видавництво ім. Вінтоняка"
+ STR_compromise_with_babianka:0 "Компроміс з Баб’янкою"
+ STR_sbr_republic:0 "Струпково-Баб’янецька Республіка"
+ STR_local_autonomy:0 "Локальна автономія"
+ STR_reintegrate_eastern_lands:0 "Реінтеграція східних земель"
+ STR_koropetskyi_school:0 "Економічна школа Коропецького"
+ STR_shop_furashka:0 "Магазин «Фурашка»"
+ STR_shop_u_kyryla:0 "Магазин «У Кирила»"
+ STR_shop_styl:0 "Магазин «Стиль»"
+ STR_shop_prydorozhnii:0 "Магазин «Придорожній»"
+ STR_strupkiv_free_market:0 "Вільний ринок Струпкова"
+ STR_clean_oprashyna:0 "Чиста Опрашина"
+ STR_uhornyky_lake_initiative:0 "Ініціатива Угорницького озера"
+
+ # Спільна гілка (Угорницьке озеро)
+ UHR_LAKE_joint_pact:0 "Пакт Угорницького озера"
+ UHR_LAKE_joint_fishing:0 "Спільні рибальські артілі"
+ UHR_LAKE_joint_tourism:0 "Туристичні бази озера"
+ UHR_LAKE_joint_boats:0 "Човнові переправи і причали"
+ UHR_LAKE_joint_sanctuary:0 "Чистий озерний заповідник"
+
+ # Івенти
+ str_dem.1.t:0 "Ваню геть!"
+ str_dem.2.t:0 "Струпків пропонує мирне возз’єднання"
+ str_dem.3.t:0 "Баб’янка мирно повернулась!"

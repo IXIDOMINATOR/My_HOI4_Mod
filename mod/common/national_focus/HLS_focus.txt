@@ -11,6 +11,7 @@ focus_tree = {
 	reset_on_civilwar = no
 	shared_focus = SHARED_ARMY_reform
 	shared_focus = SHARED_SHARED_MIGRATION_FOCUS_start
+	shared_focus = UHR_LAKE_joint_pact
 	continuous_focus_position = {
 		x = 50
 		y = 1000

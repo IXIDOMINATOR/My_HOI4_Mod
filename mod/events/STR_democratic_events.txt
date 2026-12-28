@@ -1,0 +1,109 @@
+add_namespace = str_dem
+
+# 1. "Kick Vania Out!" — Transition to Oleh Smoliak (with risk of short civil war!)
+country_event = {
+	id = str_dem.1
+	title = str_dem.1.t
+	desc = str_dem.1.d
+	picture = GFX_report_event_generic_riot
+	is_triggered_only = yes
+
+	# Force Chobaniuk to resign (peaceful if democratic >= 35%, otherwise short civil war!)
+	option = {
+		name = str_dem.1.a
+		ai_chance = { base = 85 }
+		set_country_flag = STR_path_democracy
+		recruit_character = STR_oleh_smoliak
+		promote_character = {
+			character = STR_oleh_smoliak
+			ideology = liberalism
+		}
+		if = {
+			limit = { democratic > 0.34 }
+			set_politics = {
+				ruling_party = democratic
+				elections_allowed = yes
+			}
+			add_stability = 0.05
+			custom_effect_tooltip = str_dem.1.peaceful_tt
+		}
+		else = {
+			set_politics = {
+				ruling_party = democratic
+				elections_allowed = yes
+			}
+			add_stability = -0.10
+			start_civil_war = {
+				ideology = fascism
+				size = 0.35
+			}
+			custom_effect_tooltip = str_dem.1.civil_war_tt
+		}
+	}
+
+	# Negotiate a soft exit (cost PP/Roshen, avoids civil war)
+	option = {
+		name = str_dem.1.b
+		ai_chance = { base = 15 }
+		set_country_flag = STR_path_democracy
+		add_political_power = -50
+		subtract_from_variable = { roshen_chocolates = 30 }
+		roshen_recalculate_economy = yes
+		recruit_character = STR_oleh_smoliak
+		promote_character = {
+			character = STR_oleh_smoliak
+			ideology = liberalism
+		}
+		set_politics = {
+			ruling_party = democratic
+			elections_allowed = yes
+		}
+		add_stability = 0.03
+		custom_effect_tooltip = str_dem.1.soft_tt
+	}
+}
+
+# 2. Peaceful Reunification Offer to BBK (if BBK already seceded!)
+country_event = {
+	id = str_dem.2
+	title = str_dem.2.t
+	desc = str_dem.2.d
+	picture = GFX_report_event_generic_sign_treaty1
+	is_triggered_only = yes
+
+	option = {
+		name = str_dem.2.a
+		ai_chance = { base = 90 }
+		STR = {
+			country_event = { id = str_dem.3 days = 1 }
+		}
+	}
+
+	option = {
+		name = str_dem.2.b
+		ai_chance = { base = 10 }
+		add_war_support = 0.05
+	}
+}
+
+# 3. BBK Accepts Peaceful Reunification
+country_event = {
+	id = str_dem.3
+	title = str_dem.3.t
+	desc = str_dem.3.d
+	picture = GFX_report_event_generic_sign_treaty1
+	is_triggered_only = yes
+
+	option = {
+		name = str_dem.3.a
+		if = {
+			limit = { country_exists = BBK }
+			annex_country = {
+				target = BBK
+				transfer_troops = yes
+			}
+		}
+		add_stability = 0.10
+		roshen_recalculate_economy = yes
+	}
+}

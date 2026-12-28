@@ -71,4 +71,25 @@ units = {
 		start_experience_factor = 0.2
 		start_equipment_factor = 1.0
 	}
+	division = {
+		name = "10th Strupkiv Infantry Division"
+		location = 11519
+		division_template = "Strupkiv Infantry Division"
+		start_experience_factor = 0.2
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "11th Strupkiv Infantry Division"
+		location = 11520
+		division_template = "Strupkiv Infantry Division"
+		start_experience_factor = 0.2
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "12th Strupkiv Infantry Division"
+		location = 11526
+		division_template = "Strupkiv Infantry Division"
+		start_experience_factor = 0.2
+		start_equipment_factor = 1.0
+	}
 }

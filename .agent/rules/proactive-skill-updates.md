@@ -12,3 +12,4 @@ Whenever significant technical changes, new algorithms, engine invariants, debug
    - Any hardcoded constants or parameters that must stay synced when the map/project scales (e.g. `W`, `H`, `RX0..RY1`, `LON/LAT`, `.osm.geojson`);
    - Any legacy scripts/functions that must NOT be used as the final output.
 3. **Never Leave Undocumented Pitfalls:** If a bug, crash (`SIGSEGV`/`SIGFPE`/`MAP_ERROR`), or false-positive test flag (e.g., `-hands_off`) was encountered and solved, record both the symptom and the exact fix/rule in the relevant skill.
+4. **Explicit Context Sync Command (`-sync` / `-s`):** When the user writes `-sync` or `-s` in a message, immediately audit the current conversation and sync all relevant `.agent/skills/*/SKILL.md` files, `AGENTS.md`, and rules with the implemented features, canonical scripts, design decisions, and lessons learned — without asking for extra confirmation — and report a concise summary of updated files.
