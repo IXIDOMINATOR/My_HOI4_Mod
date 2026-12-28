@@ -27,6 +27,7 @@ HLN_fortress_dm = {
 	production_speed_anti_air_building_factor = HLN_fort_aa_spd
 	industry_air_damage_factor = HLN_fort_air_dmg
 	army_artillery_defence_factor = HLN_fort_art_def
+	army_artillery_attack_factor = HLN_fort_art_atk
 	surrender_limit = HLN_fort_surr
 	army_morale_factor = HLN_fort_morale
 }

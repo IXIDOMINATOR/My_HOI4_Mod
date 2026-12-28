@@ -1,5 +1,4 @@
 capital = 113
-oob = "HLN_1936"
 
 recruit_character = HLN_commander_hlynky
 recruit_character = HLN_adv_communist
@@ -10,6 +9,9 @@ recruit_character = HLN_adv_recruiter
 recruit_character = HLN_adv_refugee_warden
 recruit_character = HLN_adv_concrete_engineer
 recruit_character = HLN_adv_steel_broker
+recruit_character = HLN_gen_petro_okopnyi
+recruit_character = HLN_gen_andriy_betonenko
+recruit_character = HLN_gen_bohdan_lisiuk
 
 set_research_slots = 3
 set_stability = 0.55
@@ -26,7 +28,7 @@ add_ideas = {
 	HLN_ready_garrison
 }
 
-add_manpower = 900
+add_manpower = 1800
 add_equipment_to_stockpile = {
 	type = infantry_equipment
 	amount = 2000
@@ -117,3 +119,5 @@ set_popularities = {
 recruit_character = HLN_gen_army_chief
 recruit_character = HLN_gen_navy_chief
 recruit_character = HLN_gen_air_chief
+
+oob = "HLN_1936"

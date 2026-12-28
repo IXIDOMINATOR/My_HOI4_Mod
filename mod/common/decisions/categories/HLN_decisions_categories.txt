@@ -24,3 +24,15 @@ HLN_border_wars_category = {
 		}
 	}
 }
+
+HLN_snowdrop_trade_category = {
+	icon = GFX_decision_category_generic_trade
+
+	allowed = {
+		original_tag = HLN
+	}
+
+	visible = {
+		has_completed_focus = HLN_snowdrop_trade
+	}
+}

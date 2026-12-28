@@ -115,4 +115,16 @@ spriteTypes = {
 		name = "GFX_portrait_HLN_leader"
 		texturefile = "gfx/leaders/HLN/portrait_HLN_leader.dds"
 	}
+	spriteType = {
+		name = "GFX_portrait_HLN_gen_petro_okopnyi"
+		texturefile = "gfx/leaders/HLN/portrait_HLN_gen_petro_okopnyi.dds"
+	}
+	spriteType = {
+		name = "GFX_portrait_HLN_gen_andriy_betonenko"
+		texturefile = "gfx/leaders/HLN/portrait_HLN_gen_andriy_betonenko.dds"
+	}
+	spriteType = {
+		name = "GFX_portrait_HLN_gen_bohdan_lisiuk"
+		texturefile = "gfx/leaders/HLN/portrait_HLN_gen_bohdan_lisiuk.dds"
+	}
 }

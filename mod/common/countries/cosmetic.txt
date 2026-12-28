@@ -7,3 +7,8 @@ STR_SBR = {
 	color = rgb { 132 198 76 }
 	color_ui = rgb { 156 222 100 }
 }
+
+GREAT_MAIDAN = {
+	color = rgb { 28 74 42 }
+	color_ui = rgb { 38 96 54 }
+}
