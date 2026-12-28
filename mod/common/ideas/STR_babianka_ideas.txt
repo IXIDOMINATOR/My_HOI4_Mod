@@ -1,0 +1,65 @@
+ideas = {
+	country = {
+		STR_babianka_quiet = {
+			picture = generic_disjointed_gov
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				stability_factor = -0.03
+				political_power_factor = -0.03
+			}
+		}
+
+		STR_babianka_rebellion_imminent = {
+			picture = generic_disjointed_gov
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				stability_factor = -0.10
+				consumer_goods_factor = 0.10
+				political_power_factor = -0.10
+			}
+		}
+
+		STR_babianka_blood_in_streets = {
+			picture = generic_disjointed_gov
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				stability_factor = -0.10
+				resistance_growth = 0.10
+				political_power_factor = -0.05
+			}
+		}
+
+		STR_babianka_mutiny_shock = {
+			picture = generic_disjointed_gov
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				army_org_factor = -0.15
+				army_attack_factor = -0.10
+				stability_factor = -0.10
+			}
+		}
+
+		BBK_freedom_fervor = {
+			picture = generic_morale_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				army_core_defence_factor = 0.25
+				army_core_attack_factor = 0.15
+				army_org_factor = 0.15
+				army_morale_factor = 0.20
+				surrender_limit = 0.15
+				political_power_gain = 0.50
+			}
+		}
+	}
+}

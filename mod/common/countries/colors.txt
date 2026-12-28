@@ -20,6 +20,11 @@ STR = {
 	color_ui = rgb { 83 241 31 }
 }
 
+BBK = {
+	color = rgb { 204 136 51 }
+	color_ui = rgb { 228 160 75 }
+}
+
 FRU = {
 	color = rgb { 38 140 4 }
 	color_ui = rgb { 62 164 28 }
