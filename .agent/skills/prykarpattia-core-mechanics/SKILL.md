@@ -13,32 +13,38 @@ This skill documents the shared, multinational gameplay systems of **My HOI4 Mod
 
 ### Core Files
 - **War Exhaustion Engine:** `mod/common/scripted_effects/peace_deals_we_effects.txt`, `mod/common/dynamic_modifiers/peace_deals_modifiers.txt`, `mod/common/on_actions/peace_deals_on_actions.txt`
-- **Negotiation Core & AI:** `mod/common/scripted_effects/peace_deals_core_effects.txt`, `mod/common/ideas/peace_deals_ideas.txt`, `mod/events/peace_deals_events.txt`
+- **Negotiation Core, Presets & Unified AI Builder:** `mod/common/scripted_effects/peace_deals_core_effects.txt`, `mod/common/ideas/peace_deals_ideas.txt`, `mod/events/peace_deals_events.txt`
+- **Game Rules:** `mod/common/game_rules/peace_deals_game_rules.txt` (`PRK_PEACE_AI_BALANCED` / `PLAYER_ONLY` / `DYNAMIC`)
 - **Native Diplomatic Entry & GUI:** `mod/common/scripted_diplomatic_actions/peace_deals_actions.txt`, `mod/common/scripted_guis/peace_deals_scripted_gui.txt`, `mod/interface/peace_deals.gui`, `mod/common/scripted_localisation/peace_deals_loc.txt`
 - **Localisation (UTF-8 BOM):** `mod/localisation/english/peace_deals_l_english.yml`
-- **Red-Team Balance Auditor:** `tools/audit_peace_deals.py` (must stay synced 1-to-1 with `peace_deals_core_effects.txt`)
+- **5-Layer Red-Team Balance Auditor:** `tools/audit_peace_deals.py` (46 named scenarios + 500 fuzz + 200 Monte Carlo + static Clausewitz scanner; must stay synced 1-to-1 with `peace_deals_core_effects.txt`)
 
 ### Architecture & Formulas
 - **Multi-Factor War Exhaustion (`prk_war_exhaustion`, `0..100%`):**
-  - Equilibrium-drift model (`±3/week` toward `prk_we_target`, `-4/week` decay at peace) combining 7 transparent factors exposed in tooltips:
+  - Proportional convergence (`35%` of gap/week, clamped `±8`, `-4/week` decay at peace) combining 7 transparent factors exposed in tooltips:
     1. War duration (`+0.5/wk`, max `25`)
     2. Frontline stalemate (`+0.75/wk`, max `30`; `prk_stalemate_weeks` resets to `0` via `on_state_control_changed`)
     3. Casualties relative to owned population (`0..30`)
-    4. Occupied territory (`surrender_progress * 45`, max `40`)
+    4. Occupied territory: `max(surrender_progress, occupied_states_ratio * 0.85) * 45` (max `40`, handles low-VP Prykarpattia field/forest states)
     5. Roshen economy pressure (`+16` deficit, `+7` low reserves, `-5` rich treasury `>=250`)
     6. Stability cushion/drag (`-12..+12`, neutral at `50%`)
     7. War support cushion/drag (`-14..+14`, neutral at `50%`)
+  - **Low-Intensity / Asymmetric War Scaling:** Strong nations with `0` occupied states, `<5` casualty WE, and no Roshen deficit scale duration & stalemate pressure by `×0.55` so majors don't collapse against tiny non-threatening neighbors.
   - Smooth `prk_war_exhaustion_modifier` activates at `>=10%` scaling stability, war support, factory output, and army org.
 - **Auto-Balanced Peace Constructor (Zero Hardcoded Locks):**
-  - Native diplomacy button (`prk_negotiate_peace_action`) opens the constructor + activates `prk_peace_state_picker_gui` (`selected_state_context`) for clicking states directly on the map.
-  - Clauses: Two-way state transfers, 52-week DMZ, native `give_resource_rights`, one-time Roshen (`±500`), 52-week weekly Roshen reparations (`±25/wk`), 365-day Disarmament, 365-day Industrial Reparations, Ideology Change, Vassalization, and White Peace.
-  - **Anti-Exploit & Existential Resolve ("Ethiopia") Laws:**
-    - *Solvency Law:* Blocks sending offers exceeding treasury Roshen or weekly offers while in deficit.
-    - *Non-Fungibility Cap:* Economic/temporary sweeteners cap at `+10` when taking enemy land (`+22` otherwise) — money can never buy capitals or sovereign land on Day 0.
-    - *War Opening Inertia:* `-45` at week 0 decaying to `0` by week 12; military strength ratio scales by `combat_proof` (`0..1` over 8 weeks or `50%` surrender).
-    - *Unoccupied Territory Reluctance:* `-30` per unoccupied demanded state (`0.4×` if collapsing `>60%`).
-    - *Existential Resolve:* Capital (`-75`), Vassalization (`-90`), Ideology (`-35`), and `>=35%` state share trigger convex resistance amplified by defender War Support (`0.75×..1.5×`) and eroded only above `50%` `surrender_progress`.
-- **AI Initiative:** AI proposes conditional peace to the player (`prk_peace.1`, with Accept / Counter-Offer / Refuse) and concludes AI ↔ AI stalemates automatically.
+  - Native diplomacy button (`prk_negotiate_peace_action`, blocked for subjects) opens the live-refreshing constructor (`on_daily` + `on_state_control_changed`) + unclipped floating `selected_state_context` map state-picker.
+  - **3 Quick Scenario Presets:** `Frontline Freeze` (`prk_pd_preset_frontline`), `Status Quo` (`prk_pd_reset_draft`), and `Auto-Balance` (`prk_pd_preset_auto_draft`).
+  - Clauses: Two-way state transfers (must leave `>=1` state), 52-week DMZ, native `give_resource_rights`, one-time Roshen (`±500`), 52-week weekly Roshen reparations (`±25/wk`, auto-cancels if payer becomes a third-party subject), 365-day Disarmament, 365-day Industrial Reparations, Ideology Change, Vassalization (blocked on subjects/faction members).
+  - **Anti-Exploit, Multinational & Existential Resolve ("Ethiopia") Laws:**
+    - *Solvency Law:* Blocks offers exceeding treasury Roshen or weekly offers while in deficit.
+    - *Non-Fungibility Cap:* Economic/temporary sweeteners cap at `+10` when taking enemy land (`+22` otherwise).
+    - *War Opening Inertia:* Uses `min(our_war_wks, en_war_wks)` (`-45` at week 0 → `0` by week 12) so fresh newcomers cannot exploit an already-exhausted target; military strength scales by `combat_proof`.
+    - *Coalition & Unique-Front Realism:* Counts only unique enemy blocs (independent non-faction states or faction leaders) so 1 alliance != 4 fronts; credits coalition/subject occupation and `0.7×` subject divisions; applies **Faction Backing Loyalty (`-45`)** to minor faction members while their leader is undefeated (`<50%` surrender).
+    - *Homeland Core Defense:* Metropole nations strongly resist ceding their own national cores that are not cores of the proposer (`-16` occ / `-26` unocc, `×1.25` for `>=15`-state metropoles, eroded only above `65%` collapse).
+    - *Existential Resolve:* Capital (`-75`), Vassalization (`-90`), Ideology (`-35`), and `>=35%` state share trigger convex resistance amplified by defender War Support (`0.75×..1.5×`), eroded only above `50%` occupation.
+    - *Ideology & Leadership:* Opponent ideology (`dem +10`, `neu +3`, `com -5`, `fas -12`), same-ideology affinity (`+8`) vs. ideological clash (`-10`), and leader traits (`±8`).
+- **Unified AI ↔ AI & AI → Player Diplomacy:**
+  - AI ↔ AI uses the **exact same engine** via `prk_pd_ai_build_and_propose` (greedy knapsack: cores/claims → adjacent border states → solvency-checked Roshen → DMZ → disarmament/ind. rep), protected by symmetric `Finishing Blow Guard`, operational lull checks, `is_historical_focus_on` stricter thresholds, `prk_peace_deals_ai_rule`, race-condition guard when player UI is open, and `prk_pd_sync_hls_crisis` (called by both manual treaties and `prk_peace.1.a`).
 
 ---
 

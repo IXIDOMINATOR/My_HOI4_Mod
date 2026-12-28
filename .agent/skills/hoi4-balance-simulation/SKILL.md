@@ -38,7 +38,7 @@ Never ship a complex interactive, diplomatic, or economic mechanic to in-game te
 4. **Layer 4 — Randomized Adversarial Red-Team Fuzzer (500+ runs):** Randomly pairs real Prykarpattia nations and attempts greedy/malicious exploits (Day-0 land theft, debt bribery, sweetener spam, capital/vassal extortion) — must achieve **0 exploits**.
 5. **Layer 5 — Discrete-Time Monte Carlo Timeline Simulator (200+ runs):** Simulates multi-month trajectories (stalemates, offensives, attrition, existential defense) and asserts healthy statistical pacing bounds (median resolution week, resistance rate, zero deadlocks).
 
-- **Canonical reference:** `tools/audit_peace_deals.py` (735+ total checks across all 5 layers, running in `<0.2s`). Keep `tools/audit_*.py` synced 1-to-1 whenever tuning constants in `mod/common/scripted_effects/`.
+- **Canonical reference:** `tools/audit_peace_deals.py` (746+ total checks across all 5 layers: 46 named scenarios + 500 fuzz + 200 Monte Carlo + static scanner, running in `<0.2s`). Keep `tools/audit_*.py` synced 1-to-1 whenever tuning constants in `mod/common/scripted_effects/`.
 - **Engine gate:** Always finish with `python3 tools/validate_mod.py` (`0` errors) and check `logs/error.log` after launch.
 
 ---
@@ -47,8 +47,11 @@ Never ship a complex interactive, diplomatic, or economic mechanic to in-game te
 - **`scripted_diplomatic_actions` Scope:** `ROOT` is the **initiator (player)** and `THIS` is the **target country** — **NOT `FROM`**. Always check `has_war_with = ROOT` in `visible`/`selectable`, and store `PREV.id` inside `ROOT = { ... }` in `complete_effect`.
 - **Diplomatic Action Localisation Case:** HOI4 resolves diplomatic action button titles using **UPPERCASE** `<ACTION_KEY>_TITLE` and `<ACTION_KEY>_ACTION_DESC` (e.g. `PRK_NEGOTIATE_PEACE_ACTION_TITLE`).
 - **`diplomatic_relation` Target Syntax:** `diplomatic_relation = { country = var:... }` fails to parse (`Malformed token`). Always scope into `var:target = { diplomatic_relation = { country = ROOT relation = non_aggression_pact active = yes } }`.
+- **Trigger vs. Effect `if` Blocks:** `if = { limit = { ... } }` is an **effect** keyword and is invalid inside a `limit = { ... }` trigger block; express conditional triggers with `OR = { AND = { ... } AND = { ... } }`.
 - **Floating-Point Drift Variables:** Do not `round_variable` an equilibrium-drift accumulator (like `prk_war_exhaustion`) on every tick or sub-0.5 weekly changes will stall; format integers in localisation via `[?var|0]` instead.
 - **Chained `var:target.variable` Silent-Zero Pitfall:** Reading `var:prk_pd_target.surrender_progress` or `[?prk_pd_target.prk_war_exhaustion]` directly on the RHS or in localisation silently evaluates to `0` without logging an error in `error.log`. Always scope into `var:prk_pd_target = { set_temp_variable = { t_x = some_var } }` and copy `t_x` onto `ROOT` display variables.
+- **Unclipped `selected_state_context` Map Pickers:** Vanilla `selected_state_view` clips child windows outside `434px` width. Omit `parent_window_token = selected_state_view` and float at `orientation = LOWER_LEFT` (`x = 444`) so the picker is never clipped.
+- **AI vs. Player Shared State Variable Races:** Pause AI weekly builders that write per-state variables (like `prk_pd_state_cost`) while `any_country = { is_ai = no has_country_flag = ... }` has the corresponding player GUI open.
 - **Low-VP Map Occupation:** Many Prykarpattia field/forest states have `0` Victory Points, so vanilla `surrender_progress` underreports territorial losses; always use `max(surrender_progress, occupied_states_ratio * 0.85)` for War Exhaustion and Peace Acceptance.
 
 ---

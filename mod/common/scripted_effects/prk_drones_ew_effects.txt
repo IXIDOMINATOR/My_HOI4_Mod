@@ -1,0 +1,124 @@
+# ==============================================================================
+# PRYKARPATTIA — EW vs RADIO-FPV / FIBER-OPTIC / AI COUNTERPLAY ENGINE
+# ==============================================================================
+
+prk_ew_recalculate_suppression = {
+	set_variable = { prk_ew_suppression_penalty = 0 }
+	set_variable = { prk_ew_attack_pen = 0 }
+	set_variable = { prk_ew_breakthrough_pen = 0 }
+	set_variable = { prk_ew_coord_pen = 0 }
+	set_variable = { prk_enemy_max_ew_tier = 0 }
+
+	# 1. Check Fiber-Optic / AI Swarm / STR Project Swarm immunity
+	set_temp_variable = { t_immune = 0 }
+	if = {
+		limit = {
+			OR = {
+				has_tech = fpv_fiber_optic
+				has_tech = fpv_ai_swarm
+				has_tech = STR_project_swarm_tech
+			}
+		}
+		set_temp_variable = { t_immune = 1 }
+	}
+
+	# 2. Count radio-dependent drone units in our army
+	set_temp_variable = { t_radio_drones = num_battalions_with_type@fpv_drone_battalion }
+	add_to_temp_variable = { t_radio_drones = num_battalions_with_type@heavy_bomber_drone_company }
+
+	# 3. Only evaluate when at war, non-immune, and actually fielding radio drones
+	if = {
+		limit = {
+			has_war = yes
+			check_variable = { var = t_immune value = 0 compare = equals }
+			check_variable = { var = t_radio_drones value = 0 compare = greater_than }
+		}
+
+		# Find highest EW tech tier among current enemies (no var:target.field chains!)
+		every_enemy_country = {
+			set_temp_variable = { t_en_ew = 0 }
+			if = {
+				limit = { has_tech = ew_acoustic_interceptor_4 }
+				set_temp_variable = { t_en_ew = 4 }
+			}
+			else_if = {
+				limit = { has_tech = ew_dome_3 }
+				set_temp_variable = { t_en_ew = 3 }
+			}
+			else_if = {
+				limit = { has_tech = ew_trench_2 }
+				set_temp_variable = { t_en_ew = 2 }
+			}
+			else_if = {
+				limit = { has_tech = ew_jammers_nets_1 }
+				set_temp_variable = { t_en_ew = 1 }
+			}
+
+			if = {
+				limit = { check_variable = { var = t_en_ew value = PREV.prk_enemy_max_ew_tier compare = greater_than } }
+				set_variable = { PREV.prk_enemy_max_ew_tier = t_en_ew }
+			}
+		}
+
+		# Calculate radio resilience from newer radio FPV tech (0..1.0)
+		set_temp_variable = { t_resilience = 0 }
+		if = {
+			limit = { has_tech = fpv_thermal_night }
+			set_temp_variable = { t_resilience = 1.0 }
+		}
+		else_if = {
+			limit = { has_tech = fpv_serial_kamikaze }
+			set_temp_variable = { t_resilience = 0.5 }
+		}
+
+		# Raw EW gap = max(0, enemy_max_ew_tier - resilience)
+		set_temp_variable = { t_gap = prk_enemy_max_ew_tier }
+		subtract_from_temp_variable = { t_gap = t_resilience }
+
+		if = {
+			limit = { check_variable = { var = t_gap value = 0 compare = greater_than } }
+			# Weight by share of radio drones in army (clamped 0.25..1.0)
+			set_temp_variable = { t_total_bats = num_battalions }
+			if = {
+				limit = { check_variable = { var = t_total_bats value = 1 compare = less_than } }
+				set_temp_variable = { t_total_bats = 1 }
+			}
+			set_temp_variable = { t_share = t_radio_drones }
+			divide_temp_variable = { t_share = t_total_bats }
+			clamp_temp_variable = { var = t_share min = 0.25 max = 1.0 }
+
+			# Effective suppression intensity (0..4.0)
+			set_variable = { prk_ew_suppression_penalty = t_gap }
+			multiply_variable = { prk_ew_suppression_penalty = t_share }
+			clamp_variable = { var = prk_ew_suppression_penalty min = 0 max = 4.0 }
+
+			# Translate into smooth combat penalties:
+			# Max at gap=4.0, share=1.0 -> -16% attack, -20% breakthrough, -0.06 coordination
+			set_variable = { prk_ew_attack_pen = prk_ew_suppression_penalty }
+			multiply_variable = { prk_ew_attack_pen = -0.04 }
+
+			set_variable = { prk_ew_breakthrough_pen = prk_ew_suppression_penalty }
+			multiply_variable = { prk_ew_breakthrough_pen = -0.05 }
+
+			set_variable = { prk_ew_coord_pen = prk_ew_suppression_penalty }
+			multiply_variable = { prk_ew_coord_pen = -0.015 }
+		}
+	}
+
+	# Add or remove dynamic modifier cleanly
+	if = {
+		limit = {
+			check_variable = { var = prk_ew_suppression_penalty value = 0 compare = greater_than }
+		}
+		if = {
+			limit = { NOT = { has_dynamic_modifier = { modifier = prk_ew_suppression_modifier } } }
+			add_dynamic_modifier = { modifier = prk_ew_suppression_modifier }
+		}
+	}
+	else = {
+		if = {
+			limit = { has_dynamic_modifier = { modifier = prk_ew_suppression_modifier } }
+			remove_dynamic_modifier = { modifier = prk_ew_suppression_modifier }
+		}
+	}
+}

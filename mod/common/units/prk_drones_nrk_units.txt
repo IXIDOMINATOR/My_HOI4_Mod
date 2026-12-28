@@ -1,0 +1,326 @@
+# ==============================================================================
+# PRYKARPATTIA — DRONES & NRK SUB-UNITS (LINE BATTALIONS & SUPPORT COMPANIES)
+# Calibrated to Prykarpattia micro-scale (regular infantry = 50 manpower)
+# ==============================================================================
+
+sub_units = {
+
+	# --------------------------------------------------------------------------
+	# LINE BATTALION: FPV DRONE STRIKE BATTALION (8 operators, width 1)
+	# --------------------------------------------------------------------------
+	fpv_drone_battalion = {
+		abbreviation = "FPV"
+		sprite = infantry
+		map_icon_category = infantry
+
+		priority = 550
+		ai_priority = 120
+		active = no
+
+		type = {
+			infantry
+			artillery
+		}
+
+		group = infantry
+
+		categories = {
+			category_front_line
+			category_army
+			category_light_infantry
+		}
+
+		combat_width = 1
+
+		max_strength = 18
+		max_organisation = 45
+		default_morale = 0.35
+		manpower = 8
+
+		training_time = 75
+		suppression = 0.5
+		weight = 0.3
+		supply_consumption = 0.08
+
+		need = {
+			fpv_drone_equipment = 40
+		}
+
+		forest = {
+			attack = -0.10
+		}
+		urban = {
+			attack = 0.10
+			defence = 0.15
+		}
+	}
+
+	# --------------------------------------------------------------------------
+	# LINE BATTALION: COMBAT NRK BATTALION (6 operators, width 2)
+	# --------------------------------------------------------------------------
+	combat_nrk = {
+		abbreviation = "NRK"
+		sprite = light_armor
+		map_icon_category = armored
+
+		priority = 700
+		ai_priority = 110
+		active = no
+
+		type = {
+			armor
+		}
+
+		group = armor
+
+		categories = {
+			category_front_line
+			category_all_armor
+			category_army
+		}
+
+		combat_width = 2
+
+		max_strength = 30
+		max_organisation = 50
+		default_morale = 0.30
+		manpower = 6
+
+		training_time = 90
+		suppression = 1.0
+		weight = 0.7
+		supply_consumption = 0.14
+
+		need = {
+			combat_nrk_equipment = 24
+		}
+
+		urban = {
+			attack = 0.10
+			defence = 0.15
+		}
+		fort = {
+			attack = 0.10
+		}
+	}
+
+	# --------------------------------------------------------------------------
+	# SUPPORT COMPANY: HEAVY BOMBER DRONES ("Vampire" / Agro-Drones)
+	# --------------------------------------------------------------------------
+	heavy_bomber_drone_company = {
+		abbreviation = "VMP"
+		sprite = infantry
+		map_icon_category = infantry
+
+		priority = 0
+		ai_priority = 80
+		active = no
+		affects_speed = no
+
+		type = {
+			infantry
+			support
+		}
+
+		group = support
+
+		categories = {
+			category_support_battalions
+			category_divisional_support_battalions
+			category_army
+		}
+
+		regimental = no
+		combat_width = 0
+
+		max_strength = 2
+		max_organisation = 10
+		default_morale = 0.25
+		manpower = 10
+		training_time = 90
+		weight = 0.1
+		supply_consumption = 0.09
+		can_be_parachuted = no
+
+		defense = -0.35
+		breakthrough = -0.25
+		soft_attack = -0.25
+		hard_attack = -0.35
+
+		fort = {
+			attack = 0.15
+			defence = 0.10
+		}
+		urban = {
+			attack = 0.10
+			defence = 0.10
+		}
+
+		essential = {
+			heavy_bomber_drone_equipment
+		}
+
+		need = {
+			heavy_bomber_drone_equipment = 12
+		}
+	}
+
+	# --------------------------------------------------------------------------
+	# SUPPORT COMPANY: TACTICAL FIXED-WING RECON UAV ("Leleka" / "Shark")
+	# --------------------------------------------------------------------------
+	uav_recon_company = {
+		abbreviation = "UAV"
+		sprite = infantry
+		map_icon_category = infantry
+
+		priority = 0
+		ai_priority = 90
+		active = no
+		affects_speed = no
+
+		type = {
+			infantry
+			support
+		}
+
+		group = support
+
+		categories = {
+			category_support_battalions
+			category_divisional_support_battalions
+			category_army
+			category_recon
+		}
+
+		regimental = no
+		combat_width = 0
+
+		max_strength = 2
+		max_organisation = 15
+		default_morale = 0.30
+		manpower = 8
+		training_time = 90
+		weight = 0.1
+		supply_consumption = 0.04
+		recon = 2
+		initiative = 0.08
+		can_be_parachuted = yes
+
+		battalion_mult = {
+			category = category_artillery
+			soft_attack = 0.08
+		}
+
+		essential = {
+			uav_recon_equipment
+		}
+
+		need = {
+			uav_recon_equipment = 10
+		}
+	}
+
+	# --------------------------------------------------------------------------
+	# SUPPORT COMPANY: EVACUATION & LOGISTICS NRK
+	# --------------------------------------------------------------------------
+	nrk_logistics_company = {
+		abbreviation = "UNR"
+		sprite = motorized
+		map_icon_category = infantry
+
+		priority = 0
+		ai_priority = 75
+		active = no
+		affects_speed = no
+
+		type = {
+			motorized
+			support
+		}
+
+		group = support
+
+		categories = {
+			category_support_battalions
+			category_divisional_support_battalions
+			category_army
+		}
+
+		regimental = no
+		combat_width = 0
+
+		max_strength = 2
+		max_organisation = 15
+		default_morale = 0.30
+		manpower = 6
+		training_time = 90
+		weight = 0.1
+		supply_consumption = 0.03
+		casualty_trickleback = 0.15
+		experience_loss_factor = -0.05
+		supply_consumption_factor = -0.10
+		can_be_parachuted = no
+
+		essential = {
+			nrk_logistics_equipment
+		}
+
+		need = {
+			nrk_logistics_equipment = 14
+		}
+	}
+
+	# --------------------------------------------------------------------------
+	# SUPPORT COMPANY: EW & ANTI-DRONE PROTECTION
+	# --------------------------------------------------------------------------
+	ew_antidrone_company = {
+		abbreviation = "EW"
+		sprite = infantry
+		map_icon_category = infantry
+
+		priority = 0
+		ai_priority = 95
+		active = no
+		affects_speed = no
+
+		type = {
+			anti_air
+			infantry
+			support
+		}
+
+		group = support
+
+		categories = {
+			category_support_battalions
+			category_divisional_support_battalions
+			category_army
+			category_anti_air
+		}
+
+		regimental = no
+		combat_width = 0
+
+		max_strength = 2
+		max_organisation = 15
+		default_morale = 0.25
+		manpower = 10
+		training_time = 90
+		weight = 0.1
+		supply_consumption = 0.06
+		can_be_parachuted = no
+
+		battalion_mult = {
+			category = category_front_line
+			defense = 0.05
+		}
+
+		essential = {
+			ew_antidrone_equipment
+		}
+
+		need = {
+			ew_antidrone_equipment = 12
+		}
+	}
+}

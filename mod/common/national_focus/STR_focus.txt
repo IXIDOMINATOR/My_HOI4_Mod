@@ -875,7 +875,19 @@ focus_tree = {
 		ai_will_do = {
 			factor = 1
 		}
-		completion_reward = { }
+		completion_reward = {
+			set_technology = {
+				STR_project_swarm_tech = 1
+				popup = no
+			}
+			add_tech_bonus = {
+				name = STR_project_swarm_bonus
+				bonus = 1.0
+				uses = 2
+				category = prk_fpv_tech
+			}
+			custom_effect_tooltip = STR_project_swarm_tt
+		}
 	}
 	focus = {
 		id = str_focus_tree_focus_47
@@ -890,7 +902,19 @@ focus_tree = {
 		ai_will_do = {
 			factor = 1
 		}
-		completion_reward = { }
+		completion_reward = {
+			set_technology = {
+				STR_army_of_nrk_tech = 1
+				popup = no
+			}
+			add_tech_bonus = {
+				name = STR_army_of_nrk_bonus
+				bonus = 1.0
+				uses = 2
+				category = prk_nrk_tech
+			}
+			custom_effect_tooltip = STR_army_of_nrk_tt
+		}
 	}
 	focus = {
 		id = str_focus_tree_focus_48

@@ -1,0 +1,16 @@
+# ==============================================================================
+# PRYKARPATTIA — EW SUPPRESSION DYNAMIC MODIFIER (VARIANT B COUNTERPLAY)
+# Applies when fielding radio-dependent FPV/Bomber drones against superior enemy EW.
+# Completely bypassed once Fiber-Optic FPV, AI Swarm, or STR Project Swarm is unlocked.
+# ==============================================================================
+
+prk_ew_suppression_modifier = {
+	enable = {
+		check_variable = { var = prk_ew_suppression_penalty value = 0 compare = greater_than }
+	}
+	icon = GFX_idea_generic_air_research
+
+	army_attack_factor = prk_ew_attack_pen
+	breakthrough_factor = prk_ew_breakthrough_pen
+	coordination_bonus = prk_ew_coord_pen
+}

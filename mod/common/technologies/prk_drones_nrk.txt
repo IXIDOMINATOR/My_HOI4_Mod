@@ -1,0 +1,814 @@
+# ==============================================================================
+# PRYKARPATTIA — REALISTIC DRONES, FIXED-WING UAVs, NRK (UGV) & EW TECH TREE
+# Timeline: 2028 - 2035 (5 vertical branches + 2 hidden STR specialty techs)
+# ==============================================================================
+
+technologies = {
+
+	# ==========================================================================
+	# BRANCH 1: FPV DRONES (LINE BATTALION — fpv_drone_battalion)
+	# ==========================================================================
+	fpv_civilian_retrofits = {
+		enable_subunits = {
+			fpv_drone_battalion
+		}
+		enable_equipments = {
+			fpv_drone_equipment_1
+		}
+
+		path = {
+			leads_to_tech = fpv_serial_kamikaze
+			research_cost_coeff = 1
+		}
+
+		research_cost = 1.2
+		start_year = 2028
+		folder = {
+			name = drones_nrk_folder
+			position = { x = 0 y = 0 }
+		}
+
+		categories = {
+			prk_drones_tech
+			prk_fpv_tech
+			electronics
+		}
+
+		ai_will_do = {
+			factor = 1.6
+			modifier = {
+				factor = 2.0
+				has_war = yes
+			}
+			modifier = {
+				factor = 2.0
+				tag = STR
+			}
+			modifier = {
+				factor = 0.4
+				check_variable = { roshen_chocolates < 0 }
+			}
+		}
+	}
+
+	fpv_serial_kamikaze = {
+		enable_equipments = {
+			fpv_drone_equipment_2
+		}
+
+		path = {
+			leads_to_tech = fpv_thermal_night
+			research_cost_coeff = 1
+		}
+
+		research_cost = 1.4
+		start_year = 2029
+		folder = {
+			name = drones_nrk_folder
+			position = { x = 0 y = 2 }
+		}
+
+		categories = {
+			prk_drones_tech
+			prk_fpv_tech
+		}
+
+		ai_will_do = {
+			factor = 1.5
+			modifier = {
+				factor = 2.0
+				has_war = yes
+			}
+			modifier = {
+				factor = 1.8
+				tag = STR
+			}
+			modifier = {
+				factor = 0.5
+				check_variable = { roshen_chocolates < 0 }
+			}
+		}
+	}
+
+	fpv_thermal_night = {
+		enable_equipments = {
+			fpv_drone_equipment_3
+		}
+
+		land_night_attack = 0.08
+
+		path = {
+			leads_to_tech = fpv_fiber_optic
+			research_cost_coeff = 1
+		}
+
+		research_cost = 1.6
+		start_year = 2031
+		folder = {
+			name = drones_nrk_folder
+			position = { x = 0 y = 4 }
+		}
+
+		categories = {
+			prk_drones_tech
+			prk_fpv_tech
+			night_vision
+		}
+
+		ai_will_do = {
+			factor = 1.4
+			modifier = {
+				factor = 1.8
+				has_war = yes
+			}
+			modifier = {
+				factor = 2.0
+				tag = STR
+			}
+		}
+	}
+
+	fpv_fiber_optic = {
+		enable_equipments = {
+			fpv_drone_equipment_4
+		}
+
+		# Bypasses enemy EW suppression in prk_ew_recalculate_suppression
+		fpv_drone_battalion = {
+			breakthrough = 0.10
+		}
+
+		path = {
+			leads_to_tech = fpv_ai_swarm
+			research_cost_coeff = 1
+		}
+
+		research_cost = 1.8
+		start_year = 2032
+		folder = {
+			name = drones_nrk_folder
+			position = { x = 0 y = 6 }
+		}
+
+		categories = {
+			prk_drones_tech
+			prk_fpv_tech
+			electronics
+		}
+
+		ai_will_do = {
+			factor = 1.6
+			modifier = {
+				factor = 2.5
+				has_war = yes
+			}
+			modifier = {
+				factor = 2.2
+				tag = STR
+			}
+		}
+	}
+
+	fpv_ai_swarm = {
+		enable_equipments = {
+			fpv_drone_equipment_5
+		}
+
+		fpv_drone_battalion = {
+			soft_attack = 0.10
+			breakthrough = 0.15
+		}
+
+		research_cost = 2.2
+		start_year = 2034
+		folder = {
+			name = drones_nrk_folder
+			position = { x = 0 y = 10 }
+		}
+
+		categories = {
+			prk_drones_tech
+			prk_fpv_tech
+			computing_tech
+		}
+
+		ai_will_do = {
+			factor = 1.4
+			modifier = {
+				factor = 3.0
+				tag = STR
+			}
+		}
+	}
+
+	# ==========================================================================
+	# BRANCH 2: HEAVY BOMBER DRONES ("Vampire" / Agro-Drones — Support Company)
+	# ==========================================================================
+	heavy_bomber_agro_1 = {
+		enable_subunits = {
+			heavy_bomber_drone_company
+		}
+		enable_equipments = {
+			heavy_bomber_drone_equipment_1
+		}
+
+		path = {
+			leads_to_tech = heavy_bomber_vampire_2
+			research_cost_coeff = 1
+		}
+
+		research_cost = 1.3
+		start_year = 2028
+		folder = {
+			name = drones_nrk_folder
+			position = { x = 0 y = 0 }
+		}
+
+		categories = {
+			prk_drones_tech
+			prk_bomber_drone_tech
+			support_tech
+		}
+
+		ai_will_do = {
+			factor = 1.3
+			modifier = {
+				factor = 1.8
+				has_war = yes
+			}
+			modifier = {
+				factor = 0.4
+				check_variable = { roshen_chocolates < 0 }
+			}
+		}
+	}
+
+	heavy_bomber_vampire_2 = {
+		enable_equipments = {
+			heavy_bomber_drone_equipment_2
+		}
+
+		land_night_attack = 0.06
+		heavy_bomber_drone_company = {
+			soft_attack = 0.10
+		}
+
+		path = {
+			leads_to_tech = heavy_bomber_relay_3
+			research_cost_coeff = 1
+		}
+
+		research_cost = 1.6
+		start_year = 2030
+		folder = {
+			name = drones_nrk_folder
+			position = { x = 0 y = 3 }
+		}
+
+		categories = {
+			prk_drones_tech
+			prk_bomber_drone_tech
+			night_vision
+		}
+
+		ai_will_do = {
+			factor = 1.3
+			modifier = {
+				factor = 1.8
+				has_war = yes
+			}
+		}
+	}
+
+	heavy_bomber_relay_3 = {
+		enable_equipments = {
+			heavy_bomber_drone_equipment_3
+		}
+
+		coordination_bonus = 0.05
+		heavy_bomber_drone_company = {
+			defense = 0.15
+		}
+
+		research_cost = 1.9
+		start_year = 2032
+		folder = {
+			name = drones_nrk_folder
+			position = { x = 0 y = 6 }
+		}
+
+		categories = {
+			prk_drones_tech
+			prk_bomber_drone_tech
+			electronics
+		}
+
+		ai_will_do = {
+			factor = 1.2
+			modifier = {
+				factor = 1.5
+				has_war = yes
+			}
+		}
+	}
+
+	# ==========================================================================
+	# BRANCH 3: FIXED-WING UAVs (HYBRID: Recon Support + Loitering CAS + Deep Strike Missile)
+	# ==========================================================================
+	uav_tactical_wing_1 = {
+		enable_subunits = {
+			uav_recon_company
+		}
+		enable_equipments = {
+			uav_recon_equipment_1
+		}
+
+		path = {
+			leads_to_tech = uav_artillery_spotter_2
+			research_cost_coeff = 1
+		}
+
+		research_cost = 1.2
+		start_year = 2028
+		folder = {
+			name = drones_nrk_folder
+			position = { x = 0 y = 0 }
+		}
+
+		categories = {
+			prk_drones_tech
+			prk_uav_tech
+			recon_tech
+		}
+
+		ai_will_do = {
+			factor = 1.5
+			modifier = {
+				factor = 1.8
+				has_war = yes
+			}
+		}
+	}
+
+	uav_artillery_spotter_2 = {
+		enable_equipments = {
+			uav_recon_equipment_2
+		}
+
+		uav_recon_company = {
+			recon = 1
+			initiative = 0.05
+		}
+		category_artillery = {
+			soft_attack = 0.05
+		}
+
+		path = {
+			leads_to_tech = uav_loitering_munitions_3
+			research_cost_coeff = 1
+		}
+
+		research_cost = 1.5
+		start_year = 2030
+		folder = {
+			name = drones_nrk_folder
+			position = { x = 0 y = 3 }
+		}
+
+		categories = {
+			prk_drones_tech
+			prk_uav_tech
+			artillery
+		}
+
+		ai_will_do = {
+			factor = 1.4
+			modifier = {
+				factor = 1.8
+				has_war = yes
+			}
+		}
+	}
+
+	uav_loitering_munitions_3 = {
+		enable_equipments = {
+			prk_loitering_uav_equipment_1
+		}
+
+		path = {
+			leads_to_tech = uav_deep_strike_4
+			research_cost_coeff = 1
+		}
+
+		research_cost = 1.8
+		start_year = 2032
+		folder = {
+			name = drones_nrk_folder
+			position = { x = 0 y = 6 }
+		}
+
+		categories = {
+			prk_drones_tech
+			prk_uav_tech
+			cas_bomber
+		}
+
+		ai_will_do = {
+			factor = 1.3
+			modifier = {
+				factor = 2.0
+				num_of_military_factories > 3
+			}
+		}
+	}
+
+	uav_deep_strike_4 = {
+		enable_equipments = {
+			prk_deep_strike_uav_equipment_1
+		}
+		enable_building = {
+			building = rocket_site
+			level = 1
+		}
+
+		research_cost = 2.1
+		start_year = 2034
+		folder = {
+			name = drones_nrk_folder
+			position = { x = 0 y = 10 }
+		}
+
+		categories = {
+			prk_drones_tech
+			prk_uav_tech
+			rocketry
+		}
+
+		ai_will_do = {
+			factor = 1.1
+			modifier = {
+				factor = 2.0
+				num_of_military_factories > 5
+			}
+		}
+	}
+
+	# ==========================================================================
+	# BRANCH 4: UGVs / NRKs (Logistics Support + Combat NRK Line Battalion)
+	# ==========================================================================
+	nrk_evac_cart_1 = {
+		enable_subunits = {
+			nrk_logistics_company
+		}
+		enable_equipments = {
+			nrk_logistics_equipment_1
+		}
+
+		path = {
+			leads_to_tech = nrk_logistics_2
+			research_cost_coeff = 1
+		}
+
+		research_cost = 1.2
+		start_year = 2028
+		folder = {
+			name = drones_nrk_folder
+			position = { x = 0 y = 0 }
+		}
+
+		categories = {
+			prk_drones_tech
+			prk_nrk_tech
+			logistics_tech
+		}
+
+		ai_will_do = {
+			factor = 1.2
+			modifier = {
+				factor = 2.0
+				tag = STR
+			}
+			modifier = {
+				factor = 0.5
+				check_variable = { roshen_chocolates < 0 }
+			}
+		}
+	}
+
+	nrk_logistics_2 = {
+		enable_equipments = {
+			nrk_logistics_equipment_2
+		}
+
+		nrk_logistics_company = {
+			casualty_trickleback = 0.05
+			supply_consumption_factor = -0.05
+		}
+
+		path = {
+			leads_to_tech = nrk_wheeled_combat_1
+			research_cost_coeff = 1
+		}
+
+		research_cost = 1.5
+		start_year = 2030
+		folder = {
+			name = drones_nrk_folder
+			position = { x = 0 y = 3 }
+		}
+
+		categories = {
+			prk_drones_tech
+			prk_nrk_tech
+			logistics_tech
+		}
+
+		ai_will_do = {
+			factor = 1.3
+			modifier = {
+				factor = 2.2
+				tag = STR
+			}
+		}
+	}
+
+	nrk_wheeled_combat_1 = {
+		enable_subunits = {
+			combat_nrk
+		}
+		enable_equipments = {
+			combat_nrk_equipment_1
+		}
+
+		path = {
+			leads_to_tech = nrk_tracked_assault_2
+			research_cost_coeff = 1
+		}
+
+		research_cost = 1.8
+		start_year = 2031
+		folder = {
+			name = drones_nrk_folder
+			position = { x = 0 y = 5 }
+		}
+
+		categories = {
+			prk_drones_tech
+			prk_nrk_tech
+			armor
+		}
+
+		ai_will_do = {
+			factor = 1.4
+			modifier = {
+				factor = 2.5
+				tag = STR
+			}
+			modifier = {
+				factor = 0.4
+				check_variable = { roshen_chocolates < 0 }
+			}
+		}
+	}
+
+	nrk_tracked_assault_2 = {
+		enable_equipments = {
+			combat_nrk_equipment_2
+		}
+
+		combat_nrk = {
+			max_organisation = 5
+			breakthrough = 0.10
+		}
+
+		path = {
+			leads_to_tech = nrk_autonomous_company_3
+			research_cost_coeff = 1
+		}
+
+		research_cost = 2.0
+		start_year = 2033
+		folder = {
+			name = drones_nrk_folder
+			position = { x = 0 y = 8 }
+		}
+
+		categories = {
+			prk_drones_tech
+			prk_nrk_tech
+			armor
+		}
+
+		ai_will_do = {
+			factor = 1.3
+			modifier = {
+				factor = 2.8
+				tag = STR
+			}
+		}
+	}
+
+	nrk_autonomous_company_3 = {
+		enable_equipments = {
+			combat_nrk_equipment_3
+		}
+
+		combat_nrk = {
+			max_organisation = 8
+			soft_attack = 0.10
+			hard_attack = 0.10
+		}
+
+		research_cost = 2.3
+		start_year = 2035
+		folder = {
+			name = drones_nrk_folder
+			position = { x = 0 y = 12 }
+		}
+
+		categories = {
+			prk_drones_tech
+			prk_nrk_tech
+			computing_tech
+		}
+
+		ai_will_do = {
+			factor = 1.2
+			modifier = {
+				factor = 3.0
+				tag = STR
+			}
+		}
+	}
+
+	# ==========================================================================
+	# BRANCH 5: EW & ANTI-DRONE PROTECTION (Support Company + Variant B Counterplay)
+	# ==========================================================================
+	ew_jammers_nets_1 = {
+		enable_subunits = {
+			ew_antidrone_company
+		}
+		enable_equipments = {
+			ew_antidrone_equipment_1
+		}
+
+		path = {
+			leads_to_tech = ew_trench_2
+			research_cost_coeff = 1
+		}
+
+		research_cost = 1.2
+		start_year = 2028
+		folder = {
+			name = drones_nrk_folder
+			position = { x = 0 y = 0 }
+		}
+
+		categories = {
+			prk_drones_tech
+			prk_ew_tech
+			electronics
+		}
+
+		ai_will_do = {
+			factor = 1.7
+			modifier = {
+				factor = 2.2
+				has_war = yes
+			}
+		}
+	}
+
+	ew_trench_2 = {
+		enable_equipments = {
+			ew_antidrone_equipment_2
+		}
+
+		ew_antidrone_company = {
+			defense = 0.10
+		}
+
+		path = {
+			leads_to_tech = ew_dome_3
+			research_cost_coeff = 1
+		}
+
+		research_cost = 1.5
+		start_year = 2030
+		folder = {
+			name = drones_nrk_folder
+			position = { x = 0 y = 3 }
+		}
+
+		categories = {
+			prk_drones_tech
+			prk_ew_tech
+			electronics
+		}
+
+		ai_will_do = {
+			factor = 1.6
+			modifier = {
+				factor = 2.2
+				has_war = yes
+			}
+		}
+	}
+
+	ew_dome_3 = {
+		enable_equipments = {
+			ew_antidrone_equipment_3
+		}
+
+		ew_antidrone_company = {
+			defense = 0.15
+		}
+
+		path = {
+			leads_to_tech = ew_acoustic_interceptor_4
+			research_cost_coeff = 1
+		}
+
+		research_cost = 1.8
+		start_year = 2032
+		folder = {
+			name = drones_nrk_folder
+			position = { x = 0 y = 6 }
+		}
+
+		categories = {
+			prk_drones_tech
+			prk_ew_tech
+			electronics
+		}
+
+		ai_will_do = {
+			factor = 1.5
+			modifier = {
+				factor = 2.0
+				has_war = yes
+			}
+		}
+	}
+
+	ew_acoustic_interceptor_4 = {
+		enable_equipments = {
+			ew_antidrone_equipment_4
+		}
+
+		ew_antidrone_company = {
+			defense = 0.15
+			air_attack = 0.20
+		}
+
+		research_cost = 2.1
+		start_year = 2034
+		folder = {
+			name = drones_nrk_folder
+			position = { x = 0 y = 10 }
+		}
+
+		categories = {
+			prk_drones_tech
+			prk_ew_tech
+			radar_tech
+		}
+
+		ai_will_do = {
+			factor = 1.4
+			modifier = {
+				factor = 2.0
+				has_war = yes
+			}
+		}
+	}
+
+	# ==========================================================================
+	# HIDDEN SPECIALTY TECHS — STRUPKIV (STR) FOCUS HOOKS
+	# ==========================================================================
+	STR_project_swarm_tech = {
+		allow = {
+			always = no
+		}
+
+		fpv_drone_battalion = {
+			soft_attack = 0.15
+			hard_attack = 0.15
+			breakthrough = 0.20
+			max_organisation = 8
+		}
+	}
+
+	STR_army_of_nrk_tech = {
+		allow = {
+			always = no
+		}
+
+		combat_nrk = {
+			max_organisation = 10
+			defense = 0.15
+			breakthrough = 0.15
+			armor_value = 0.15
+		}
+	}
+}

@@ -1511,6 +1511,141 @@ guiTypes = {
 		}
 
 		containerWindowType = {
+			name = "drones_nrk_folder"
+			position = { x=0 y=47 }
+			size = { width = 100%% height = 100%% }
+			margin = { top = 13 left = 13 bottom = 24 right = 25}
+			drag_scroll = { left middle }
+			verticalScrollbar = "right_vertical_slider"
+			horizontalScrollbar = "bottom_horizontal_slider"
+			scroll_wheel_factor = 40
+
+			background = {
+				name = "Background"
+				quadTextureSprite ="GFX_tiled_window_2b_border"
+			}
+
+			containerWindowType = {
+				name = "size_filler"
+				position = { x=0 y=0 }
+				size = {
+					width = 1340 height = 1020
+					min = { width = 100%% height = 100%% }
+				}
+
+				iconType = {
+					name ="drones_nrk_techtree_bg"
+					spriteType = "GFX_engineering_techtree_bg"
+					position = { x=0 y=0 }
+					alwaystransparent = yes
+				}
+			}
+
+			containerWindowType = {
+				name = "drones_nrk_headers"
+				position = { x=0 y=15 }
+				size = { width = 1340 height = 60 }
+
+				instantTextBoxType = {
+					name = "branch_fpv_title"
+					position = { x = 90 y = 10 }
+					font = "hoi_24header"
+					text = "PRK_TECH_BRANCH_FPV"
+					maxWidth = 220
+					maxHeight = 32
+					format = center
+				}
+				instantTextBoxType = {
+					name = "branch_bomber_title"
+					position = { x = 325 y = 10 }
+					font = "hoi_24header"
+					text = "PRK_TECH_BRANCH_BOMBER"
+					maxWidth = 220
+					maxHeight = 32
+					format = center
+				}
+				instantTextBoxType = {
+					name = "branch_uav_title"
+					position = { x = 560 y = 10 }
+					font = "hoi_24header"
+					text = "PRK_TECH_BRANCH_UAV"
+					maxWidth = 220
+					maxHeight = 32
+					format = center
+				}
+				instantTextBoxType = {
+					name = "branch_nrk_title"
+					position = { x = 795 y = 10 }
+					font = "hoi_24header"
+					text = "PRK_TECH_BRANCH_NRK"
+					maxWidth = 220
+					maxHeight = 32
+					format = center
+				}
+				instantTextBoxType = {
+					name = "branch_ew_title"
+					position = { x = 1030 y = 10 }
+					font = "hoi_24header"
+					text = "PRK_TECH_BRANCH_EW"
+					maxWidth = 220
+					maxHeight = 32
+					format = center
+				}
+			}
+
+			containerWindowType = {
+				name = "drones_nrk_years"
+				position = { x=16 y=0 }
+				size = { width = 90 height = 1000 }
+
+				instantTextBoxType = { name = "dn_y2028" position = { x = 0 y = 155 } font = "hoi_30header" text = "2028" maxWidth = 80 maxHeight = 32 format = left }
+				instantTextBoxType = { name = "dn_y2029" position = { x = 0 y = 275 } font = "hoi_30header" text = "2029" maxWidth = 80 maxHeight = 32 format = left }
+				instantTextBoxType = { name = "dn_y2030" position = { x = 0 y = 335 } font = "hoi_30header" text = "2030" maxWidth = 80 maxHeight = 32 format = left }
+				instantTextBoxType = { name = "dn_y2031" position = { x = 0 y = 395 } font = "hoi_30header" text = "2031" maxWidth = 80 maxHeight = 32 format = left }
+				instantTextBoxType = { name = "dn_y2032" position = { x = 0 y = 515 } font = "hoi_30header" text = "2032" maxWidth = 80 maxHeight = 32 format = left }
+				instantTextBoxType = { name = "dn_y2033" position = { x = 0 y = 635 } font = "hoi_30header" text = "2033" maxWidth = 80 maxHeight = 32 format = left }
+				instantTextBoxType = { name = "dn_y2034" position = { x = 0 y = 755 } font = "hoi_30header" text = "2034" maxWidth = 80 maxHeight = 32 format = left }
+				instantTextBoxType = { name = "dn_y2035" position = { x = 0 y = 875 } font = "hoi_30header" text = "2035" maxWidth = 80 maxHeight = 32 format = left }
+			}
+
+			gridboxtype = {
+				name = "fpv_civilian_retrofits_tree"
+				position = { x = 165 y = 140 }
+				size = { width = 220 height = 820 }
+				slotsize = { width = 60 height = 60 }
+				format = "UP"
+			}
+			gridboxtype = {
+				name = "heavy_bomber_agro_1_tree"
+				position = { x = 400 y = 140 }
+				size = { width = 220 height = 820 }
+				slotsize = { width = 60 height = 60 }
+				format = "UP"
+			}
+			gridboxtype = {
+				name = "uav_tactical_wing_1_tree"
+				position = { x = 635 y = 140 }
+				size = { width = 220 height = 820 }
+				slotsize = { width = 60 height = 60 }
+				format = "UP"
+			}
+			gridboxtype = {
+				name = "nrk_evac_cart_1_tree"
+				position = { x = 870 y = 140 }
+				size = { width = 220 height = 820 }
+				slotsize = { width = 60 height = 60 }
+				format = "UP"
+			}
+			gridboxtype = {
+				name = "ew_jammers_nets_1_tree"
+				position = { x = 1105 y = 140 }
+				size = { width = 220 height = 820 }
+				slotsize = { width = 60 height = 60 }
+				format = "UP"
+			}
+		}
+
+		containerWindowType = {
 			name = "naval_folder"
 			position = { x=0 y=47 }
 			size = { width = 100%% height = 100%% }
@@ -3815,6 +3950,14 @@ guiTypes = {
 			}
 
 			buttonType = {
+				name = "drones_nrk_folder_tab"
+				position = { x = 378 y = 0 }
+				quadTextureSprite = "GFX_drones_nrk_folder_tab"
+				frame = 1
+				clicksound = ui_research_tab_engineering
+			}
+
+			buttonType = {
 				name = "naval_folder_tab"
 				position = { x = 378 y = 0 }
 				quadTextureSprite = "GFX_naval_folder_tab"
@@ -4454,6 +4597,114 @@ guiTypes = {
 			font = "hoi_16mbs"
 			borderSize = {x = 4 y = 4}
 			text = "lol boat"
+			maxWidth = 80
+			maxHeight = 20
+			format = center
+		}
+
+		iconType = {
+			name = "can_assign_design_team_icon"
+			position = { x=0 y=42 }
+			spriteType = "GFX_design_team_icon"
+		}
+	}
+
+	containerWindowType = {
+		name = "techtree_drones_nrk_folder_item"
+		position = { x=-56 y=-7 }
+		size = { width = 183 height = 84 }
+		clipping = no
+
+		background = {
+			name = "Background"
+			quadTextureSprite ="GFX_technology_unavailable_item_bg"
+		}
+
+		gridboxtype = {
+			name = "special_project_specialization_list"
+		}
+
+		iconType = {
+			name = "Icon"
+			position = { x=90 y=50 }
+			spriteType = "GFX_technology_medium"
+			centerposition = yes
+			alwaystransparent = yes
+		}
+
+		instantTextBoxType = {
+			name = "Name"
+			position = { x = 3 y = -3 }
+			textureFile = ""
+			font = "hoi_20bs"
+			borderSize = {x = 4 y = 4}
+			text = "Drone Tech"
+			maxWidth = 166
+			maxHeight = 20
+			fixedsize = yes
+			format = left
+		}
+
+		iconType = {
+			name = "bonus_icon"
+			position = { x=111 y=-22 }
+			spriteType = "GFX_tech_bonus"
+		}
+
+		instantTextBoxType = {
+			name = "bonus"
+			position = { x = 111 y = -21 }
+			textureFile = ""
+			font = "hoi_16mbs"
+			borderSize = {x = 4 y = 4}
+			text = "bonus"
+			maxWidth = 80
+			maxHeight = 20
+			format = center
+		}
+
+		iconType = {
+			name = "can_assign_design_team_icon"
+			position = { x=5 y=55 }
+			spriteType = "GFX_design_team_icon"
+		}
+	}
+
+	containerWindowType = {
+		name = "techtree_drones_nrk_folder_small_item"
+		position = { x=0 y=0 }
+		size = { width = 72 height = 72 }
+		clipping = no
+
+		background = {
+			name = "bg"
+			quadTextureSprite ="GFX_technology_unavailable_item_bg"
+		}
+
+		gridboxtype = {
+			name = "special_project_specialization_list"
+		}
+
+		iconType = {
+			name = "Icon"
+			position = { x=3 y=3 }
+			spriteType = "GFX_technology_medium"
+			alwaystransparent = yes
+		}
+
+		iconType = {
+			name = "bonus_icon"
+			position = { x=-1 y=-22 }
+			spriteType = "GFX_tech_bonus"
+		}
+
+		instantTextBoxType = {
+			name = "bonus"
+			position = { x = -1 y = -22 }
+			textureFile = ""
+			font = "hoi_16mbs"
+			borderSize = {x = 4 y = 4}
+			text = "bonus"
 			maxWidth = 80
 			maxHeight = 20
 			format = center

@@ -1,0 +1,21 @@
+# ==============================================================================
+# PRYKARPATTIA — EW vs DRONE COUNTERPLAY ON_ACTIONS
+# ==============================================================================
+
+on_actions = {
+	on_weekly = {
+		effect = {
+			prk_ew_recalculate_suppression = yes
+		}
+	}
+	on_war = {
+		effect = {
+			prk_ew_recalculate_suppression = yes
+		}
+	}
+	on_peace = {
+		effect = {
+			prk_ew_recalculate_suppression = yes
+		}
+	}
+}

@@ -1,0 +1,381 @@
+# ==============================================================================
+# PRYKARPATTIA — DRONES, HEAVY BOMBERS, RECON UAV & EW EQUIPMENT
+# ==============================================================================
+
+equipments = {
+
+	# --------------------------------------------------------------------------
+	# 1. FPV DRONES (Civilian Retrofits -> Serial -> Thermal -> Fiber-Optic -> AI)
+	# --------------------------------------------------------------------------
+	fpv_drone_equipment = {
+		year = 2028
+		is_archetype = yes
+		picture = archetype_support_equipment
+		is_buildable = no
+		type = {
+			infantry
+			artillery
+		}
+		group_by = archetype
+		interface_category = interface_category_land
+
+		reliability = 0.72
+		maximum_speed = 4.5
+
+		defense = 6
+		breakthrough = 10
+		hardness = 0
+		armor_value = 0
+
+		soft_attack = 12
+		hard_attack = 8
+		ap_attack = 32
+		air_attack = 0
+
+		lend_lease_cost = 1
+		build_cost_ic = 1.8
+		resources = {
+			steel = 1
+		}
+	}
+
+	fpv_drone_equipment_1 = {
+		year = 2028
+		archetype = fpv_drone_equipment
+		priority = 20
+		visual_level = 0
+	}
+
+	fpv_drone_equipment_2 = {
+		year = 2029
+		archetype = fpv_drone_equipment
+		parent = fpv_drone_equipment_1
+		priority = 20
+		visual_level = 1
+
+		reliability = 0.78
+		defense = 9
+		breakthrough = 16
+		soft_attack = 18
+		hard_attack = 14
+		ap_attack = 55
+
+		build_cost_ic = 2.0
+		resources = {
+			steel = 1
+			aluminium = 1
+		}
+	}
+
+	fpv_drone_equipment_3 = {
+		year = 2031
+		archetype = fpv_drone_equipment
+		parent = fpv_drone_equipment_2
+		priority = 20
+		visual_level = 2
+
+		reliability = 0.80
+		defense = 12
+		breakthrough = 22
+		soft_attack = 23
+		hard_attack = 18
+		ap_attack = 70
+
+		build_cost_ic = 2.6
+		resources = {
+			steel = 1
+			aluminium = 1
+		}
+	}
+
+	fpv_drone_equipment_4 = {
+		year = 2032
+		archetype = fpv_drone_equipment
+		parent = fpv_drone_equipment_3
+		priority = 20
+		visual_level = 3
+
+		reliability = 0.85
+		defense = 14
+		breakthrough = 28
+		soft_attack = 28
+		hard_attack = 23
+		ap_attack = 85
+
+		build_cost_ic = 3.2
+		resources = {
+			aluminium = 1
+			rubber = 1
+		}
+	}
+
+	fpv_drone_equipment_5 = {
+		year = 2034
+		archetype = fpv_drone_equipment
+		parent = fpv_drone_equipment_4
+		priority = 20
+		visual_level = 4
+
+		reliability = 0.88
+		defense = 18
+		breakthrough = 36
+		soft_attack = 35
+		hard_attack = 29
+		ap_attack = 105
+
+		build_cost_ic = 4.0
+		resources = {
+			aluminium = 2
+			tungsten = 1
+		}
+	}
+
+	# --------------------------------------------------------------------------
+	# 2. HEAVY BOMBER DRONES ("Vampire" / Retrofitted Agro-Drones)
+	# --------------------------------------------------------------------------
+	heavy_bomber_drone_equipment = {
+		year = 2028
+		is_archetype = yes
+		picture = archetype_support_equipment
+		is_buildable = no
+		type = {
+			support
+			infantry
+		}
+		group_by = archetype
+		interface_category = interface_category_land
+
+		reliability = 0.75
+		maximum_speed = 4.5
+
+		defense = 10
+		breakthrough = 8
+		hardness = 0
+		armor_value = 0
+
+		soft_attack = 14
+		hard_attack = 6
+		ap_attack = 20
+		air_attack = 0
+
+		lend_lease_cost = 2
+		build_cost_ic = 4.5
+		resources = {
+			aluminium = 1
+		}
+	}
+
+	heavy_bomber_drone_equipment_1 = {
+		year = 2028
+		archetype = heavy_bomber_drone_equipment
+		priority = 25
+		visual_level = 0
+	}
+
+	heavy_bomber_drone_equipment_2 = {
+		year = 2030
+		archetype = heavy_bomber_drone_equipment
+		parent = heavy_bomber_drone_equipment_1
+		priority = 25
+		visual_level = 1
+
+		reliability = 0.82
+		defense = 15
+		breakthrough = 14
+		soft_attack = 22
+		hard_attack = 11
+		ap_attack = 38
+
+		build_cost_ic = 6.0
+		resources = {
+			aluminium = 2
+		}
+	}
+
+	heavy_bomber_drone_equipment_3 = {
+		year = 2032
+		archetype = heavy_bomber_drone_equipment
+		parent = heavy_bomber_drone_equipment_2
+		priority = 25
+		visual_level = 2
+
+		reliability = 0.86
+		defense = 22
+		breakthrough = 18
+		soft_attack = 28
+		hard_attack = 15
+		ap_attack = 50
+
+		build_cost_ic = 7.5
+		resources = {
+			aluminium = 2
+			tungsten = 1
+		}
+	}
+
+	# --------------------------------------------------------------------------
+	# 3. TACTICAL FIXED-WING RECON UAVs ("Leleka" / "Shark")
+	# --------------------------------------------------------------------------
+	uav_recon_equipment = {
+		year = 2028
+		is_archetype = yes
+		picture = archetype_support_equipment
+		is_buildable = no
+		type = {
+			support
+			infantry
+		}
+		group_by = archetype
+		interface_category = interface_category_land
+
+		reliability = 0.82
+		maximum_speed = 6.0
+
+		defense = 2
+		breakthrough = 2
+		hardness = 0
+		armor_value = 0
+
+		soft_attack = 1
+		hard_attack = 0
+		ap_attack = 0
+		air_attack = 0
+
+		lend_lease_cost = 2
+		build_cost_ic = 5.0
+		resources = {
+			aluminium = 1
+		}
+	}
+
+	uav_recon_equipment_1 = {
+		year = 2028
+		archetype = uav_recon_equipment
+		priority = 25
+		visual_level = 0
+	}
+
+	uav_recon_equipment_2 = {
+		year = 2030
+		archetype = uav_recon_equipment
+		parent = uav_recon_equipment_1
+		priority = 25
+		visual_level = 1
+
+		reliability = 0.86
+		defense = 4
+		breakthrough = 4
+		soft_attack = 2
+
+		build_cost_ic = 6.5
+		resources = {
+			aluminium = 2
+		}
+	}
+
+	# --------------------------------------------------------------------------
+	# 4. EW & ANTI-DRONE SYSTEMS
+	# --------------------------------------------------------------------------
+	ew_antidrone_equipment = {
+		year = 2028
+		is_archetype = yes
+		picture = archetype_anti_air_equipment
+		is_buildable = no
+		type = {
+			anti_air
+			support
+			infantry
+		}
+		group_by = archetype
+		interface_category = interface_category_land
+
+		reliability = 0.85
+		maximum_speed = 4.5
+
+		defense = 8
+		breakthrough = 2
+		hardness = 0
+		armor_value = 0
+
+		soft_attack = 2
+		hard_attack = 2
+		ap_attack = 5
+		air_attack = 16
+
+		lend_lease_cost = 2
+		build_cost_ic = 3.5
+		resources = {
+			steel = 1
+		}
+	}
+
+	ew_antidrone_equipment_1 = {
+		year = 2028
+		archetype = ew_antidrone_equipment
+		priority = 30
+		visual_level = 0
+	}
+
+	ew_antidrone_equipment_2 = {
+		year = 2030
+		archetype = ew_antidrone_equipment
+		parent = ew_antidrone_equipment_1
+		priority = 30
+		visual_level = 1
+
+		reliability = 0.85
+		defense = 14
+		breakthrough = 4
+		soft_attack = 3
+		hard_attack = 3
+		air_attack = 26
+
+		build_cost_ic = 5.0
+		resources = {
+			steel = 1
+			aluminium = 1
+		}
+	}
+
+	ew_antidrone_equipment_3 = {
+		year = 2032
+		archetype = ew_antidrone_equipment
+		parent = ew_antidrone_equipment_2
+		priority = 30
+		visual_level = 2
+
+		reliability = 0.88
+		defense = 20
+		breakthrough = 6
+		soft_attack = 4
+		hard_attack = 4
+		air_attack = 38
+
+		build_cost_ic = 6.5
+		resources = {
+			aluminium = 2
+			tungsten = 1
+		}
+	}
+
+	ew_antidrone_equipment_4 = {
+		year = 2034
+		archetype = ew_antidrone_equipment
+		parent = ew_antidrone_equipment_3
+		priority = 30
+		visual_level = 3
+
+		reliability = 0.90
+		defense = 28
+		breakthrough = 10
+		soft_attack = 8
+		hard_attack = 6
+		air_attack = 52
+
+		build_cost_ic = 8.0
+		resources = {
+			aluminium = 2
+			tungsten = 1
+		}
+	}
+}

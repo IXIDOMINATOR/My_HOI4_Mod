@@ -1,0 +1,79 @@
+# ==============================================================================
+# PRYKARPATTIA — DRONES & NRK TAB, TECH ICONS & UNIT COUNTERS
+# ==============================================================================
+
+spriteTypes = {
+	# Custom Research Folder Tab (2-frame 182x61)
+	spriteType = {
+		name = "GFX_drones_nrk_folder_tab"
+		textureFile = "gfx/interface/techtree/techtree_drones_nrk_tab.dds"
+		noOfFrames = 2
+	}
+
+	# Branch 1: FPV Drones
+	SpriteType = { name = "GFX_fpv_civilian_retrofits_medium" texturefile = "gfx/interface/technologies/prykarpattia_drone_radio.dds" }
+	SpriteType = { name = "GFX_fpv_serial_kamikaze_medium" texturefile = "gfx/interface/technologies/prykarpattia_drone_radio.dds" }
+	SpriteType = { name = "GFX_fpv_thermal_night_medium" texturefile = "gfx/interface/technologies/prykarpattia_drone_radio.dds" }
+	SpriteType = { name = "GFX_fpv_fiber_optic_medium" texturefile = "gfx/interface/technologies/prykarpattia_drone_radio.dds" }
+	SpriteType = { name = "GFX_fpv_ai_swarm_medium" texturefile = "gfx/interface/technologies/prykarpattia_drone_radio.dds" }
+
+	# Branch 2: Heavy Bomber Drones ("Vampire")
+	SpriteType = { name = "GFX_heavy_bomber_agro_1_medium" texturefile = "gfx/interface/technologies/barrel_plane_1.dds" }
+	SpriteType = { name = "GFX_heavy_bomber_vampire_2_medium" texturefile = "gfx/interface/technologies/barrel_plane_2.dds" }
+	SpriteType = { name = "GFX_heavy_bomber_relay_3_medium" texturefile = "gfx/interface/technologies/barrel_plane_3.dds" }
+
+	# Branch 3: Fixed-Wing UAVs
+	SpriteType = { name = "GFX_uav_tactical_wing_1_medium" texturefile = "gfx/interface/technologies/barrel_plane_1.dds" }
+	SpriteType = { name = "GFX_uav_artillery_spotter_2_medium" texturefile = "gfx/interface/technologies/barrel_plane_2.dds" }
+	SpriteType = { name = "GFX_uav_loitering_munitions_3_medium" texturefile = "gfx/interface/technologies/barrel_plane_3.dds" }
+	SpriteType = { name = "GFX_uav_deep_strike_4_medium" texturefile = "gfx/interface/technologies/light_plane_3.dds" }
+
+	# Branch 4: UGVs / NRKs
+	SpriteType = { name = "GFX_nrk_evac_cart_1_medium" texturefile = "gfx/interface/technologies/prykarpattia_armored_tractor.dds" }
+	SpriteType = { name = "GFX_nrk_logistics_2_medium" texturefile = "gfx/interface/technologies/ua_kraz6322.dds" }
+	SpriteType = { name = "GFX_nrk_wheeled_combat_1_medium" texturefile = "gfx/interface/technologies/ua_brdm2.dds" }
+	SpriteType = { name = "GFX_nrk_tracked_assault_2_medium" texturefile = "gfx/interface/technologies/ua_btr4.dds" }
+	SpriteType = { name = "GFX_nrk_autonomous_company_3_medium" texturefile = "gfx/interface/technologies/ua_ifv_mod.dds" }
+
+	# Branch 5: EW & Anti-Drone
+	SpriteType = { name = "GFX_ew_jammers_nets_1_medium" texturefile = "gfx/interface/technologies/electronic_mechanical_engineering.dds" }
+	SpriteType = { name = "GFX_ew_trench_2_medium" texturefile = "gfx/interface/technologies/electronic_mechanical_engineering.dds" }
+	SpriteType = { name = "GFX_ew_dome_3_medium" texturefile = "gfx/interface/technologies/prykarpattia_drone_radio.dds" }
+	SpriteType = { name = "GFX_ew_acoustic_interceptor_4_medium" texturefile = "gfx/interface/technologies/prykarpattia_drone_radio.dds" }
+
+	# Unit Counter Icons — fpv_drone_battalion
+	spriteType = { name = "GFX_unit_fpv_drone_battalion_icon_medium" textureFile = "gfx/interface/counters/divisions_large/unit_artillery_icon.dds" noOfFrames = 2 }
+	spriteType = { name = "GFX_unit_fpv_drone_battalion_icon_medium_white" textureFile = "gfx/interface/counters/divisions_small/onmap_unit_artillery_icon.dds" noOfFrames = 2 }
+	spriteType = { name = "GFX_unit_fpv_drone_battalion_icon_small" texturefile = "gfx/texticons/unit_artillery_icon_small.dds" }
+	spriteType = { name = "GFX_nato_unit_fpv_drone_battalion_icon_small" texturefile = "gfx/texticons/nato_unit_artillery_icon_small.dds" }
+
+	# Unit Counter Icons — combat_nrk
+	spriteType = { name = "GFX_unit_combat_nrk_icon_medium" textureFile = "gfx/interface/counters/divisions_large/unit_armored_car_icon.dds" noOfFrames = 2 }
+	spriteType = { name = "GFX_unit_combat_nrk_icon_medium_white" textureFile = "gfx/interface/counters/divisions_small/onmap_unit_armored_car_icon.dds" noOfFrames = 2 }
+	spriteType = { name = "GFX_unit_combat_nrk_icon_small" texturefile = "gfx/texticons/unit_armored_car_icon_small.dds" }
+	spriteType = { name = "GFX_nato_unit_combat_nrk_icon_small" texturefile = "gfx/texticons/nato_unit_armored_car_icon_small.dds" }
+
+	# Unit Counter Icons — heavy_bomber_drone_company
+	spriteType = { name = "GFX_unit_heavy_bomber_drone_company_icon_medium" textureFile = "gfx/interface/counters/divisions_large/support_unit_rocket_artillery_icon.dds" noOfFrames = 2 }
+	spriteType = { name = "GFX_unit_heavy_bomber_drone_company_icon_medium_white" textureFile = "gfx/interface/counters/divisions_small/onmap_unit_rocket_artillery_icon.dds" noOfFrames = 2 }
+	spriteType = { name = "GFX_unit_heavy_bomber_drone_company_icon_small" texturefile = "gfx/texticons/unit_rocket_artillery_icon_small.dds" }
+	spriteType = { name = "GFX_nato_unit_heavy_bomber_drone_company_icon_small" texturefile = "gfx/texticons/nato_unit_rocket_artillery_icon_small.dds" }
+
+	# Unit Counter Icons — uav_recon_company
+	spriteType = { name = "GFX_unit_uav_recon_company_icon_medium" textureFile = "gfx/interface/counters/divisions_large/support_unit_recon_icon.dds" noOfFrames = 2 }
+	spriteType = { name = "GFX_unit_uav_recon_company_icon_medium_white" textureFile = "gfx/interface/counters/divisions_small/onmap_unit_recon_icon.dds" noOfFrames = 2 }
+	spriteType = { name = "GFX_unit_uav_recon_company_icon_small" texturefile = "gfx/texticons/unit_recon_icon_small.dds" }
+	spriteType = { name = "GFX_nato_unit_uav_recon_company_icon_small" texturefile = "gfx/texticons/nato_unit_recon_icon_small.dds" }
+
+	# Unit Counter Icons — nrk_logistics_company
+	spriteType = { name = "GFX_unit_nrk_logistics_company_icon_medium" textureFile = "gfx/interface/counters/divisions_large/support_unit_logistics_company_icon.dds" noOfFrames = 2 }
+	spriteType = { name = "GFX_unit_nrk_logistics_company_icon_medium_white" textureFile = "gfx/interface/counters/divisions_small/onmap_unit_logistics_company_icon.dds" noOfFrames = 2 }
+	spriteType = { name = "GFX_unit_nrk_logistics_company_icon_small" texturefile = "gfx/texticons/unit_logistics_company_icon_small.dds" }
+	spriteType = { name = "GFX_nato_unit_nrk_logistics_company_icon_small" texturefile = "gfx/texticons/nato_unit_logistics_company_icon_small.dds" }
+
+	# Unit Counter Icons — ew_antidrone_company
+	spriteType = { name = "GFX_unit_ew_antidrone_company_icon_medium" textureFile = "gfx/interface/counters/divisions_large/support_unit_anti_air_icon.dds" noOfFrames = 2 }
+	spriteType = { name = "GFX_unit_ew_antidrone_company_icon_medium_white" textureFile = "gfx/interface/counters/divisions_small/onmap_unit_anti_air_icon.dds" noOfFrames = 2 }
+	spriteType = { name = "GFX_unit_ew_antidrone_company_icon_small" texturefile = "gfx/texticons/unit_anti_air_icon_small.dds" }
+	spriteType = { name = "GFX_nato_unit_ew_antidrone_company_icon_small" texturefile = "gfx/texticons/nato_unit_anti_air_icon_small.dds" }
+}

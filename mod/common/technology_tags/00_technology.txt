@@ -137,6 +137,12 @@ technology_categories = {
 	mio_cat_tech_all_destroyer_and_modules #Includes all DD and all related modules
 	mio_cat_tech_all_motorized_mechanized #Includes all Motorized (incl. Motorized Rocket Artillery) and Mechanized Equipment. (DOES NOT INCLUDE ARMORED CARS)
 	mio_cat_artillery #Includes Artillery only (no AT, AA or Rocketry)
+	prk_drones_tech
+	prk_fpv_tech
+	prk_bomber_drone_tech
+	prk_uav_tech
+	prk_nrk_tech
+	prk_ew_tech
 }
 
 # If you update the folder order (=logical order), consider updating the .gui ordering (=visual order) to maintain consistency
@@ -162,6 +168,9 @@ technology_folders = {
 		}
 	}
 	artillery_folder = {
+		ledger = army
+	}
+	drones_nrk_folder = {
 		ledger = army
 	}
 	naval_folder = {

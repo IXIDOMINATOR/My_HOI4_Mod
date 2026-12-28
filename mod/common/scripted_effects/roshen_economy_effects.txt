@@ -97,15 +97,45 @@ roshen_recalculate_economy = {
 	add_to_variable = { roshen_weekly_income = roshen_civ_income }
 	add_to_variable = { roshen_weekly_income = roshen_tax_income }
 
-	# 4. Count Regular vs Mercenary Battalions
+	# 4. Count Regular, Mercenary, and Drone/NRK Battalions
 	set_temp_variable = { total_bats = num_battalions }
 	set_temp_variable = { merc_bats = num_battalions_with_type@mercenary_infantry }
+	set_temp_variable = { fpv_bats = num_battalions_with_type@fpv_drone_battalion }
+	set_temp_variable = { nrk_bats = num_battalions_with_type@combat_nrk }
+	set_temp_variable = { drone_sup_bats = num_battalions_with_type@heavy_bomber_drone_company }
+	add_to_temp_variable = { drone_sup_bats = num_battalions_with_type@uav_recon_company }
+	add_to_temp_variable = { drone_sup_bats = num_battalions_with_type@nrk_logistics_company }
+	add_to_temp_variable = { drone_sup_bats = num_battalions_with_type@ew_antidrone_company }
+
 	set_temp_variable = { reg_bats = total_bats }
 	subtract_from_temp_variable = { reg_bats = merc_bats }
+	subtract_from_temp_variable = { reg_bats = fpv_bats }
+	subtract_from_temp_variable = { reg_bats = nrk_bats }
+	subtract_from_temp_variable = { reg_bats = drone_sup_bats }
+	clamp_temp_variable = { var = reg_bats min = 0 }
 
-	# 5. Regular Battalion Base Upkeep (0.30 per battalion * doctrine multiplier)
+	# 4b. Drone & NRK Upkeep (FPV/Combat NRK = 0.80/wk; Drone/EW/NRK Support = 0.40/wk)
+	set_variable = { roshen_drone_nrk_upkeep = fpv_bats }
+	multiply_variable = { roshen_drone_nrk_upkeep = 0.80 }
+
+	set_temp_variable = { nrk_cost_tmp = nrk_bats }
+	if = {
+		limit = { has_tech = STR_army_of_nrk_tech }
+		multiply_temp_variable = { nrk_cost_tmp = 0.60 } # STR Army of NRKs 25% upkeep discount
+	}
+	else = {
+		multiply_temp_variable = { nrk_cost_tmp = 0.80 }
+	}
+	add_to_variable = { roshen_drone_nrk_upkeep = nrk_cost_tmp }
+
+	set_temp_variable = { drone_sup_cost_tmp = drone_sup_bats }
+	multiply_temp_variable = { drone_sup_cost_tmp = 0.40 }
+	add_to_variable = { roshen_drone_nrk_upkeep = drone_sup_cost_tmp }
+
+	# 5. Regular Battalion Base Upkeep (0.30 per battalion * doctrine multiplier) + Drone/NRK Upkeep
 	set_variable = { roshen_regular_upkeep = reg_bats }
 	multiply_variable = { roshen_regular_upkeep = 0.30 }
+	add_to_variable = { roshen_regular_upkeep = roshen_drone_nrk_upkeep }
 
 	if = {
 		limit = {
