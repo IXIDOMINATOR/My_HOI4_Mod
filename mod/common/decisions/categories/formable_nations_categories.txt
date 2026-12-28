@@ -5,7 +5,6 @@ PRK_formable_nations_category = {
 		OR = {
 			original_tag = SMN
 			original_tag = HLN
-			original_tag = VSH
 		}
 	}
 

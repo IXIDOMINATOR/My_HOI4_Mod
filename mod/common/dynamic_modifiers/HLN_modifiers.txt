@@ -11,3 +11,61 @@ HLN_manpower_drain_dm = {
 	weekly_manpower = HLN_drain_wk_mp
 	conscription = HLN_drain_consc
 }
+
+HLN_fortress_dm = {
+	enable = { always = yes }
+	icon = GFX_idea_generic_fortify_the_borders
+
+	army_core_defence_factor = HLN_fort_def
+	production_speed_bunker_factor = HLN_fort_bunk_spd
+	max_dig_in = HLN_fort_dig_in
+	dig_in_speed_factor = HLN_fort_dig_spd
+	army_attack_factor = HLN_fort_atk
+	no_supply_grace = HLN_fort_nsg
+	attrition = HLN_fort_attr
+	supply_consumption_factor = HLN_fort_sup_con
+	production_speed_anti_air_building_factor = HLN_fort_aa_spd
+	industry_air_damage_factor = HLN_fort_air_dmg
+	army_artillery_defence_factor = HLN_fort_art_def
+	surrender_limit = HLN_fort_surr
+	army_morale_factor = HLN_fort_morale
+}
+
+HLN_economy_dm = {
+	enable = { always = yes }
+	icon = GFX_idea_generic_production_bonus
+
+	industrial_capacity_factory = HLN_eco_ic
+	stability_factor = HLN_eco_stab
+	consumer_goods_factor = HLN_eco_cg
+	trade_opinion_factor = HLN_eco_trade_op
+	local_resources_factor = HLN_eco_res
+	conscription = HLN_eco_consc
+	mobilization_speed = HLN_eco_mob_spd
+	political_power_factor = HLN_eco_pp
+	research_speed_factor = HLN_eco_res_spd
+}
+
+HLN_headlamp_dm = {
+	enable = { always = yes }
+	icon = GFX_idea_generic_spy_intel
+
+	land_night_attack = HLN_hl_night_atk
+	recon_factor = HLN_hl_recon
+	supply_consumption_factor = HLN_hl_sup_con
+	air_defence_factor = HLN_hl_air_def
+	air_interception_attack_factor = HLN_hl_air_int
+	air_cas_present_factor = HLN_hl_cas
+	ground_attack_factor = HLN_hl_gnd_atk
+	army_artillery_attack_factor = HLN_hl_art_atk
+	air_mission_efficiency = HLN_hl_air_eff
+}
+
+HLN_fortress_city_modifier = {
+	enable = { always = yes }
+	icon = GFX_modifiers_generic_defense
+
+	army_defence_factor = 0.10
+	supply_factor = 0.05
+	cas_damage_reduction = 0.20
+}

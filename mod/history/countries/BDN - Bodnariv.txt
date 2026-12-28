@@ -13,7 +13,8 @@ add_ideas = {
 	peasant_grain_trade
 }
 
-recruit_character = BDN_viktor_koreneplidrecruit_character = BDN_character_3
+recruit_character = BDN_viktor_koreneplid
+recruit_character = BDN_character_3
 
 
 
@@ -30,3 +31,7 @@ set_popularities = {
 	communism = 10
 	fascism = 10
 }
+
+recruit_character = BDN_gen_army_chief
+recruit_character = BDN_gen_navy_chief
+recruit_character = BDN_gen_air_chief

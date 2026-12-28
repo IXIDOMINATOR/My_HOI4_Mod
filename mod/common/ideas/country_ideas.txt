@@ -2718,6 +2718,167 @@ ideas = {
 			removal_cost = -1
 			modifier = {
 				industrial_capacity_factory = 0.10
+				stability_factor = -0.05
+			}
+		}
+		HLN_planning_idea = {
+			picture = generic_goods_red_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				consumer_goods_factor = -0.05
+			}
+		}
+		HLN_between_hammer_and_anvil = {
+			picture = generic_fortify_the_borders
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				army_core_attack_factor = 0.10
+				army_core_defence_factor = 0.10
+			}
+		}
+		HLN_every_man_counts = {
+			picture = generic_manpower_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				casualty_trickleback = 0.15
+				army_morale_factor = -0.05
+			}
+		}
+		HLN_our_mind_is_everything = {
+			picture = generic_research_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				research_speed_factor = 0.07
+				army_org_factor = 0.03
+			}
+		}
+		# Starting HLN Debuffs (removed/downgraded by focuses)
+		HLN_encircled_microstate = {
+			picture = generic_disjointed_gov
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				stability_factor = -0.10
+				consumer_goods_factor = 0.08
+				trade_opinion_factor = -0.25
+				max_command_power = -15
+			}
+		}
+		HLN_encircled_microstate_2 = {
+			picture = generic_disjointed_gov
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				stability_factor = -0.05
+				consumer_goods_factor = 0.04
+				trade_opinion_factor = -0.10
+			}
+		}
+		HLN_acute_manpower_crisis = {
+			picture = generic_manpower_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				conscription_factor = -0.20
+				training_time_factor = 0.15
+				mobilization_speed = -0.15
+			}
+		}
+		HLN_ready_garrison = {
+			picture = generic_infantry_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				conscription = 0.05
+				supply_consumption_factor = -0.10
+				army_core_defence_factor = 0.05
+			}
+		}
+		# Upgraded HLN Starting Spirits
+		HLN_between_hammer_and_anvil_2 = {
+			picture = generic_fortify_the_borders
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				army_core_attack_factor = 0.15
+				army_core_defence_factor = 0.20
+				surrender_limit = 0.15
+			}
+		}
+		HLN_every_man_counts_2 = {
+			picture = generic_manpower_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				casualty_trickleback = 0.30
+				experience_loss_factor = -0.15
+			}
+		}
+		HLN_our_mind_is_everything_2 = {
+			picture = generic_research_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				research_speed_factor = 0.12
+				army_org_factor = 0.08
+				planning_speed = 0.10
+			}
+		}
+		# HLN Headlamp Night-Ops & Air Fortress Spirits
+		HLN_headlamp_watch_idea = {
+			picture = generic_spy_intel
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				land_night_attack = 0.10
+				recon_factor = 0.05
+			}
+		}
+		HLN_night_foxes_idea = {
+			picture = generic_spy_intel
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				land_night_attack = 0.20
+				recon_factor = 0.15
+				supply_consumption_factor = -0.10
+			}
+		}
+		HLN_sky_shield_idea = {
+			picture = generic_air_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				air_defence_factor = 0.15
+				air_interception_attack_factor = 0.10
+			}
+		}
+		HLN_cas_doctrine_idea = {
+			picture = generic_air_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				air_cas_present_factor = 0.15
+				ground_attack_factor = 0.10
 			}
 		}
 

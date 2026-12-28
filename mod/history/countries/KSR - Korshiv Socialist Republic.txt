@@ -67,3 +67,7 @@ set_popularities = {
 	communism = 70
 	fascism = 10
 }
+
+recruit_character = KSR_gen_army_chief
+recruit_character = KSR_gen_navy_chief
+recruit_character = KSR_gen_air_chief

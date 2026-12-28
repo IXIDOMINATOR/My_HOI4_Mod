@@ -1,0 +1,1922 @@
+characters = {
+	BDN_gen_army_chief = {
+		name = BDN_gen_army_chief
+		portraits = {
+			army = {
+				small = "GFX_idea_generic_army_europe_1"
+			}
+		}
+		advisor = {
+			slot = army_chief
+			idea_token = BDN_gen_army_chief
+			allowed = { original_tag = BDN }
+			traits = { army_chief_organizational_1 }
+			cost = 50
+			ai_will_do = { factor = 1.0 }
+		}
+	}
+	BDN_gen_navy_chief = {
+		name = BDN_gen_navy_chief
+		portraits = {
+			navy = {
+				small = "GFX_idea_generic_navy_europe_1"
+			}
+		}
+		advisor = {
+			slot = navy_chief
+			idea_token = BDN_gen_navy_chief
+			allowed = { original_tag = BDN }
+			traits = { navy_chief_commerce_raiding_1 }
+			cost = 50
+			ai_will_do = { factor = 0.5 }
+		}
+	}
+	BDN_gen_air_chief = {
+		name = BDN_gen_air_chief
+		portraits = {
+			army = {
+				small = "GFX_idea_generic_air_europe_1"
+			}
+		}
+		advisor = {
+			slot = air_chief
+			idea_token = BDN_gen_air_chief
+			allowed = { original_tag = BDN }
+			traits = { air_chief_ground_support_1 }
+			cost = 50
+			ai_will_do = { factor = 1.0 }
+		}
+	}
+	BHR_gen_army_chief = {
+		name = BHR_gen_army_chief
+		portraits = {
+			army = {
+				small = "GFX_idea_generic_army_europe_1"
+			}
+		}
+		advisor = {
+			slot = army_chief
+			idea_token = BHR_gen_army_chief
+			allowed = { original_tag = BHR }
+			traits = { army_chief_organizational_1 }
+			cost = 50
+			ai_will_do = { factor = 1.0 }
+		}
+	}
+	BHR_gen_navy_chief = {
+		name = BHR_gen_navy_chief
+		portraits = {
+			navy = {
+				small = "GFX_idea_generic_navy_europe_1"
+			}
+		}
+		advisor = {
+			slot = navy_chief
+			idea_token = BHR_gen_navy_chief
+			allowed = { original_tag = BHR }
+			traits = { navy_chief_old_guard }
+			cost = 50
+			ai_will_do = { factor = 0.5 }
+		}
+	}
+	BHR_gen_air_chief = {
+		name = BHR_gen_air_chief
+		portraits = {
+			army = {
+				small = "GFX_idea_generic_air_europe_1"
+			}
+		}
+		advisor = {
+			slot = air_chief
+			idea_token = BHR_gen_air_chief
+			allowed = { original_tag = BHR }
+			traits = { air_chief_old_guard }
+			cost = 50
+			ai_will_do = { factor = 1.0 }
+		}
+	}
+	BRT_gen_army_chief = {
+		name = BRT_gen_army_chief
+		portraits = {
+			army = {
+				small = "GFX_idea_generic_army_europe_1"
+			}
+		}
+		advisor = {
+			slot = army_chief
+			idea_token = BRT_gen_army_chief
+			allowed = { original_tag = BRT }
+			traits = { army_chief_planning_1 }
+			cost = 50
+			ai_will_do = { factor = 1.0 }
+		}
+	}
+	BRT_gen_navy_chief = {
+		name = BRT_gen_navy_chief
+		portraits = {
+			navy = {
+				small = "GFX_idea_generic_navy_europe_1"
+			}
+		}
+		advisor = {
+			slot = navy_chief
+			idea_token = BRT_gen_navy_chief
+			allowed = { original_tag = BRT }
+			traits = { navy_chief_old_guard }
+			cost = 50
+			ai_will_do = { factor = 0.5 }
+		}
+	}
+	BRT_gen_air_chief = {
+		name = BRT_gen_air_chief
+		portraits = {
+			army = {
+				small = "GFX_idea_generic_air_europe_1"
+			}
+		}
+		advisor = {
+			slot = air_chief
+			idea_token = BRT_gen_air_chief
+			allowed = { original_tag = BRT }
+			traits = { air_chief_reform_1 }
+			cost = 50
+			ai_will_do = { factor = 1.0 }
+		}
+	}
+	FRU_gen_army_chief = {
+		name = FRU_gen_army_chief
+		portraits = {
+			army = {
+				small = "GFX_idea_generic_army_europe_1"
+			}
+		}
+		advisor = {
+			slot = army_chief
+			idea_token = FRU_gen_army_chief
+			allowed = { original_tag = FRU }
+			traits = { army_chief_maneuver_1 }
+			cost = 50
+			ai_will_do = { factor = 1.0 }
+		}
+	}
+	FRU_gen_navy_chief = {
+		name = FRU_gen_navy_chief
+		portraits = {
+			navy = {
+				small = "GFX_idea_generic_navy_europe_1"
+			}
+		}
+		advisor = {
+			slot = navy_chief
+			idea_token = FRU_gen_navy_chief
+			allowed = { original_tag = FRU }
+			traits = { navy_chief_commerce_raiding_1 }
+			cost = 50
+			ai_will_do = { factor = 0.5 }
+		}
+	}
+	FRU_gen_air_chief = {
+		name = FRU_gen_air_chief
+		portraits = {
+			army = {
+				small = "GFX_idea_generic_air_europe_1"
+			}
+		}
+		advisor = {
+			slot = air_chief
+			idea_token = FRU_gen_air_chief
+			allowed = { original_tag = FRU }
+			traits = { air_chief_all_weather_1 }
+			cost = 50
+			ai_will_do = { factor = 1.0 }
+		}
+	}
+	FT1_gen_army_chief = {
+		name = FT1_gen_army_chief
+		portraits = {
+			army = {
+				small = "GFX_idea_generic_army_europe_1"
+			}
+		}
+		advisor = {
+			slot = army_chief
+			idea_token = FT1_gen_army_chief
+			allowed = { original_tag = FT1 }
+			traits = { army_chief_morale_1 }
+			cost = 50
+			ai_will_do = { factor = 1.0 }
+		}
+	}
+	FT1_gen_navy_chief = {
+		name = FT1_gen_navy_chief
+		portraits = {
+			navy = {
+				small = "GFX_idea_generic_navy_europe_1"
+			}
+		}
+		advisor = {
+			slot = navy_chief
+			idea_token = FT1_gen_navy_chief
+			allowed = { original_tag = FT1 }
+			traits = { navy_chief_naval_aviation_1 }
+			cost = 50
+			ai_will_do = { factor = 0.5 }
+		}
+	}
+	FT1_gen_air_chief = {
+		name = FT1_gen_air_chief
+		portraits = {
+			army = {
+				small = "GFX_idea_generic_air_europe_1"
+			}
+		}
+		advisor = {
+			slot = air_chief
+			idea_token = FT1_gen_air_chief
+			allowed = { original_tag = FT1 }
+			traits = { air_chief_reform_1 }
+			cost = 50
+			ai_will_do = { factor = 1.0 }
+		}
+	}
+	FT2_gen_army_chief = {
+		name = FT2_gen_army_chief
+		portraits = {
+			army = {
+				small = "GFX_idea_generic_army_europe_1"
+			}
+		}
+		advisor = {
+			slot = army_chief
+			idea_token = FT2_gen_army_chief
+			allowed = { original_tag = FT2 }
+			traits = { army_chief_organizational_1 }
+			cost = 50
+			ai_will_do = { factor = 1.0 }
+		}
+	}
+	FT2_gen_navy_chief = {
+		name = FT2_gen_navy_chief
+		portraits = {
+			navy = {
+				small = "GFX_idea_generic_navy_europe_1"
+			}
+		}
+		advisor = {
+			slot = navy_chief
+			idea_token = FT2_gen_navy_chief
+			allowed = { original_tag = FT2 }
+			traits = { navy_chief_decisive_battle_1 }
+			cost = 50
+			ai_will_do = { factor = 0.5 }
+		}
+	}
+	FT2_gen_air_chief = {
+		name = FT2_gen_air_chief
+		portraits = {
+			army = {
+				small = "GFX_idea_generic_air_europe_1"
+			}
+		}
+		advisor = {
+			slot = air_chief
+			idea_token = FT2_gen_air_chief
+			allowed = { original_tag = FT2 }
+			traits = { air_chief_all_weather_1 }
+			cost = 50
+			ai_will_do = { factor = 1.0 }
+		}
+	}
+	FT3_gen_army_chief = {
+		name = FT3_gen_army_chief
+		portraits = {
+			army = {
+				small = "GFX_idea_generic_army_europe_1"
+			}
+		}
+		advisor = {
+			slot = army_chief
+			idea_token = FT3_gen_army_chief
+			allowed = { original_tag = FT3 }
+			traits = { army_chief_offensive_1 }
+			cost = 50
+			ai_will_do = { factor = 1.0 }
+		}
+	}
+	FT3_gen_navy_chief = {
+		name = FT3_gen_navy_chief
+		portraits = {
+			navy = {
+				small = "GFX_idea_generic_navy_europe_1"
+			}
+		}
+		advisor = {
+			slot = navy_chief
+			idea_token = FT3_gen_navy_chief
+			allowed = { original_tag = FT3 }
+			traits = { navy_chief_old_guard }
+			cost = 50
+			ai_will_do = { factor = 0.5 }
+		}
+	}
+	FT3_gen_air_chief = {
+		name = FT3_gen_air_chief
+		portraits = {
+			army = {
+				small = "GFX_idea_generic_air_europe_1"
+			}
+		}
+		advisor = {
+			slot = air_chief
+			idea_token = FT3_gen_air_chief
+			allowed = { original_tag = FT3 }
+			traits = { air_chief_all_weather_1 }
+			cost = 50
+			ai_will_do = { factor = 1.0 }
+		}
+	}
+	FT4_gen_army_chief = {
+		name = FT4_gen_army_chief
+		portraits = {
+			army = {
+				small = "GFX_idea_generic_army_europe_1"
+			}
+		}
+		advisor = {
+			slot = army_chief
+			idea_token = FT4_gen_army_chief
+			allowed = { original_tag = FT4 }
+			traits = { army_chief_maneuver_1 }
+			cost = 50
+			ai_will_do = { factor = 1.0 }
+		}
+	}
+	FT4_gen_navy_chief = {
+		name = FT4_gen_navy_chief
+		portraits = {
+			navy = {
+				small = "GFX_idea_generic_navy_europe_1"
+			}
+		}
+		advisor = {
+			slot = navy_chief
+			idea_token = FT4_gen_navy_chief
+			allowed = { original_tag = FT4 }
+			traits = { navy_chief_old_guard }
+			cost = 50
+			ai_will_do = { factor = 0.5 }
+		}
+	}
+	FT4_gen_air_chief = {
+		name = FT4_gen_air_chief
+		portraits = {
+			army = {
+				small = "GFX_idea_generic_air_europe_1"
+			}
+		}
+		advisor = {
+			slot = air_chief
+			idea_token = FT4_gen_air_chief
+			allowed = { original_tag = FT4 }
+			traits = { air_chief_reform_1 }
+			cost = 50
+			ai_will_do = { factor = 1.0 }
+		}
+	}
+	FT5_gen_army_chief = {
+		name = FT5_gen_army_chief
+		portraits = {
+			army = {
+				small = "GFX_idea_generic_army_europe_1"
+			}
+		}
+		advisor = {
+			slot = army_chief
+			idea_token = FT5_gen_army_chief
+			allowed = { original_tag = FT5 }
+			traits = { army_chief_planning_1 }
+			cost = 50
+			ai_will_do = { factor = 1.0 }
+		}
+	}
+	FT5_gen_navy_chief = {
+		name = FT5_gen_navy_chief
+		portraits = {
+			navy = {
+				small = "GFX_idea_generic_navy_europe_1"
+			}
+		}
+		advisor = {
+			slot = navy_chief
+			idea_token = FT5_gen_navy_chief
+			allowed = { original_tag = FT5 }
+			traits = { navy_chief_naval_aviation_1 }
+			cost = 50
+			ai_will_do = { factor = 0.5 }
+		}
+	}
+	FT5_gen_air_chief = {
+		name = FT5_gen_air_chief
+		portraits = {
+			army = {
+				small = "GFX_idea_generic_air_europe_1"
+			}
+		}
+		advisor = {
+			slot = air_chief
+			idea_token = FT5_gen_air_chief
+			allowed = { original_tag = FT5 }
+			traits = { air_chief_old_guard }
+			cost = 50
+			ai_will_do = { factor = 1.0 }
+		}
+	}
+	HLN_gen_army_chief = {
+		name = HLN_gen_army_chief
+		portraits = {
+			army = {
+				small = "GFX_idea_generic_army_europe_1"
+			}
+		}
+		advisor = {
+			slot = army_chief
+			idea_token = HLN_gen_army_chief
+			allowed = { original_tag = HLN }
+			traits = { army_chief_drill_1 }
+			cost = 50
+			ai_will_do = { factor = 1.0 }
+		}
+	}
+	HLN_gen_navy_chief = {
+		name = HLN_gen_navy_chief
+		portraits = {
+			navy = {
+				small = "GFX_idea_generic_navy_europe_1"
+			}
+		}
+		advisor = {
+			slot = navy_chief
+			idea_token = HLN_gen_navy_chief
+			allowed = { original_tag = HLN }
+			traits = { navy_chief_decisive_battle_1 }
+			cost = 50
+			ai_will_do = { factor = 0.5 }
+		}
+	}
+	HLN_gen_air_chief = {
+		name = HLN_gen_air_chief
+		portraits = {
+			army = {
+				small = "GFX_idea_generic_air_europe_1"
+			}
+		}
+		advisor = {
+			slot = air_chief
+			idea_token = HLN_gen_air_chief
+			allowed = { original_tag = HLN }
+			traits = { air_chief_old_guard }
+			cost = 50
+			ai_will_do = { factor = 1.0 }
+		}
+	}
+	HLS_gen_army_chief = {
+		name = HLS_gen_army_chief
+		portraits = {
+			army = {
+				small = "GFX_idea_generic_army_europe_1"
+			}
+		}
+		advisor = {
+			slot = army_chief
+			idea_token = HLS_gen_army_chief
+			allowed = { original_tag = HLS }
+			traits = { army_chief_morale_1 }
+			cost = 50
+			ai_will_do = { factor = 1.0 }
+		}
+	}
+	HLS_gen_navy_chief = {
+		name = HLS_gen_navy_chief
+		portraits = {
+			navy = {
+				small = "GFX_idea_generic_navy_europe_1"
+			}
+		}
+		advisor = {
+			slot = navy_chief
+			idea_token = HLS_gen_navy_chief
+			allowed = { original_tag = HLS }
+			traits = { navy_chief_commerce_raiding_1 }
+			cost = 50
+			ai_will_do = { factor = 0.5 }
+		}
+	}
+	HLS_gen_air_chief = {
+		name = HLS_gen_air_chief
+		portraits = {
+			army = {
+				small = "GFX_idea_generic_air_europe_1"
+			}
+		}
+		advisor = {
+			slot = air_chief
+			idea_token = HLS_gen_air_chief
+			allowed = { original_tag = HLS }
+			traits = { air_chief_ground_support_1 }
+			cost = 50
+			ai_will_do = { factor = 1.0 }
+		}
+	}
+	HST_gen_army_chief = {
+		name = HST_gen_army_chief
+		portraits = {
+			army = {
+				small = "GFX_idea_generic_army_europe_1"
+			}
+		}
+		advisor = {
+			slot = army_chief
+			idea_token = HST_gen_army_chief
+			allowed = { original_tag = HST }
+			traits = { army_chief_organizational_1 }
+			cost = 50
+			ai_will_do = { factor = 1.0 }
+		}
+	}
+	HST_gen_navy_chief = {
+		name = HST_gen_navy_chief
+		portraits = {
+			navy = {
+				small = "GFX_idea_generic_navy_europe_1"
+			}
+		}
+		advisor = {
+			slot = navy_chief
+			idea_token = HST_gen_navy_chief
+			allowed = { original_tag = HST }
+			traits = { navy_chief_commerce_raiding_1 }
+			cost = 50
+			ai_will_do = { factor = 0.5 }
+		}
+	}
+	HST_gen_air_chief = {
+		name = HST_gen_air_chief
+		portraits = {
+			army = {
+				small = "GFX_idea_generic_air_europe_1"
+			}
+		}
+		advisor = {
+			slot = air_chief
+			idea_token = HST_gen_air_chief
+			allowed = { original_tag = HST }
+			traits = { air_chief_safety_1 }
+			cost = 50
+			ai_will_do = { factor = 1.0 }
+		}
+	}
+	HVR_gen_army_chief = {
+		name = HVR_gen_army_chief
+		portraits = {
+			army = {
+				small = "GFX_idea_generic_army_europe_1"
+			}
+		}
+		advisor = {
+			slot = army_chief
+			idea_token = HVR_gen_army_chief
+			allowed = { original_tag = HVR }
+			traits = { army_chief_offensive_1 }
+			cost = 50
+			ai_will_do = { factor = 1.0 }
+		}
+	}
+	HVR_gen_navy_chief = {
+		name = HVR_gen_navy_chief
+		portraits = {
+			navy = {
+				small = "GFX_idea_generic_navy_europe_1"
+			}
+		}
+		advisor = {
+			slot = navy_chief
+			idea_token = HVR_gen_navy_chief
+			allowed = { original_tag = HVR }
+			traits = { navy_chief_maneuver_1 }
+			cost = 50
+			ai_will_do = { factor = 0.5 }
+		}
+	}
+	HVR_gen_air_chief = {
+		name = HVR_gen_air_chief
+		portraits = {
+			army = {
+				small = "GFX_idea_generic_air_europe_1"
+			}
+		}
+		advisor = {
+			slot = air_chief
+			idea_token = HVR_gen_air_chief
+			allowed = { original_tag = HVR }
+			traits = { air_chief_ground_support_1 }
+			cost = 50
+			ai_will_do = { factor = 1.0 }
+		}
+	}
+	KMN_gen_army_chief = {
+		name = KMN_gen_army_chief
+		portraits = {
+			army = {
+				small = "GFX_idea_generic_army_europe_1"
+			}
+		}
+		advisor = {
+			slot = army_chief
+			idea_token = KMN_gen_army_chief
+			allowed = { original_tag = KMN }
+			traits = { army_chief_maneuver_1 }
+			cost = 50
+			ai_will_do = { factor = 1.0 }
+		}
+	}
+	KMN_gen_navy_chief = {
+		name = KMN_gen_navy_chief
+		portraits = {
+			navy = {
+				small = "GFX_idea_generic_navy_europe_1"
+			}
+		}
+		advisor = {
+			slot = navy_chief
+			idea_token = KMN_gen_navy_chief
+			allowed = { original_tag = KMN }
+			traits = { navy_chief_naval_aviation_1 }
+			cost = 50
+			ai_will_do = { factor = 0.5 }
+		}
+	}
+	KMN_gen_air_chief = {
+		name = KMN_gen_air_chief
+		portraits = {
+			army = {
+				small = "GFX_idea_generic_air_europe_1"
+			}
+		}
+		advisor = {
+			slot = air_chief
+			idea_token = KMN_gen_air_chief
+			allowed = { original_tag = KMN }
+			traits = { air_chief_old_guard }
+			cost = 50
+			ai_will_do = { factor = 1.0 }
+		}
+	}
+	KSR_gen_army_chief = {
+		name = KSR_gen_army_chief
+		portraits = {
+			army = {
+				small = "GFX_idea_generic_army_europe_1"
+			}
+		}
+		advisor = {
+			slot = army_chief
+			idea_token = KSR_gen_army_chief
+			allowed = { original_tag = KSR }
+			traits = { army_chief_planning_1 }
+			cost = 50
+			ai_will_do = { factor = 1.0 }
+		}
+	}
+	KSR_gen_navy_chief = {
+		name = KSR_gen_navy_chief
+		portraits = {
+			navy = {
+				small = "GFX_idea_generic_navy_europe_1"
+			}
+		}
+		advisor = {
+			slot = navy_chief
+			idea_token = KSR_gen_navy_chief
+			allowed = { original_tag = KSR }
+			traits = { navy_chief_commerce_raiding_1 }
+			cost = 50
+			ai_will_do = { factor = 0.5 }
+		}
+	}
+	KSR_gen_air_chief = {
+		name = KSR_gen_air_chief
+		portraits = {
+			army = {
+				small = "GFX_idea_generic_air_europe_1"
+			}
+		}
+		advisor = {
+			slot = air_chief
+			idea_token = KSR_gen_air_chief
+			allowed = { original_tag = KSR }
+			traits = { air_chief_safety_1 }
+			cost = 50
+			ai_will_do = { factor = 1.0 }
+		}
+	}
+	LKH_gen_army_chief = {
+		name = LKH_gen_army_chief
+		portraits = {
+			army = {
+				small = "GFX_idea_generic_army_europe_1"
+			}
+		}
+		advisor = {
+			slot = army_chief
+			idea_token = LKH_gen_army_chief
+			allowed = { original_tag = LKH }
+			traits = { army_chief_maneuver_1 }
+			cost = 50
+			ai_will_do = { factor = 1.0 }
+		}
+	}
+	LKH_gen_navy_chief = {
+		name = LKH_gen_navy_chief
+		portraits = {
+			navy = {
+				small = "GFX_idea_generic_navy_europe_1"
+			}
+		}
+		advisor = {
+			slot = navy_chief
+			idea_token = LKH_gen_navy_chief
+			allowed = { original_tag = LKH }
+			traits = { navy_chief_naval_aviation_1 }
+			cost = 50
+			ai_will_do = { factor = 0.5 }
+		}
+	}
+	LKH_gen_air_chief = {
+		name = LKH_gen_air_chief
+		portraits = {
+			army = {
+				small = "GFX_idea_generic_air_europe_1"
+			}
+		}
+		advisor = {
+			slot = air_chief
+			idea_token = LKH_gen_air_chief
+			allowed = { original_tag = LKH }
+			traits = { air_chief_safety_1 }
+			cost = 50
+			ai_will_do = { factor = 1.0 }
+		}
+	}
+	MLD_gen_army_chief = {
+		name = MLD_gen_army_chief
+		portraits = {
+			army = {
+				small = "GFX_idea_generic_army_europe_1"
+			}
+		}
+		advisor = {
+			slot = army_chief
+			idea_token = MLD_gen_army_chief
+			allowed = { original_tag = MLD }
+			traits = { army_chief_drill_1 }
+			cost = 50
+			ai_will_do = { factor = 1.0 }
+		}
+	}
+	MLD_gen_navy_chief = {
+		name = MLD_gen_navy_chief
+		portraits = {
+			navy = {
+				small = "GFX_idea_generic_navy_europe_1"
+			}
+		}
+		advisor = {
+			slot = navy_chief
+			idea_token = MLD_gen_navy_chief
+			allowed = { original_tag = MLD }
+			traits = { navy_chief_decisive_battle_1 }
+			cost = 50
+			ai_will_do = { factor = 0.5 }
+		}
+	}
+	MLD_gen_air_chief = {
+		name = MLD_gen_air_chief
+		portraits = {
+			army = {
+				small = "GFX_idea_generic_air_europe_1"
+			}
+		}
+		advisor = {
+			slot = air_chief
+			idea_token = MLD_gen_air_chief
+			allowed = { original_tag = MLD }
+			traits = { air_chief_all_weather_1 }
+			cost = 50
+			ai_will_do = { factor = 1.0 }
+		}
+	}
+	NVL_gen_army_chief = {
+		name = NVL_gen_army_chief
+		portraits = {
+			army = {
+				small = "GFX_idea_generic_army_europe_1"
+			}
+		}
+		advisor = {
+			slot = army_chief
+			idea_token = NVL_gen_army_chief
+			allowed = { original_tag = NVL }
+			traits = { army_chief_morale_1 }
+			cost = 50
+			ai_will_do = { factor = 1.0 }
+		}
+	}
+	NVL_gen_navy_chief = {
+		name = NVL_gen_navy_chief
+		portraits = {
+			navy = {
+				small = "GFX_idea_generic_navy_europe_1"
+			}
+		}
+		advisor = {
+			slot = navy_chief
+			idea_token = NVL_gen_navy_chief
+			allowed = { original_tag = NVL }
+			traits = { navy_chief_old_guard }
+			cost = 50
+			ai_will_do = { factor = 0.5 }
+		}
+	}
+	NVL_gen_air_chief = {
+		name = NVL_gen_air_chief
+		portraits = {
+			army = {
+				small = "GFX_idea_generic_air_europe_1"
+			}
+		}
+		advisor = {
+			slot = air_chief
+			idea_token = NVL_gen_air_chief
+			allowed = { original_tag = NVL }
+			traits = { air_chief_old_guard }
+			cost = 50
+			ai_will_do = { factor = 1.0 }
+		}
+	}
+	OKC_gen_army_chief = {
+		name = OKC_gen_army_chief
+		portraits = {
+			army = {
+				small = "GFX_idea_generic_army_europe_1"
+			}
+		}
+		advisor = {
+			slot = army_chief
+			idea_token = OKC_gen_army_chief
+			allowed = { original_tag = OKC }
+			traits = { army_chief_drill_1 }
+			cost = 50
+			ai_will_do = { factor = 1.0 }
+		}
+	}
+	OKC_gen_navy_chief = {
+		name = OKC_gen_navy_chief
+		portraits = {
+			navy = {
+				small = "GFX_idea_generic_navy_europe_1"
+			}
+		}
+		advisor = {
+			slot = navy_chief
+			idea_token = OKC_gen_navy_chief
+			allowed = { original_tag = OKC }
+			traits = { navy_chief_decisive_battle_1 }
+			cost = 50
+			ai_will_do = { factor = 0.5 }
+		}
+	}
+	OKC_gen_air_chief = {
+		name = OKC_gen_air_chief
+		portraits = {
+			army = {
+				small = "GFX_idea_generic_air_europe_1"
+			}
+		}
+		advisor = {
+			slot = air_chief
+			idea_token = OKC_gen_air_chief
+			allowed = { original_tag = OKC }
+			traits = { air_chief_all_weather_1 }
+			cost = 50
+			ai_will_do = { factor = 1.0 }
+		}
+	}
+	OTN_gen_army_chief = {
+		name = OTN_gen_army_chief
+		portraits = {
+			army = {
+				small = "GFX_idea_generic_army_europe_1"
+			}
+		}
+		advisor = {
+			slot = army_chief
+			idea_token = OTN_gen_army_chief
+			allowed = { original_tag = OTN }
+			traits = { army_chief_morale_1 }
+			cost = 50
+			ai_will_do = { factor = 1.0 }
+		}
+	}
+	OTN_gen_navy_chief = {
+		name = OTN_gen_navy_chief
+		portraits = {
+			navy = {
+				small = "GFX_idea_generic_navy_europe_1"
+			}
+		}
+		advisor = {
+			slot = navy_chief
+			idea_token = OTN_gen_navy_chief
+			allowed = { original_tag = OTN }
+			traits = { navy_chief_old_guard }
+			cost = 50
+			ai_will_do = { factor = 0.5 }
+		}
+	}
+	OTN_gen_air_chief = {
+		name = OTN_gen_air_chief
+		portraits = {
+			army = {
+				small = "GFX_idea_generic_air_europe_1"
+			}
+		}
+		advisor = {
+			slot = air_chief
+			idea_token = OTN_gen_air_chief
+			allowed = { original_tag = OTN }
+			traits = { air_chief_safety_1 }
+			cost = 50
+			ai_will_do = { factor = 1.0 }
+		}
+	}
+	PRB_gen_army_chief = {
+		name = PRB_gen_army_chief
+		portraits = {
+			army = {
+				small = "GFX_idea_generic_army_europe_1"
+			}
+		}
+		advisor = {
+			slot = army_chief
+			idea_token = PRB_gen_army_chief
+			allowed = { original_tag = PRB }
+			traits = { army_chief_defensive_1 }
+			cost = 50
+			ai_will_do = { factor = 1.0 }
+		}
+	}
+	PRB_gen_navy_chief = {
+		name = PRB_gen_navy_chief
+		portraits = {
+			navy = {
+				small = "GFX_idea_generic_navy_europe_1"
+			}
+		}
+		advisor = {
+			slot = navy_chief
+			idea_token = PRB_gen_navy_chief
+			allowed = { original_tag = PRB }
+			traits = { navy_chief_maneuver_1 }
+			cost = 50
+			ai_will_do = { factor = 0.5 }
+		}
+	}
+	PRB_gen_air_chief = {
+		name = PRB_gen_air_chief
+		portraits = {
+			army = {
+				small = "GFX_idea_generic_air_europe_1"
+			}
+		}
+		advisor = {
+			slot = air_chief
+			idea_token = PRB_gen_air_chief
+			allowed = { original_tag = PRB }
+			traits = { air_chief_reform_1 }
+			cost = 50
+			ai_will_do = { factor = 1.0 }
+		}
+	}
+	PRS_gen_army_chief = {
+		name = PRS_gen_army_chief
+		portraits = {
+			army = {
+				small = "GFX_idea_generic_army_europe_1"
+			}
+		}
+		advisor = {
+			slot = army_chief
+			idea_token = PRS_gen_army_chief
+			allowed = { original_tag = PRS }
+			traits = { army_chief_defensive_1 }
+			cost = 50
+			ai_will_do = { factor = 1.0 }
+		}
+	}
+	PRS_gen_navy_chief = {
+		name = PRS_gen_navy_chief
+		portraits = {
+			navy = {
+				small = "GFX_idea_generic_navy_europe_1"
+			}
+		}
+		advisor = {
+			slot = navy_chief
+			idea_token = PRS_gen_navy_chief
+			allowed = { original_tag = PRS }
+			traits = { navy_chief_commerce_raiding_1 }
+			cost = 50
+			ai_will_do = { factor = 0.5 }
+		}
+	}
+	PRS_gen_air_chief = {
+		name = PRS_gen_air_chief
+		portraits = {
+			army = {
+				small = "GFX_idea_generic_air_europe_1"
+			}
+		}
+		advisor = {
+			slot = air_chief
+			idea_token = PRS_gen_air_chief
+			allowed = { original_tag = PRS }
+			traits = { air_chief_ground_support_1 }
+			cost = 50
+			ai_will_do = { factor = 1.0 }
+		}
+	}
+	RKV_gen_army_chief = {
+		name = RKV_gen_army_chief
+		portraits = {
+			army = {
+				small = "GFX_idea_generic_army_europe_1"
+			}
+		}
+		advisor = {
+			slot = army_chief
+			idea_token = RKV_gen_army_chief
+			allowed = { original_tag = RKV }
+			traits = { army_chief_offensive_1 }
+			cost = 50
+			ai_will_do = { factor = 1.0 }
+		}
+	}
+	RKV_gen_navy_chief = {
+		name = RKV_gen_navy_chief
+		portraits = {
+			navy = {
+				small = "GFX_idea_generic_navy_europe_1"
+			}
+		}
+		advisor = {
+			slot = navy_chief
+			idea_token = RKV_gen_navy_chief
+			allowed = { original_tag = RKV }
+			traits = { navy_chief_maneuver_1 }
+			cost = 50
+			ai_will_do = { factor = 0.5 }
+		}
+	}
+	RKV_gen_air_chief = {
+		name = RKV_gen_air_chief
+		portraits = {
+			army = {
+				small = "GFX_idea_generic_air_europe_1"
+			}
+		}
+		advisor = {
+			slot = air_chief
+			idea_token = RKV_gen_air_chief
+			allowed = { original_tag = RKV }
+			traits = { air_chief_reform_1 }
+			cost = 50
+			ai_will_do = { factor = 1.0 }
+		}
+	}
+	SAO_gen_army_chief = {
+		name = SAO_gen_army_chief
+		portraits = {
+			army = {
+				small = "GFX_idea_generic_army_europe_1"
+			}
+		}
+		advisor = {
+			slot = army_chief
+			idea_token = SAO_gen_army_chief
+			allowed = { original_tag = SAO }
+			traits = { army_chief_morale_1 }
+			cost = 50
+			ai_will_do = { factor = 1.0 }
+		}
+	}
+	SAO_gen_navy_chief = {
+		name = SAO_gen_navy_chief
+		portraits = {
+			navy = {
+				small = "GFX_idea_generic_navy_europe_1"
+			}
+		}
+		advisor = {
+			slot = navy_chief
+			idea_token = SAO_gen_navy_chief
+			allowed = { original_tag = SAO }
+			traits = { navy_chief_maneuver_1 }
+			cost = 50
+			ai_will_do = { factor = 0.5 }
+		}
+	}
+	SAO_gen_air_chief = {
+		name = SAO_gen_air_chief
+		portraits = {
+			army = {
+				small = "GFX_idea_generic_air_europe_1"
+			}
+		}
+		advisor = {
+			slot = air_chief
+			idea_token = SAO_gen_air_chief
+			allowed = { original_tag = SAO }
+			traits = { air_chief_ground_support_1 }
+			cost = 50
+			ai_will_do = { factor = 1.0 }
+		}
+	}
+	SDL_gen_army_chief = {
+		name = SDL_gen_army_chief
+		portraits = {
+			army = {
+				small = "GFX_idea_generic_army_europe_1"
+			}
+		}
+		advisor = {
+			slot = army_chief
+			idea_token = SDL_gen_army_chief
+			allowed = { original_tag = SDL }
+			traits = { army_chief_organizational_1 }
+			cost = 50
+			ai_will_do = { factor = 1.0 }
+		}
+	}
+	SDL_gen_navy_chief = {
+		name = SDL_gen_navy_chief
+		portraits = {
+			navy = {
+				small = "GFX_idea_generic_navy_europe_1"
+			}
+		}
+		advisor = {
+			slot = navy_chief
+			idea_token = SDL_gen_navy_chief
+			allowed = { original_tag = SDL }
+			traits = { navy_chief_decisive_battle_1 }
+			cost = 50
+			ai_will_do = { factor = 0.5 }
+		}
+	}
+	SDL_gen_air_chief = {
+		name = SDL_gen_air_chief
+		portraits = {
+			army = {
+				small = "GFX_idea_generic_air_europe_1"
+			}
+		}
+		advisor = {
+			slot = air_chief
+			idea_token = SDL_gen_air_chief
+			allowed = { original_tag = SDL }
+			traits = { air_chief_all_weather_1 }
+			cost = 50
+			ai_will_do = { factor = 1.0 }
+		}
+	}
+	SKP_gen_army_chief = {
+		name = SKP_gen_army_chief
+		portraits = {
+			army = {
+				small = "GFX_idea_generic_army_europe_1"
+			}
+		}
+		advisor = {
+			slot = army_chief
+			idea_token = SKP_gen_army_chief
+			allowed = { original_tag = SKP }
+			traits = { army_chief_maneuver_1 }
+			cost = 50
+			ai_will_do = { factor = 1.0 }
+		}
+	}
+	SKP_gen_navy_chief = {
+		name = SKP_gen_navy_chief
+		portraits = {
+			navy = {
+				small = "GFX_idea_generic_navy_europe_1"
+			}
+		}
+		advisor = {
+			slot = navy_chief
+			idea_token = SKP_gen_navy_chief
+			allowed = { original_tag = SKP }
+			traits = { navy_chief_maneuver_1 }
+			cost = 50
+			ai_will_do = { factor = 0.5 }
+		}
+	}
+	SKP_gen_air_chief = {
+		name = SKP_gen_air_chief
+		portraits = {
+			army = {
+				small = "GFX_idea_generic_air_europe_1"
+			}
+		}
+		advisor = {
+			slot = air_chief
+			idea_token = SKP_gen_air_chief
+			allowed = { original_tag = SKP }
+			traits = { air_chief_old_guard }
+			cost = 50
+			ai_will_do = { factor = 1.0 }
+		}
+	}
+	SKR_gen_army_chief = {
+		name = SKR_gen_army_chief
+		portraits = {
+			army = {
+				small = "GFX_idea_generic_army_europe_1"
+			}
+		}
+		advisor = {
+			slot = army_chief
+			idea_token = SKR_gen_army_chief
+			allowed = { original_tag = SKR }
+			traits = { army_chief_drill_1 }
+			cost = 50
+			ai_will_do = { factor = 1.0 }
+		}
+	}
+	SKR_gen_navy_chief = {
+		name = SKR_gen_navy_chief
+		portraits = {
+			navy = {
+				small = "GFX_idea_generic_navy_europe_1"
+			}
+		}
+		advisor = {
+			slot = navy_chief
+			idea_token = SKR_gen_navy_chief
+			allowed = { original_tag = SKR }
+			traits = { navy_chief_decisive_battle_1 }
+			cost = 50
+			ai_will_do = { factor = 0.5 }
+		}
+	}
+	SKR_gen_air_chief = {
+		name = SKR_gen_air_chief
+		portraits = {
+			army = {
+				small = "GFX_idea_generic_air_europe_1"
+			}
+		}
+		advisor = {
+			slot = air_chief
+			idea_token = SKR_gen_air_chief
+			allowed = { original_tag = SKR }
+			traits = { air_chief_safety_1 }
+			cost = 50
+			ai_will_do = { factor = 1.0 }
+		}
+	}
+	SMN_gen_army_chief = {
+		name = SMN_gen_army_chief
+		portraits = {
+			army = {
+				small = "GFX_idea_generic_army_europe_1"
+			}
+		}
+		advisor = {
+			slot = army_chief
+			idea_token = SMN_gen_army_chief
+			allowed = { original_tag = SMN }
+			traits = { army_chief_organizational_1 }
+			cost = 50
+			ai_will_do = { factor = 1.0 }
+		}
+	}
+	SMN_gen_navy_chief = {
+		name = SMN_gen_navy_chief
+		portraits = {
+			navy = {
+				small = "GFX_idea_generic_navy_europe_1"
+			}
+		}
+		advisor = {
+			slot = navy_chief
+			idea_token = SMN_gen_navy_chief
+			allowed = { original_tag = SMN }
+			traits = { navy_chief_old_guard }
+			cost = 50
+			ai_will_do = { factor = 0.5 }
+		}
+	}
+	SMN_gen_air_chief = {
+		name = SMN_gen_air_chief
+		portraits = {
+			army = {
+				small = "GFX_idea_generic_air_europe_1"
+			}
+		}
+		advisor = {
+			slot = air_chief
+			idea_token = SMN_gen_air_chief
+			allowed = { original_tag = SMN }
+			traits = { air_chief_reform_1 }
+			cost = 50
+			ai_will_do = { factor = 1.0 }
+		}
+	}
+	SRA_gen_army_chief = {
+		name = SRA_gen_army_chief
+		portraits = {
+			army = {
+				small = "GFX_idea_generic_army_europe_1"
+			}
+		}
+		advisor = {
+			slot = army_chief
+			idea_token = SRA_gen_army_chief
+			allowed = { original_tag = SRA }
+			traits = { army_chief_defensive_1 }
+			cost = 50
+			ai_will_do = { factor = 1.0 }
+		}
+	}
+	SRA_gen_navy_chief = {
+		name = SRA_gen_navy_chief
+		portraits = {
+			navy = {
+				small = "GFX_idea_generic_navy_europe_1"
+			}
+		}
+		advisor = {
+			slot = navy_chief
+			idea_token = SRA_gen_navy_chief
+			allowed = { original_tag = SRA }
+			traits = { navy_chief_commerce_raiding_1 }
+			cost = 50
+			ai_will_do = { factor = 0.5 }
+		}
+	}
+	SRA_gen_air_chief = {
+		name = SRA_gen_air_chief
+		portraits = {
+			army = {
+				small = "GFX_idea_generic_air_europe_1"
+			}
+		}
+		advisor = {
+			slot = air_chief
+			idea_token = SRA_gen_air_chief
+			allowed = { original_tag = SRA }
+			traits = { air_chief_safety_1 }
+			cost = 50
+			ai_will_do = { factor = 1.0 }
+		}
+	}
+	SRB_gen_army_chief = {
+		name = SRB_gen_army_chief
+		portraits = {
+			army = {
+				small = "GFX_idea_generic_army_europe_1"
+			}
+		}
+		advisor = {
+			slot = army_chief
+			idea_token = SRB_gen_army_chief
+			allowed = { original_tag = SRB }
+			traits = { army_chief_planning_1 }
+			cost = 50
+			ai_will_do = { factor = 1.0 }
+		}
+	}
+	SRB_gen_navy_chief = {
+		name = SRB_gen_navy_chief
+		portraits = {
+			navy = {
+				small = "GFX_idea_generic_navy_europe_1"
+			}
+		}
+		advisor = {
+			slot = navy_chief
+			idea_token = SRB_gen_navy_chief
+			allowed = { original_tag = SRB }
+			traits = { navy_chief_decisive_battle_1 }
+			cost = 50
+			ai_will_do = { factor = 0.5 }
+		}
+	}
+	SRB_gen_air_chief = {
+		name = SRB_gen_air_chief
+		portraits = {
+			army = {
+				small = "GFX_idea_generic_air_europe_1"
+			}
+		}
+		advisor = {
+			slot = air_chief
+			idea_token = SRB_gen_air_chief
+			allowed = { original_tag = SRB }
+			traits = { air_chief_safety_1 }
+			cost = 50
+			ai_will_do = { factor = 1.0 }
+		}
+	}
+	STN_gen_army_chief = {
+		name = STN_gen_army_chief
+		portraits = {
+			army = {
+				small = "GFX_idea_generic_army_europe_1"
+			}
+		}
+		advisor = {
+			slot = army_chief
+			idea_token = STN_gen_army_chief
+			allowed = { original_tag = STN }
+			traits = { army_chief_defensive_1 }
+			cost = 50
+			ai_will_do = { factor = 1.0 }
+		}
+	}
+	STN_gen_navy_chief = {
+		name = STN_gen_navy_chief
+		portraits = {
+			navy = {
+				small = "GFX_idea_generic_navy_europe_1"
+			}
+		}
+		advisor = {
+			slot = navy_chief
+			idea_token = STN_gen_navy_chief
+			allowed = { original_tag = STN }
+			traits = { navy_chief_decisive_battle_1 }
+			cost = 50
+			ai_will_do = { factor = 0.5 }
+		}
+	}
+	STN_gen_air_chief = {
+		name = STN_gen_air_chief
+		portraits = {
+			army = {
+				small = "GFX_idea_generic_air_europe_1"
+			}
+		}
+		advisor = {
+			slot = air_chief
+			idea_token = STN_gen_air_chief
+			allowed = { original_tag = STN }
+			traits = { air_chief_reform_1 }
+			cost = 50
+			ai_will_do = { factor = 1.0 }
+		}
+	}
+	STR_gen_army_chief = {
+		name = STR_gen_army_chief
+		portraits = {
+			army = {
+				small = "GFX_idea_generic_army_europe_1"
+			}
+		}
+		advisor = {
+			slot = army_chief
+			idea_token = STR_gen_army_chief
+			allowed = { original_tag = STR }
+			traits = { army_chief_offensive_1 }
+			cost = 50
+			ai_will_do = { factor = 1.0 }
+		}
+	}
+	STR_gen_navy_chief = {
+		name = STR_gen_navy_chief
+		portraits = {
+			navy = {
+				small = "GFX_idea_generic_navy_europe_1"
+			}
+		}
+		advisor = {
+			slot = navy_chief
+			idea_token = STR_gen_navy_chief
+			allowed = { original_tag = STR }
+			traits = { navy_chief_commerce_raiding_1 }
+			cost = 50
+			ai_will_do = { factor = 0.5 }
+		}
+	}
+	STR_gen_air_chief = {
+		name = STR_gen_air_chief
+		portraits = {
+			army = {
+				small = "GFX_idea_generic_air_europe_1"
+			}
+		}
+		advisor = {
+			slot = air_chief
+			idea_token = STR_gen_air_chief
+			allowed = { original_tag = STR }
+			traits = { air_chief_reform_1 }
+			cost = 50
+			ai_will_do = { factor = 1.0 }
+		}
+	}
+	TRH_gen_army_chief = {
+		name = TRH_gen_army_chief
+		portraits = {
+			army = {
+				small = "GFX_idea_generic_army_europe_1"
+			}
+		}
+		advisor = {
+			slot = army_chief
+			idea_token = TRH_gen_army_chief
+			allowed = { original_tag = TRH }
+			traits = { army_chief_defensive_1 }
+			cost = 50
+			ai_will_do = { factor = 1.0 }
+		}
+	}
+	TRH_gen_navy_chief = {
+		name = TRH_gen_navy_chief
+		portraits = {
+			navy = {
+				small = "GFX_idea_generic_navy_europe_1"
+			}
+		}
+		advisor = {
+			slot = navy_chief
+			idea_token = TRH_gen_navy_chief
+			allowed = { original_tag = TRH }
+			traits = { navy_chief_decisive_battle_1 }
+			cost = 50
+			ai_will_do = { factor = 0.5 }
+		}
+	}
+	TRH_gen_air_chief = {
+		name = TRH_gen_air_chief
+		portraits = {
+			army = {
+				small = "GFX_idea_generic_air_europe_1"
+			}
+		}
+		advisor = {
+			slot = air_chief
+			idea_token = TRH_gen_air_chief
+			allowed = { original_tag = TRH }
+			traits = { air_chief_all_weather_1 }
+			cost = 50
+			ai_will_do = { factor = 1.0 }
+		}
+	}
+	UHR_gen_army_chief = {
+		name = UHR_gen_army_chief
+		portraits = {
+			army = {
+				small = "GFX_idea_generic_army_europe_1"
+			}
+		}
+		advisor = {
+			slot = army_chief
+			idea_token = UHR_gen_army_chief
+			allowed = { original_tag = UHR }
+			traits = { army_chief_morale_1 }
+			cost = 50
+			ai_will_do = { factor = 1.0 }
+		}
+	}
+	UHR_gen_navy_chief = {
+		name = UHR_gen_navy_chief
+		portraits = {
+			navy = {
+				small = "GFX_idea_generic_navy_europe_1"
+			}
+		}
+		advisor = {
+			slot = navy_chief
+			idea_token = UHR_gen_navy_chief
+			allowed = { original_tag = UHR }
+			traits = { navy_chief_commerce_raiding_1 }
+			cost = 50
+			ai_will_do = { factor = 0.5 }
+		}
+	}
+	UHR_gen_air_chief = {
+		name = UHR_gen_air_chief
+		portraits = {
+			army = {
+				small = "GFX_idea_generic_air_europe_1"
+			}
+		}
+		advisor = {
+			slot = air_chief
+			idea_token = UHR_gen_air_chief
+			allowed = { original_tag = UHR }
+			traits = { air_chief_all_weather_1 }
+			cost = 50
+			ai_will_do = { factor = 1.0 }
+		}
+	}
+	VLS_gen_army_chief = {
+		name = VLS_gen_army_chief
+		portraits = {
+			army = {
+				small = "GFX_idea_generic_army_europe_1"
+			}
+		}
+		advisor = {
+			slot = army_chief
+			idea_token = VLS_gen_army_chief
+			allowed = { original_tag = VLS }
+			traits = { army_chief_organizational_1 }
+			cost = 50
+			ai_will_do = { factor = 1.0 }
+		}
+	}
+	VLS_gen_navy_chief = {
+		name = VLS_gen_navy_chief
+		portraits = {
+			navy = {
+				small = "GFX_idea_generic_navy_europe_1"
+			}
+		}
+		advisor = {
+			slot = navy_chief
+			idea_token = VLS_gen_navy_chief
+			allowed = { original_tag = VLS }
+			traits = { navy_chief_naval_aviation_1 }
+			cost = 50
+			ai_will_do = { factor = 0.5 }
+		}
+	}
+	VLS_gen_air_chief = {
+		name = VLS_gen_air_chief
+		portraits = {
+			army = {
+				small = "GFX_idea_generic_air_europe_1"
+			}
+		}
+		advisor = {
+			slot = air_chief
+			idea_token = VLS_gen_air_chief
+			allowed = { original_tag = VLS }
+			traits = { air_chief_old_guard }
+			cost = 50
+			ai_will_do = { factor = 1.0 }
+		}
+	}
+	VMD_gen_army_chief = {
+		name = VMD_gen_army_chief
+		portraits = {
+			army = {
+				small = "GFX_idea_generic_army_europe_1"
+			}
+		}
+		advisor = {
+			slot = army_chief
+			idea_token = VMD_gen_army_chief
+			allowed = { original_tag = VMD }
+			traits = { army_chief_organizational_1 }
+			cost = 50
+			ai_will_do = { factor = 1.0 }
+		}
+	}
+	VMD_gen_navy_chief = {
+		name = VMD_gen_navy_chief
+		portraits = {
+			navy = {
+				small = "GFX_idea_generic_navy_europe_1"
+			}
+		}
+		advisor = {
+			slot = navy_chief
+			idea_token = VMD_gen_navy_chief
+			allowed = { original_tag = VMD }
+			traits = { navy_chief_commerce_raiding_1 }
+			cost = 50
+			ai_will_do = { factor = 0.5 }
+		}
+	}
+	VMD_gen_air_chief = {
+		name = VMD_gen_air_chief
+		portraits = {
+			army = {
+				small = "GFX_idea_generic_air_europe_1"
+			}
+		}
+		advisor = {
+			slot = air_chief
+			idea_token = VMD_gen_air_chief
+			allowed = { original_tag = VMD }
+			traits = { air_chief_old_guard }
+			cost = 50
+			ai_will_do = { factor = 1.0 }
+		}
+	}
+	VSH_gen_army_chief = {
+		name = VSH_gen_army_chief
+		portraits = {
+			army = {
+				small = "GFX_idea_generic_army_europe_1"
+			}
+		}
+		advisor = {
+			slot = army_chief
+			idea_token = VSH_gen_army_chief
+			allowed = { original_tag = VSH }
+			traits = { army_chief_drill_1 }
+			cost = 50
+			ai_will_do = { factor = 1.0 }
+		}
+	}
+	VSH_gen_navy_chief = {
+		name = VSH_gen_navy_chief
+		portraits = {
+			navy = {
+				small = "GFX_idea_generic_navy_europe_1"
+			}
+		}
+		advisor = {
+			slot = navy_chief
+			idea_token = VSH_gen_navy_chief
+			allowed = { original_tag = VSH }
+			traits = { navy_chief_naval_aviation_1 }
+			cost = 50
+			ai_will_do = { factor = 0.5 }
+		}
+	}
+	VSH_gen_air_chief = {
+		name = VSH_gen_air_chief
+		portraits = {
+			army = {
+				small = "GFX_idea_generic_air_europe_1"
+			}
+		}
+		advisor = {
+			slot = air_chief
+			idea_token = VSH_gen_air_chief
+			allowed = { original_tag = VSH }
+			traits = { air_chief_all_weather_1 }
+			cost = 50
+			ai_will_do = { factor = 1.0 }
+		}
+	}
+	VYN_gen_army_chief = {
+		name = VYN_gen_army_chief
+		portraits = {
+			army = {
+				small = "GFX_idea_generic_army_europe_1"
+			}
+		}
+		advisor = {
+			slot = army_chief
+			idea_token = VYN_gen_army_chief
+			allowed = { original_tag = VYN }
+			traits = { army_chief_planning_1 }
+			cost = 50
+			ai_will_do = { factor = 1.0 }
+		}
+	}
+	VYN_gen_navy_chief = {
+		name = VYN_gen_navy_chief
+		portraits = {
+			navy = {
+				small = "GFX_idea_generic_navy_europe_1"
+			}
+		}
+		advisor = {
+			slot = navy_chief
+			idea_token = VYN_gen_navy_chief
+			allowed = { original_tag = VYN }
+			traits = { navy_chief_commerce_raiding_1 }
+			cost = 50
+			ai_will_do = { factor = 0.5 }
+		}
+	}
+	VYN_gen_air_chief = {
+		name = VYN_gen_air_chief
+		portraits = {
+			army = {
+				small = "GFX_idea_generic_air_europe_1"
+			}
+		}
+		advisor = {
+			slot = air_chief
+			idea_token = VYN_gen_air_chief
+			allowed = { original_tag = VYN }
+			traits = { air_chief_ground_support_1 }
+			cost = 50
+			ai_will_do = { factor = 1.0 }
+		}
+	}
+	YVA_gen_army_chief = {
+		name = YVA_gen_army_chief
+		portraits = {
+			army = {
+				small = "GFX_idea_generic_army_europe_1"
+			}
+		}
+		advisor = {
+			slot = army_chief
+			idea_token = YVA_gen_army_chief
+			allowed = { original_tag = YVA }
+			traits = { army_chief_drill_1 }
+			cost = 50
+			ai_will_do = { factor = 1.0 }
+		}
+	}
+	YVA_gen_navy_chief = {
+		name = YVA_gen_navy_chief
+		portraits = {
+			navy = {
+				small = "GFX_idea_generic_navy_europe_1"
+			}
+		}
+		advisor = {
+			slot = navy_chief
+			idea_token = YVA_gen_navy_chief
+			allowed = { original_tag = YVA }
+			traits = { navy_chief_maneuver_1 }
+			cost = 50
+			ai_will_do = { factor = 0.5 }
+		}
+	}
+	YVA_gen_air_chief = {
+		name = YVA_gen_air_chief
+		portraits = {
+			army = {
+				small = "GFX_idea_generic_air_europe_1"
+			}
+		}
+		advisor = {
+			slot = air_chief
+			idea_token = YVA_gen_air_chief
+			allowed = { original_tag = YVA }
+			traits = { air_chief_reform_1 }
+			cost = 50
+			ai_will_do = { factor = 1.0 }
+		}
+	}
+	ZHK_gen_army_chief = {
+		name = ZHK_gen_army_chief
+		portraits = {
+			army = {
+				small = "GFX_idea_generic_army_europe_1"
+			}
+		}
+		advisor = {
+			slot = army_chief
+			idea_token = ZHK_gen_army_chief
+			allowed = { original_tag = ZHK }
+			traits = { army_chief_defensive_1 }
+			cost = 50
+			ai_will_do = { factor = 1.0 }
+		}
+	}
+	ZHK_gen_navy_chief = {
+		name = ZHK_gen_navy_chief
+		portraits = {
+			navy = {
+				small = "GFX_idea_generic_navy_europe_1"
+			}
+		}
+		advisor = {
+			slot = navy_chief
+			idea_token = ZHK_gen_navy_chief
+			allowed = { original_tag = ZHK }
+			traits = { navy_chief_decisive_battle_1 }
+			cost = 50
+			ai_will_do = { factor = 0.5 }
+		}
+	}
+	ZHK_gen_air_chief = {
+		name = ZHK_gen_air_chief
+		portraits = {
+			army = {
+				small = "GFX_idea_generic_air_europe_1"
+			}
+		}
+		advisor = {
+			slot = air_chief
+			idea_token = ZHK_gen_air_chief
+			allowed = { original_tag = ZHK }
+			traits = { air_chief_safety_1 }
+			cost = 50
+			ai_will_do = { factor = 1.0 }
+		}
+	}
+}

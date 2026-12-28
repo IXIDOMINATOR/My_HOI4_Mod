@@ -21,3 +21,7 @@ set_popularities = {
 }
 
 recruit_character = FT4_leader
+
+recruit_character = FT4_gen_army_chief
+recruit_character = FT4_gen_navy_chief
+recruit_character = FT4_gen_air_chief

@@ -1,0 +1,26 @@
+on_actions = {
+	on_startup = {
+		effect = {
+			HLN = {
+				every_owned_state = {
+					limit = { is_core_of = HLN }
+					add_building_construction = {
+						type = bunker
+						level = 1
+						instant_build = yes
+						province = {
+							all_provinces = yes
+							limit_to_border = yes
+						}
+					}
+				}
+			}
+			113 = {
+				add_dynamic_modifier = { modifier = HLN_fortress_city_modifier }
+			}
+			114 = {
+				add_dynamic_modifier = { modifier = HLN_fortress_city_modifier }
+			}
+		}
+	}
+}

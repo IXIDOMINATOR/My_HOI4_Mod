@@ -2,8 +2,8 @@
  PRK_formable_nations_category:0 "Formable Nations"
  PRK_formable_nations_category_desc:0 "By uniting historic borderlands and rival towns under a single banner, we can forge a stronger regional state."
  form_great_maidan:0 "Form Nation: Great Maidan"
- form_great_maidan_desc:0 "Unite the lands of Serednii Maidan, Hlynky, and Vyshnivtsi into a single sovereign commonwealth — the Great Maidan!"
- form_great_maidan_tt:0 "Gains §Gcores§! on all states of §YSerednii Maidan§!, §YHlynky§!, and §YVyshnivtsi§!, and changes our national flag and name to §YGreat Maidan§!."
+ form_great_maidan_desc:0 "Unite the lands of Serednii Maidan and Hlynky into a single sovereign commonwealth — the Great Maidan!"
+ form_great_maidan_tt:0 "Gains §Gcores§! on all states of §YSerednii Maidan§! and §YHlynky§!, and changes our national flag and name to §YGreat Maidan§!."
 
  GREAT_MAIDAN:0 "Great Maidan"
  GREAT_MAIDAN_DEF:0 "the Great Maidan"
