@@ -17,6 +17,7 @@ units = {
 		division_template = "Hlynky Guard Division"
 		start_experience_factor = 0.2
 		start_equipment_factor = 1.0
+		start_manpower_factor = 1.0
 	}
 	division = {
 		name = "2nd Hlynky Guard Division"
@@ -24,6 +25,7 @@ units = {
 		division_template = "Hlynky Guard Division"
 		start_experience_factor = 0.2
 		start_equipment_factor = 1.0
+		start_manpower_factor = 1.0
 	}
 	division = {
 		name = "3rd Hlynky Guard Division"
@@ -31,6 +33,7 @@ units = {
 		division_template = "Hlynky Guard Division"
 		start_experience_factor = 0.2
 		start_equipment_factor = 1.0
+		start_manpower_factor = 1.0
 	}
 	division = {
 		name = "4th Hlynky Guard Division"
@@ -38,6 +41,7 @@ units = {
 		division_template = "Hlynky Guard Division"
 		start_experience_factor = 0.2
 		start_equipment_factor = 1.0
+		start_manpower_factor = 1.0
 	}
 	division = {
 		name = "5th Hlynky Guard Division"
@@ -45,6 +49,7 @@ units = {
 		division_template = "Hlynky Guard Division"
 		start_experience_factor = 0.2
 		start_equipment_factor = 1.0
+		start_manpower_factor = 1.0
 	}
 	division = {
 		name = "6th Hlynky Guard Division"
@@ -52,6 +57,7 @@ units = {
 		division_template = "Hlynky Guard Division"
 		start_experience_factor = 0.2
 		start_equipment_factor = 1.0
+		start_manpower_factor = 1.0
 	}
 }
 
