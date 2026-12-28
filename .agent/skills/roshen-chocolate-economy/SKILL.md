@@ -35,7 +35,8 @@ This skill documents the **Roshen Chocolate Economy** in `mod/`, including popul
 
 ### 3. Battalion Upkeep, State Budget Allocation & Deficit
 - **Budget Allocation (`0..200%`, step `10%`, neutral at `100%`):**
-  - **Army (`roshen_army_funding`):** Base `0.30` Roshen/week per battalion, scaled by army doctrine ideas (`shared_army_professional_*` = `×1.4`, `shared_army_mass_mob_*` = `×0.8`, `shared_army_tdf_*` = `×0.6`). Scales `army_org_factor`, `army_attack_factor`, and `experience_gain_army_factor`.
+  - **Army (`roshen_army_funding`):** Base `0.30` Roshen/week per regular battalion, separated from Drone/NRK units (no double-counting in `reg_bats`), scaled by army doctrine ideas (`shared_army_professional_*` = `×1.4`, `shared_army_mass_mob_*` = `×0.8`, `shared_army_tdf_*` = `×0.6`). Scales `army_org_factor`, `army_attack_factor`, and `experience_gain_army_factor`.
+    - **Drone & NRK Upkeep (`roshen_drone_nrk_upkeep`):** Line battalions `fpv_drone_battalion` & `combat_nrk` = **`0.80` Roshen/week** (`0.60` for `combat_nrk` with `STR_army_of_nrk_tech` 25% discount); support companies `heavy_bomber_drone_company`, `uav_recon_company`, `nrk_logistics_company`, `ew_antidrone_company` = **`0.40` Roshen/week**. Included inside `roshen_regular_upkeep` and scaled by `roshen_army_funding`.
   - **Social Welfare (`roshen_social_funding`):** Base `roshen_total_pop * 0.0005`. Scales `stability_factor`, `monthly_population`, and **Migration Prestige** (`-15..+15`).
   - **Law Enforcement (`roshen_police_funding`):** Base `roshen_total_pop * 0.00035`. Scales `political_power_factor`, `resistance_growth`, and **Migration Crime** (`+15..-15`).
   - **Mercenary Wages (`roshen_merc_funding`):** Unlocked by `SHARED_ARMY_mercenaries` (`roshen_merc_budget_unlocked`). Base `1.20` Roshen/week per battalion (`mercenary_infantry`). Scales `army_org_factor` and `breakthrough_factor`.

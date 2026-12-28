@@ -55,13 +55,29 @@ This skill documents the shared, multinational gameplay systems of **My HOI4 Mod
 
 ---
 
-## 3. Realistic Drones & UGV/NRK Tech System (PLANNED)
-- **Dedicated Large Multinational Research Tab** modeled on real-world battlefield evolution:
-  1. **FPV Drones:** Civilian retrofits → serial kamikaze FPV → thermal/night FPV → fiber-optic FPV (EW-immune) → autonomous terminal guidance / AI swarms (`STR` *Project "Swarm"* specialty). Support company (`fpv_drone_company`).
-  2. **Heavy Bomber Drones ("Vampire" / Agro-Drones):** Retrofitted agro-drones → heavy night bombers → minelaying/relay platforms. Support company (`heavy_bomber_drone_company`: night combat, fort assault, defense).
-  3. **Fixed-Wing UAVs:** Tactical recon wings → artillery spotters → loitering munitions → long-range strike drones (cheap pilotless air wings + recon support company).
-  4. **UGVs / NRKs (Wheeled & Tracked):** Evac/logistics NRK support company (`casualty_trickleback` + supply) + **Combat NRK Line Battalion** (`50–100` operators instead of `1,000` infantry, higher equipment & Roshen upkeep; `STR` *Army of NRKs* specialty).
-  5. **EW & Anti-Drone Counter-Branch:** Essential balance counterplay (EW support company / anti-drone nets countering early radio drones, bypassed by fiber-optics & AI).
+## 3. Realistic Drones & UGV/NRK Tech System (IMPLEMENTED)
+
+### Core Files
+- **Technology Tags & GUI Tab:** `mod/common/technology_tags/00_technology.txt` (`drones_nrk_folder`, `prk_drones_tech`, `prk_fpv_tech`, `prk_bomber_drone_tech`, `prk_uav_tech`, `prk_nrk_tech`, `prk_ew_tech`), `mod/interface/countrytechtreeview.gui` (`drones_nrk_folder` tab at `x=378`, replacing hidden naval tabs), `mod/interface/prk_drones_nrk.gfx`, `mod/gfx/interface/techtree/techtree_drones_nrk_tab.dds` (`182×61`, 2 frames)
+- **Tech Tree:** `mod/common/technologies/prk_drones_nrk.txt` (21 visible techs across `2028–2035` + 2 hidden `STR` specialty techs `STR_project_swarm_tech`, `STR_army_of_nrk_tech`)
+- **Equipment:** `mod/common/units/equipment/prk_drones_equipment.txt`, `mod/common/units/equipment/prk_nrk_equipment.txt`, `mod/common/units/equipment/prk_uav_air_equipment.txt`
+- **Sub-Units:** `mod/common/units/prk_drones_nrk_units.txt` (ground line battalions & support companies), `mod/common/units/prk_drones_air.txt` (`prk_loitering_uav` CAS wing)
+- **EW Counterplay Engine (Variant B):** `mod/common/scripted_effects/prk_drones_ew_effects.txt`, `mod/common/dynamic_modifiers/prk_drones_ew_modifiers.txt`, `mod/common/on_actions/prk_drones_ew_on_actions.txt`
+- **Strupkiv Focus Hooks:** `mod/common/national_focus/STR_focus.txt` (`str_focus_tree_focus_46` *Project "Swarm"*, `str_focus_tree_focus_47` *Army of NRKs*)
+- **Localisation (UTF-8 BOM):** `mod/localisation/english/prk_drones_nrk_l_english.yml`
+- **5-Layer Red-Team Balance Auditor:** `tools/audit_drones_nrk.py` (static scanner, real 28-country baseline loader, named laws, 500-run fuzzer, 200-run 3-year Monte Carlo; must stay synced 1-to-1 with `prk_drones_ew_effects.txt` & `roshen_economy_effects.txt`)
+
+### Architecture & Unit Scale (Calibrated to `infantry = 50` manpower)
+1. **FPV Drones (Line Battalion `fpv_drone_battalion`, `8` manpower, width `1`, `0.80` Roshen/wk):** Civilian retrofits (`2028`) → Serial kamikaze (`2029`) → Thermal/night (`2031`) → Fiber-optic (`2032`, EW-immune) → Autonomous AI swarm (`2034`).
+2. **Heavy Bomber Drones (Support Company `heavy_bomber_drone_company`, `10` manpower, `0.40` Roshen/wk):** Retrofitted agro-drones (`2028`) → Heavy night bomber "Vampire" (`2030`) → Minelaying & relay platforms (`2032`).
+3. **Fixed-Wing UAVs (Hybrid Model):**
+   - *Tactical Recon ("Leleka" / "Shark"):* Support company `uav_recon_company` (`8` manpower, `0.40` Roshen/wk, no airfield needed, recon + artillery spotting).
+   - *Loitering Munitions (`2032`):* Pilotless CAS air wing `prk_loitering_uav` (`20`/wing, `1` manpower).
+   - *Deep-Strike One-Way UAVs "Liutyi" (`2034`):* `type = missile`, `one_use_only = yes` launched from `rocket_site`.
+   - 5 hub capitals (`OTN` 1, `OKC` 9, `KSR` 27, `HLS` 30, `STR` 49) start with `air_base = 1` (field launch strips).
+4. **UGVs / NRKs:** Logistics/evac support `nrk_logistics_company` (`6` manpower, `0.40` Roshen/wk) + **Combat NRK Line Battalion** `combat_nrk` (`6` manpower, width `2`, `0.80` Roshen/wk, or `0.60` with `STR_army_of_nrk_tech`). Wheeled (`2031`) → Tracked assault (`2033`) → Autonomous (`2035`).
+5. **EW & Anti-Drone Counter-Branch:** Support company `ew_antidrone_company` (`10` manpower, `0.40` Roshen/wk) + dynamic `prk_ew_suppression_modifier` (up to `-16%` attack / `-20%` breakthrough / `-0.06` coordination based on enemy EW tier vs. radio resilience × radio drone share). Fully bypassed by `fpv_fiber_optic`, `fpv_ai_swarm`, or `STR_project_swarm_tech`.
+- **Starting Tech Split (`2028`):** Regional leaders (`STR`, `OKC`, `HLS`, `KSR`, `OTN`) start with 1–2 tier-1 drone/EW techs; small villages start with `0`.
 
 ---
 
