@@ -8,7 +8,7 @@ STR_babianka_init = {
 		set_country_flag = STR_babianka_initialized
 		set_variable = { bbk_unrest = 35 }
 		set_variable = { bbk_raid_prep = 0 }
-		set_variable = { bbk_rebel_divs = 5 }
+		set_variable = { bbk_rebel_divs = 12 }
 		set_variable = { bbk_crisis_weeks = 0 }
 		STR_babianka_recalculate = yes
 	}
@@ -17,7 +17,7 @@ STR_babianka_init = {
 STR_babianka_recalculate = {
 	clamp_variable = { var = bbk_unrest min = 0 max = 100 }
 	clamp_variable = { var = bbk_raid_prep min = 0 max = 100 }
-	clamp_variable = { var = bbk_rebel_divs min = 5 max = 9 }
+	clamp_variable = { var = bbk_rebel_divs min = 12 max = 16 }
 	clamp_variable = { var = bbk_crisis_weeks min = 0 max = 8 }
 
 	# Sync 51-frame GUI bars (1..51)
@@ -141,6 +141,7 @@ STR_spawn_bbk_uprising = {
 
 		BBK = {
 			roshen_init_economy = yes
+			set_capital = { state = 88 }
 			add_ideas = BBK_freedom_fervor
 			if = {
 				limit = { NOT = { has_country_flag = BBK_template_created } }
@@ -150,46 +151,64 @@ STR_spawn_bbk_uprising = {
 					regiments = {
 						infantry = { x = 0 y = 0 }
 						infantry = { x = 0 y = 1 }
-						infantry = { x = 0 y = 2 }
-						infantry = { x = 1 y = 0 }
 					}
 				}
 			}
 		}
 
-		# Guarantee at least 1 garrison division in each key Babianka hub (87, 88, 89)
+		# Spread 12 two-battalion divisions across all 7 BBK states to block flanking gaps
 		if = {
 			limit = { 88 = { is_owned_by = BBK } }
 			88 = {
-				create_unit = {
-					division = "name = \"1st Babianka Militia\" division_template = \"Babianka Village Militia\" start_experience_factor = 0.30 start_equipment_factor = 1.0"
-					owner = BBK
-				}
+				create_unit = { division = "name = \"1st Babianka Militia\" division_template = \"Babianka Village Militia\" start_experience_factor = 0.30 start_equipment_factor = 1.0" owner = BBK prioritize_location = 11782 }
+				create_unit = { division = "name = \"2nd Babianka Militia\" division_template = \"Babianka Village Militia\" start_experience_factor = 0.25 start_equipment_factor = 1.0" owner = BBK prioritize_location = 11783 }
+				create_unit = { division = "name = \"3rd Babianka Militia\" division_template = \"Babianka Village Militia\" start_experience_factor = 0.25 start_equipment_factor = 1.0" owner = BBK prioritize_location = 11784 }
 			}
 		}
 		if = {
 			limit = { 87 = { is_owned_by = BBK } }
 			87 = {
-				create_unit = {
-					division = "name = \"2nd Babianka Militia\" division_template = \"Babianka Village Militia\" start_experience_factor = 0.30 start_equipment_factor = 1.0"
-					owner = BBK
-				}
+				create_unit = { division = "name = \"4th Babianka Militia\" division_template = \"Babianka Village Militia\" start_experience_factor = 0.30 start_equipment_factor = 1.0" owner = BBK prioritize_location = 11781 }
 			}
 		}
 		if = {
 			limit = { 89 = { is_owned_by = BBK } }
 			89 = {
-				create_unit = {
-					division = "name = \"3rd Babianka Militia\" division_template = \"Babianka Village Militia\" start_experience_factor = 0.30 start_equipment_factor = 1.0"
-					owner = BBK
-				}
+				create_unit = { division = "name = \"5th Babianka Militia\" division_template = \"Babianka Village Militia\" start_experience_factor = 0.30 start_equipment_factor = 1.0" owner = BBK prioritize_location = 11785 }
+			}
+		}
+		if = {
+			limit = { 431 = { is_owned_by = BBK } }
+			431 = {
+				create_unit = { division = "name = \"6th Babianka Militia\" division_template = \"Babianka Village Militia\" start_experience_factor = 0.25 start_equipment_factor = 1.0" owner = BBK prioritize_location = 7945 }
+				create_unit = { division = "name = \"7th Babianka Militia\" division_template = \"Babianka Village Militia\" start_experience_factor = 0.25 start_equipment_factor = 1.0" owner = BBK prioritize_location = 7946 }
+				create_unit = { division = "name = \"8th Babianka Militia\" division_template = \"Babianka Village Militia\" start_experience_factor = 0.25 start_equipment_factor = 1.0" owner = BBK prioritize_location = 7947 }
+			}
+		}
+		if = {
+			limit = { 517 = { is_owned_by = BBK } }
+			517 = {
+				create_unit = { division = "name = \"9th Babianka Militia\" division_template = \"Babianka Village Militia\" start_experience_factor = 0.25 start_equipment_factor = 1.0" owner = BBK prioritize_location = 7317 }
+				create_unit = { division = "name = \"10th Babianka Militia\" division_template = \"Babianka Village Militia\" start_experience_factor = 0.25 start_equipment_factor = 1.0" owner = BBK prioritize_location = 7319 }
+			}
+		}
+		if = {
+			limit = { 449 = { is_owned_by = BBK } }
+			449 = {
+				create_unit = { division = "name = \"11th Babianka Militia\" division_template = \"Babianka Village Militia\" start_experience_factor = 0.25 start_equipment_factor = 1.0" owner = BBK prioritize_location = 7778 }
+			}
+		}
+		if = {
+			limit = { 160 = { is_owned_by = BBK } }
+			160 = {
+				create_unit = { division = "name = \"12th Babianka Militia\" division_template = \"Babianka Village Militia\" start_experience_factor = 0.25 start_equipment_factor = 1.0" owner = BBK prioritize_location = 10873 }
 			}
 		}
 
-		# Spawn remaining rebel divisions (total bbk_rebel_divs = 5..9)
+		# Spawn extra covert-supported divisions (OTN/FRU intervention: total 12..16)
 		set_temp_variable = { t_bbk_spawn = STR.bbk_rebel_divs }
-		clamp_temp_variable = { var = t_bbk_spawn min = 5 max = 9 }
-		subtract_from_temp_variable = { t_bbk_spawn = 3 }
+		clamp_temp_variable = { var = t_bbk_spawn min = 12 max = 16 }
+		subtract_from_temp_variable = { t_bbk_spawn = 12 }
 		while_loop_effect = {
 			limit = { check_variable = { var = t_bbk_spawn value = 0 compare = greater_than } }
 			subtract_from_temp_variable = { t_bbk_spawn = 1 }
@@ -199,15 +218,17 @@ STR_spawn_bbk_uprising = {
 					create_unit = {
 						division = "name = \"Babianka Reserve Militia\" division_template = \"Babianka Village Militia\" start_experience_factor = 0.25 start_equipment_factor = 1.0"
 						owner = BBK
+						prioritize_location = 11782
 					}
 				}
 			}
 			else_if = {
-				limit = { 87 = { is_owned_by = BBK } }
-				87 = {
+				limit = { 431 = { is_owned_by = BBK } }
+				431 = {
 					create_unit = {
 						division = "name = \"Babianka Reserve Militia\" division_template = \"Babianka Village Militia\" start_experience_factor = 0.25 start_equipment_factor = 1.0"
 						owner = BBK
+						prioritize_location = 7948
 					}
 				}
 			}

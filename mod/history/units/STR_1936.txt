@@ -31,21 +31,21 @@ units = {
 	}
 	division = {
 		name = "4th Strupkiv Infantry Division"
-		location = 11781
+		location = 11524
 		division_template = "Strupkiv Infantry Division"
 		start_experience_factor = 0.2
 		start_equipment_factor = 1.0
 	}
 	division = {
 		name = "5th Strupkiv Infantry Division"
-		location = 11782
+		location = 11527
 		division_template = "Strupkiv Infantry Division"
 		start_experience_factor = 0.2
 		start_equipment_factor = 1.0
 	}
 	division = {
 		name = "6th Strupkiv Infantry Division"
-		location = 11785
+		location = 8705
 		division_template = "Strupkiv Infantry Division"
 		start_experience_factor = 0.2
 		start_equipment_factor = 1.0
