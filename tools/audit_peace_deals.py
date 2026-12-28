@@ -58,6 +58,8 @@ class CountryState:
     casualties_k: float = 0.0
     occupied_by_others: int = 0
     war_enemies: int = 1
+    is_minor_faction_member: bool = False
+    is_subject: bool = False
 
 
 @dataclass
@@ -261,13 +263,18 @@ def evaluate_peace_deal(us: CountryState, enemy: CountryState, deal: DealDraft) 
     str_ratio = our_eff_divs / en_eff_divs
     acc_strength = round(clamp((str_ratio - 1.0) * 16.0, -20.0, 22.0) * combat_proof)
     acc_opinion = round(clamp(enemy.opinion_of_other * 0.15, -15.0, 15.0))
+    acc_faction = -45 if enemy.is_minor_faction_member else 0
     acc_cost = -net_cost
+
+    valid_annex = not (enemy.total_states >= 1 and len(deal.demanded_states) >= enemy.total_states)
+    valid_subject = (not us.is_subject) and (not enemy.is_subject)
+    valid_vassal = not (deal.vassal == 1 and (enemy.is_subject or enemy.is_minor_faction_member))
 
     total = round(
         acc_base + freshness + acc_we + acc_surrender + acc_stalemate
-        + acc_strength + acc_opinion + unocc_pen + homeland_core_pen + existential_pen + acc_cost
+        + acc_strength + acc_opinion + acc_faction + unocc_pen + homeland_core_pen + existential_pen + acc_cost
     )
-    accepted = solvent and (total >= 0)
+    accepted = solvent and valid_annex and valid_subject and valid_vassal and (total >= 0)
     return {
         "solvent": solvent,
         "reason": reason,
@@ -371,7 +378,7 @@ def load_real_mod_countries() -> Dict[str, dict]:
 # ==============================================================================
 
 def run_named_scenarios(mod_db: Dict[str, dict]) -> int:
-    print("\n=== LAYER 3: 41 NAMED GEOPOLITICAL, EXPLOIT, ETHIOPIA & MULTINATIONAL SCENARIOS ===")
+    print("\n=== LAYER 3: 46 NAMED GEOPOLITICAL, EXPLOIT, ETHIOPIA & ALLIANCE SCENARIOS ===")
 
     def mk(tag: str, occ=0, roshen=100.0, deficit=False, we=0.0, surr=0.0, wks=0, stale=0, ws=0.45, stab=0.50, op=-80, divs_override=None, occ_others=0, enemies=1):
         info = mod_db.get(tag, {"states": 10, "pop_k": 15.0, "divs": 10})
@@ -545,6 +552,24 @@ def run_named_scenarios(mod_db: Dict[str, dict]) -> int:
          mk("STR", we=15, wks=18, stale=0),
          mk("HLS", occ=25, occ_others=20, we=85, surr=0.75, wks=18, stale=0, enemies=3, divs_override=8),
          DealDraft(demanded_states=[st_hls_core_occ, st_occ_claim])),
+
+        # --- Cat 8: Alliances, Puppets & Full-Annex Guard (4) ---
+        ("ALLY-01: Direct negotiation with enemy puppet is blocked", False,
+         mk("STR", we=15, wks=14, stale=4),
+         CountryState("MLD", 4, 2, 4, 50, False, 60, 0.50, 14, 4, 0.40, is_subject=True),
+         DealDraft()),
+        ("ALLY-02: Minor faction member resists separate peace (-25 faction backing) while leader undefeated", False,
+         mk("STR", we=20, wks=14, stale=6),
+         CountryState("BDN", 7, 1, 6, 80, False, 35, 0.12, 14, 6, 0.50, is_minor_faction_member=True),
+         DealDraft(demanded_states=[st_occ_claim])),
+        ("ALLY-03: Vassalizing a faction member via separate peace is blocked", False,
+         mk("STR", we=10, wks=18, stale=0),
+         CountryState("BDN", 7, 6, 1, -20, True, 90, 0.90, 18, 0, 0.15, is_minor_faction_member=True),
+         DealDraft(vassal=1)),
+        ("ALLY-04: Demanding ALL states of a country via conditional peace is blocked (must leave >=1 state)", False,
+         mk("STR", we=10, wks=18, stale=0),
+         CountryState("BDN", 2, 2, 1, -20, True, 90, 0.90, 18, 0, 0.15),
+         DealDraft(demanded_states=[st_occ_claim, st_occ])),
 
         # --- Cat 6: War Exhaustion Trajectory Sanity Checks (6) ---
         # Checked right after loop below!

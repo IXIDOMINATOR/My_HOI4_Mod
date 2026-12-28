@@ -45,7 +45,14 @@ scripted_gui = {
 		triggers = {
 			btn_send_offer_click_enabled = {
 				check_variable = { var = prk_pd_solvent value = 1 compare = equals }
+				check_variable = { var = prk_pd_valid_annex value = 1 compare = equals }
 				check_variable = { var = prk_pd_acceptance value = 0 compare = greater_than_or_equals }
+			}
+			btn_toggle_vassal_click_enabled = {
+				var:prk_pd_target = {
+					is_subject = no
+					is_in_faction = no
+				}
 			}
 		}
 

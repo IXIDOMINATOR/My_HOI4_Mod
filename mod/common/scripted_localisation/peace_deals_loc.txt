@@ -129,6 +129,10 @@ defined_text = {
 		localization_key = PRK_PD_INSOLVENT
 	}
 	text = {
+		trigger = { check_variable = { var = prk_pd_valid_annex value = 0 compare = equals } }
+		localization_key = PRK_PD_FULL_ANNEX_BLOCKED
+	}
+	text = {
 		trigger = { check_variable = { var = prk_pd_acceptance value = 0 compare = greater_than_or_equals } }
 		localization_key = PRK_PD_WILL_ACCEPT
 	}

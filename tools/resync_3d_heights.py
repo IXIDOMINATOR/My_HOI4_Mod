@@ -138,8 +138,8 @@ def main():
     house_files = sorted(Path(p) for p in glob.glob(str(HOUSES_BAKED_DIR / "*.mesh")))
     for fp in house_files:
         ent = fp.stem + "_entity"
-        update_mesh_file(fp, delta_h, old_anchors[ent], new_anchors[ent], rigid_item_verts=42)
-    print(f"Resynced {len(house_files)} house/barn baked .mesh chunks (rigid 42-vert shift)")
+        update_mesh_file(fp, delta_h, old_anchors[ent], new_anchors[ent], rigid_item_verts=30)
+    print(f"Resynced {len(house_files)} house/barn baked .mesh chunks (rigid 30-vert shift)")
 
     road_files = sorted(Path(p) for p in glob.glob(str(ROADS_BAKED_DIR / "*.mesh")))
     for fp in road_files:

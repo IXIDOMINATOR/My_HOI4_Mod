@@ -119,1866 +119,6 @@ type={
 	}
 }
 type={
-	type="baked_house_small_0_0_0_entity"
-	use_animation=no
-	scale=1.000000
-	always_visible=yes
-	object={
-		name="baked_house_small_0_0_0_0"
-		position={
-			664.62 10.36 1632.11 
-		}
-		rotation={
-			0 0.00 0 
-		}
-	}
-}
-type={
-	type="baked_house_small_0_1_0_entity"
-	use_animation=no
-	scale=1.000000
-	always_visible=yes
-	object={
-		name="baked_house_small_0_1_0_0"
-		position={
-			723.42 11.60 1162.38 
-		}
-		rotation={
-			0 0.00 0 
-		}
-	}
-}
-type={
-	type="baked_house_small_0_2_0_entity"
-	use_animation=no
-	scale=1.000000
-	always_visible=yes
-	object={
-		name="baked_house_small_0_2_0_0"
-		position={
-			691.46 12.66 892.83 
-		}
-		rotation={
-			0 0.00 0 
-		}
-	}
-}
-type={
-	type="baked_house_small_0_2_1_entity"
-	use_animation=no
-	scale=1.000000
-	always_visible=yes
-	object={
-		name="baked_house_small_0_2_1_0"
-		position={
-			711.21 13.29 823.40 
-		}
-		rotation={
-			0 0.00 0 
-		}
-	}
-}
-type={
-	type="baked_house_small_0_3_0_entity"
-	use_animation=no
-	scale=1.000000
-	always_visible=yes
-	object={
-		name="baked_house_small_0_3_0_0"
-		position={
-			829.55 14.26 416.40 
-		}
-		rotation={
-			0 0.00 0 
-		}
-	}
-}
-type={
-	type="baked_house_small_1_0_0_entity"
-	use_animation=no
-	scale=1.000000
-	always_visible=yes
-	object={
-		name="baked_house_small_1_0_0_0"
-		position={
-			1039.38 10.09 1571.98 
-		}
-		rotation={
-			0 0.00 0 
-		}
-	}
-}
-type={
-	type="baked_house_small_1_1_0_entity"
-	use_animation=no
-	scale=1.000000
-	always_visible=yes
-	object={
-		name="baked_house_small_1_1_0_0"
-		position={
-			1017.10 10.39 1203.39 
-		}
-		rotation={
-			0 0.00 0 
-		}
-	}
-}
-type={
-	type="baked_house_small_1_2_0_entity"
-	use_animation=no
-	scale=1.000000
-	always_visible=yes
-	object={
-		name="baked_house_small_1_2_0_0"
-		position={
-			1072.95 13.33 790.48 
-		}
-		rotation={
-			0 0.00 0 
-		}
-	}
-}
-type={
-	type="baked_house_small_1_3_0_entity"
-	use_animation=no
-	scale=1.000000
-	always_visible=yes
-	object={
-		name="baked_house_small_1_3_0_0"
-		position={
-			986.21 11.58 433.95 
-		}
-		rotation={
-			0 0.00 0 
-		}
-	}
-}
-type={
-	type="baked_house_small_1_3_1_entity"
-	use_animation=no
-	scale=1.000000
-	always_visible=yes
-	object={
-		name="baked_house_small_1_3_1_0"
-		position={
-			1041.79 11.16 448.92 
-		}
-		rotation={
-			0 0.00 0 
-		}
-	}
-}
-type={
-	type="baked_house_small_2_0_0_entity"
-	use_animation=no
-	scale=1.000000
-	always_visible=yes
-	object={
-		name="baked_house_small_2_0_0_0"
-		position={
-			1385.24 9.98 1654.76 
-		}
-		rotation={
-			0 0.00 0 
-		}
-	}
-}
-type={
-	type="baked_house_small_2_1_0_entity"
-	use_animation=no
-	scale=1.000000
-	always_visible=yes
-	object={
-		name="baked_house_small_2_1_0_0"
-		position={
-			1280.64 10.31 1238.17 
-		}
-		rotation={
-			0 0.00 0 
-		}
-	}
-}
-type={
-	type="baked_house_small_2_2_0_entity"
-	use_animation=no
-	scale=1.000000
-	always_visible=yes
-	object={
-		name="baked_house_small_2_2_0_0"
-		position={
-			1379.76 12.18 835.92 
-		}
-		rotation={
-			0 0.00 0 
-		}
-	}
-}
-type={
-	type="baked_house_small_2_3_0_entity"
-	use_animation=no
-	scale=1.000000
-	always_visible=yes
-	object={
-		name="baked_house_small_2_3_0_0"
-		position={
-			1330.19 10.63 503.87 
-		}
-		rotation={
-			0 0.00 0 
-		}
-	}
-}
-type={
-	type="baked_house_small_2_3_1_entity"
-	use_animation=no
-	scale=1.000000
-	always_visible=yes
-	object={
-		name="baked_house_small_2_3_1_0"
-		position={
-			1316.14 10.46 549.19 
-		}
-		rotation={
-			0 0.00 0 
-		}
-	}
-}
-type={
-	type="baked_house_small_3_0_0_entity"
-	use_animation=no
-	scale=1.000000
-	always_visible=yes
-	object={
-		name="baked_house_small_3_0_0_0"
-		position={
-			1688.34 9.81 1495.07 
-		}
-		rotation={
-			0 0.00 0 
-		}
-	}
-}
-type={
-	type="baked_house_small_3_1_0_entity"
-	use_animation=no
-	scale=1.000000
-	always_visible=yes
-	object={
-		name="baked_house_small_3_1_0_0"
-		position={
-			1695.57 10.13 1266.22 
-		}
-		rotation={
-			0 0.00 0 
-		}
-	}
-}
-type={
-	type="baked_house_small_3_2_0_entity"
-	use_animation=no
-	scale=1.000000
-	always_visible=yes
-	object={
-		name="baked_house_small_3_2_0_0"
-		position={
-			1718.96 10.30 705.71 
-		}
-		rotation={
-			0 0.00 0 
-		}
-	}
-}
-type={
-	type="baked_house_small_3_3_0_entity"
-	use_animation=no
-	scale=1.000000
-	always_visible=yes
-	object={
-		name="baked_house_small_3_3_0_0"
-		position={
-			1705.91 10.38 377.75 
-		}
-		rotation={
-			0 0.00 0 
-		}
-	}
-}
-type={
-	type="baked_house_small_4_0_0_entity"
-	use_animation=no
-	scale=1.000000
-	always_visible=yes
-	object={
-		name="baked_house_small_4_0_0_0"
-		position={
-			1956.32 9.93 1482.10 
-		}
-		rotation={
-			0 0.00 0 
-		}
-	}
-}
-type={
-	type="baked_house_small_4_1_0_entity"
-	use_animation=no
-	scale=1.000000
-	always_visible=yes
-	object={
-		name="baked_house_small_4_1_0_0"
-		position={
-			2020.60 10.18 1191.84 
-		}
-		rotation={
-			0 0.00 0 
-		}
-	}
-}
-type={
-	type="baked_house_small_4_2_0_entity"
-	use_animation=no
-	scale=1.000000
-	always_visible=yes
-	object={
-		name="baked_house_small_4_2_0_0"
-		position={
-			2039.85 9.81 798.89 
-		}
-		rotation={
-			0 0.00 0 
-		}
-	}
-}
-type={
-	type="baked_house_small_4_3_0_entity"
-	use_animation=no
-	scale=1.000000
-	always_visible=yes
-	object={
-		name="baked_house_small_4_3_0_0"
-		position={
-			2085.35 9.99 454.64 
-		}
-		rotation={
-			0 0.00 0 
-		}
-	}
-}
-type={
-	type="baked_house_small_4_3_1_entity"
-	use_animation=no
-	scale=1.000000
-	always_visible=yes
-	object={
-		name="baked_house_small_4_3_1_0"
-		position={
-			2074.79 9.99 456.80 
-		}
-		rotation={
-			0 0.00 0 
-		}
-	}
-}
-type={
-	type="baked_house_small_5_0_0_entity"
-	use_animation=no
-	scale=1.000000
-	always_visible=yes
-	object={
-		name="baked_house_small_5_0_0_0"
-		position={
-			2393.11 10.02 1704.47 
-		}
-		rotation={
-			0 0.00 0 
-		}
-	}
-}
-type={
-	type="baked_house_small_5_1_0_entity"
-	use_animation=no
-	scale=1.000000
-	always_visible=yes
-	object={
-		name="baked_house_small_5_1_0_0"
-		position={
-			2275.22 10.23 1148.55 
-		}
-		rotation={
-			0 0.00 0 
-		}
-	}
-}
-type={
-	type="baked_house_small_5_1_1_entity"
-	use_animation=no
-	scale=1.000000
-	always_visible=yes
-	object={
-		name="baked_house_small_5_1_1_0"
-		position={
-			2451.32 10.04 1264.25 
-		}
-		rotation={
-			0 0.00 0 
-		}
-	}
-}
-type={
-	type="baked_house_small_5_2_0_entity"
-	use_animation=no
-	scale=1.000000
-	always_visible=yes
-	object={
-		name="baked_house_small_5_2_0_0"
-		position={
-			2336.11 10.11 768.24 
-		}
-		rotation={
-			0 0.00 0 
-		}
-	}
-}
-type={
-	type="baked_house_small_5_3_0_entity"
-	use_animation=no
-	scale=1.000000
-	always_visible=yes
-	object={
-		name="baked_house_small_5_3_0_0"
-		position={
-			2354.72 9.90 448.46 
-		}
-		rotation={
-			0 0.00 0 
-		}
-	}
-}
-type={
-	type="baked_house_small_5_3_1_entity"
-	use_animation=no
-	scale=1.000000
-	always_visible=yes
-	object={
-		name="baked_house_small_5_3_1_0"
-		position={
-			2321.84 9.79 429.78 
-		}
-		rotation={
-			0 0.00 0 
-		}
-	}
-}
-type={
-	type="baked_house_small_5_3_2_entity"
-	use_animation=no
-	scale=1.000000
-	always_visible=yes
-	object={
-		name="baked_house_small_5_3_2_0"
-		position={
-			2354.31 9.86 389.49 
-		}
-		rotation={
-			0 0.00 0 
-		}
-	}
-}
-type={
-	type="baked_house_med_0_0_0_entity"
-	use_animation=no
-	scale=1.000000
-	always_visible=yes
-	object={
-		name="baked_house_med_0_0_0_0"
-		position={
-			668.80 10.36 1634.44 
-		}
-		rotation={
-			0 0.00 0 
-		}
-	}
-}
-type={
-	type="baked_house_med_0_1_0_entity"
-	use_animation=no
-	scale=1.000000
-	always_visible=yes
-	object={
-		name="baked_house_med_0_1_0_0"
-		position={
-			717.85 11.27 1175.92 
-		}
-		rotation={
-			0 0.00 0 
-		}
-	}
-}
-type={
-	type="baked_house_med_0_1_1_entity"
-	use_animation=no
-	scale=1.000000
-	always_visible=yes
-	object={
-		name="baked_house_med_0_1_1_0"
-		position={
-			729.28 12.04 1140.07 
-		}
-		rotation={
-			0 0.00 0 
-		}
-	}
-}
-type={
-	type="baked_house_med_0_2_0_entity"
-	use_animation=no
-	scale=1.000000
-	always_visible=yes
-	object={
-		name="baked_house_med_0_2_0_0"
-		position={
-			723.47 12.39 891.83 
-		}
-		rotation={
-			0 0.00 0 
-		}
-	}
-}
-type={
-	type="baked_house_med_0_2_1_entity"
-	use_animation=no
-	scale=1.000000
-	always_visible=yes
-	object={
-		name="baked_house_med_0_2_1_0"
-		position={
-			672.42 12.79 850.07 
-		}
-		rotation={
-			0 0.00 0 
-		}
-	}
-}
-type={
-	type="baked_house_med_0_2_2_entity"
-	use_animation=no
-	scale=1.000000
-	always_visible=yes
-	object={
-		name="baked_house_med_0_2_2_0"
-		position={
-			735.18 12.96 843.73 
-		}
-		rotation={
-			0 0.00 0 
-		}
-	}
-}
-type={
-	type="baked_house_med_0_3_0_entity"
-	use_animation=no
-	scale=1.000000
-	always_visible=yes
-	object={
-		name="baked_house_med_0_3_0_0"
-		position={
-			831.49 14.13 416.96 
-		}
-		rotation={
-			0 0.00 0 
-		}
-	}
-}
-type={
-	type="baked_house_med_1_0_0_entity"
-	use_animation=no
-	scale=1.000000
-	always_visible=yes
-	object={
-		name="baked_house_med_1_0_0_0"
-		position={
-			1048.95 10.09 1561.08 
-		}
-		rotation={
-			0 0.00 0 
-		}
-	}
-}
-type={
-	type="baked_house_med_1_0_1_entity"
-	use_animation=no
-	scale=1.000000
-	always_visible=yes
-	object={
-		name="baked_house_med_1_0_1_0"
-		position={
-			1022.34 10.08 1600.98 
-		}
-		rotation={
-			0 0.00 0 
-		}
-	}
-}
-type={
-	type="baked_house_med_1_1_0_entity"
-	use_animation=no
-	scale=1.000000
-	always_visible=yes
-	object={
-		name="baked_house_med_1_1_0_0"
-		position={
-			1027.18 10.39 1196.74 
-		}
-		rotation={
-			0 0.00 0 
-		}
-	}
-}
-type={
-	type="baked_house_med_1_2_0_entity"
-	use_animation=no
-	scale=1.000000
-	always_visible=yes
-	object={
-		name="baked_house_med_1_2_0_0"
-		position={
-			1071.80 13.27 796.28 
-		}
-		rotation={
-			0 0.00 0 
-		}
-	}
-}
-type={
-	type="baked_house_med_1_3_0_entity"
-	use_animation=no
-	scale=1.000000
-	always_visible=yes
-	object={
-		name="baked_house_med_1_3_0_0"
-		position={
-			1004.09 11.82 431.25 
-		}
-		rotation={
-			0 0.00 0 
-		}
-	}
-}
-type={
-	type="baked_house_med_1_3_1_entity"
-	use_animation=no
-	scale=1.000000
-	always_visible=yes
-	object={
-		name="baked_house_med_1_3_1_0"
-		position={
-			974.01 11.57 444.53 
-		}
-		rotation={
-			0 0.00 0 
-		}
-	}
-}
-type={
-	type="baked_house_med_2_0_0_entity"
-	use_animation=no
-	scale=1.000000
-	always_visible=yes
-	object={
-		name="baked_house_med_2_0_0_0"
-		position={
-			1383.52 9.97 1665.51 
-		}
-		rotation={
-			0 0.00 0 
-		}
-	}
-}
-type={
-	type="baked_house_med_2_1_0_entity"
-	use_animation=no
-	scale=1.000000
-	always_visible=yes
-	object={
-		name="baked_house_med_2_1_0_0"
-		position={
-			1282.39 10.33 1226.55 
-		}
-		rotation={
-			0 0.00 0 
-		}
-	}
-}
-type={
-	type="baked_house_med_2_2_0_entity"
-	use_animation=no
-	scale=1.000000
-	always_visible=yes
-	object={
-		name="baked_house_med_2_2_0_0"
-		position={
-			1376.97 12.08 839.67 
-		}
-		rotation={
-			0 0.00 0 
-		}
-	}
-}
-type={
-	type="baked_house_med_2_3_0_entity"
-	use_animation=no
-	scale=1.000000
-	always_visible=yes
-	object={
-		name="baked_house_med_2_3_0_0"
-		position={
-			1340.32 11.12 537.36 
-		}
-		rotation={
-			0 0.00 0 
-		}
-	}
-}
-type={
-	type="baked_house_med_2_3_1_entity"
-	use_animation=no
-	scale=1.000000
-	always_visible=yes
-	object={
-		name="baked_house_med_2_3_1_0"
-		position={
-			1311.36 14.55 424.38 
-		}
-		rotation={
-			0 0.00 0 
-		}
-	}
-}
-type={
-	type="baked_house_med_3_0_0_entity"
-	use_animation=no
-	scale=1.000000
-	always_visible=yes
-	object={
-		name="baked_house_med_3_0_0_0"
-		position={
-			1686.45 9.78 1489.67 
-		}
-		rotation={
-			0 0.00 0 
-		}
-	}
-}
-type={
-	type="baked_house_med_3_0_1_entity"
-	use_animation=no
-	scale=1.000000
-	always_visible=yes
-	object={
-		name="baked_house_med_3_0_1_0"
-		position={
-			1670.01 9.78 1520.41 
-		}
-		rotation={
-			0 0.00 0 
-		}
-	}
-}
-type={
-	type="baked_house_med_3_1_0_entity"
-	use_animation=no
-	scale=1.000000
-	always_visible=yes
-	object={
-		name="baked_house_med_3_1_0_0"
-		position={
-			1709.97 10.06 1269.83 
-		}
-		rotation={
-			0 0.00 0 
-		}
-	}
-}
-type={
-	type="baked_house_med_3_1_1_entity"
-	use_animation=no
-	scale=1.000000
-	always_visible=yes
-	object={
-		name="baked_house_med_3_1_1_0"
-		position={
-			1684.28 10.23 1230.49 
-		}
-		rotation={
-			0 0.00 0 
-		}
-	}
-}
-type={
-	type="baked_house_med_3_2_0_entity"
-	use_animation=no
-	scale=1.000000
-	always_visible=yes
-	object={
-		name="baked_house_med_3_2_0_0"
-		position={
-			1716.37 10.30 704.18 
-		}
-		rotation={
-			0 0.00 0 
-		}
-	}
-}
-type={
-	type="baked_house_med_3_3_0_entity"
-	use_animation=no
-	scale=1.000000
-	always_visible=yes
-	object={
-		name="baked_house_med_3_3_0_0"
-		position={
-			1711.81 10.36 360.58 
-		}
-		rotation={
-			0 0.00 0 
-		}
-	}
-}
-type={
-	type="baked_house_med_3_3_1_entity"
-	use_animation=no
-	scale=1.000000
-	always_visible=yes
-	object={
-		name="baked_house_med_3_3_1_0"
-		position={
-			1698.49 10.41 420.77 
-		}
-		rotation={
-			0 0.00 0 
-		}
-	}
-}
-type={
-	type="baked_house_med_4_0_0_entity"
-	use_animation=no
-	scale=1.000000
-	always_visible=yes
-	object={
-		name="baked_house_med_4_0_0_0"
-		position={
-			1949.29 9.83 1485.59 
-		}
-		rotation={
-			0 0.00 0 
-		}
-	}
-}
-type={
-	type="baked_house_med_4_1_0_entity"
-	use_animation=no
-	scale=1.000000
-	always_visible=yes
-	object={
-		name="baked_house_med_4_1_0_0"
-		position={
-			2027.34 10.14 1189.24 
-		}
-		rotation={
-			0 0.00 0 
-		}
-	}
-}
-type={
-	type="baked_house_med_4_2_0_entity"
-	use_animation=no
-	scale=1.000000
-	always_visible=yes
-	object={
-		name="baked_house_med_4_2_0_0"
-		position={
-			2034.01 9.97 806.21 
-		}
-		rotation={
-			0 0.00 0 
-		}
-	}
-}
-type={
-	type="baked_house_med_4_3_0_entity"
-	use_animation=no
-	scale=1.000000
-	always_visible=yes
-	object={
-		name="baked_house_med_4_3_0_0"
-		position={
-			2115.31 9.97 455.67 
-		}
-		rotation={
-			0 0.00 0 
-		}
-	}
-}
-type={
-	type="baked_house_med_4_3_1_entity"
-	use_animation=no
-	scale=1.000000
-	always_visible=yes
-	object={
-		name="baked_house_med_4_3_1_0"
-		position={
-			2055.82 10.01 460.01 
-		}
-		rotation={
-			0 0.00 0 
-		}
-	}
-}
-type={
-	type="baked_house_med_4_3_2_entity"
-	use_animation=no
-	scale=1.000000
-	always_visible=yes
-	object={
-		name="baked_house_med_4_3_2_0"
-		position={
-			2064.71 10.01 392.62 
-		}
-		rotation={
-			0 0.00 0 
-		}
-	}
-}
-type={
-	type="baked_house_med_5_0_0_entity"
-	use_animation=no
-	scale=1.000000
-	always_visible=yes
-	object={
-		name="baked_house_med_5_0_0_0"
-		position={
-			2392.70 9.97 1717.59 
-		}
-		rotation={
-			0 0.00 0 
-		}
-	}
-}
-type={
-	type="baked_house_med_5_1_0_entity"
-	use_animation=no
-	scale=1.000000
-	always_visible=yes
-	object={
-		name="baked_house_med_5_1_0_0"
-		position={
-			2252.81 10.15 1133.61 
-		}
-		rotation={
-			0 0.00 0 
-		}
-	}
-}
-type={
-	type="baked_house_med_5_1_1_entity"
-	use_animation=no
-	scale=1.000000
-	always_visible=yes
-	object={
-		name="baked_house_med_5_1_1_0"
-		position={
-			2392.01 10.06 1216.11 
-		}
-		rotation={
-			0 0.00 0 
-		}
-	}
-}
-type={
-	type="baked_house_med_5_2_0_entity"
-	use_animation=no
-	scale=1.000000
-	always_visible=yes
-	object={
-		name="baked_house_med_5_2_0_0"
-		position={
-			2339.68 10.13 778.85 
-		}
-		rotation={
-			0 0.00 0 
-		}
-	}
-}
-type={
-	type="baked_house_med_5_3_0_entity"
-	use_animation=no
-	scale=1.000000
-	always_visible=yes
-	object={
-		name="baked_house_med_5_3_0_0"
-		position={
-			2363.42 9.91 460.06 
-		}
-		rotation={
-			0 0.00 0 
-		}
-	}
-}
-type={
-	type="baked_house_med_5_3_1_entity"
-	use_animation=no
-	scale=1.000000
-	always_visible=yes
-	object={
-		name="baked_house_med_5_3_1_0"
-		position={
-			2318.13 9.80 445.95 
-		}
-		rotation={
-			0 0.00 0 
-		}
-	}
-}
-type={
-	type="baked_house_med_5_3_2_entity"
-	use_animation=no
-	scale=1.000000
-	always_visible=yes
-	object={
-		name="baked_house_med_5_3_2_0"
-		position={
-			2333.07 9.86 401.85 
-		}
-		rotation={
-			0 0.00 0 
-		}
-	}
-}
-type={
-	type="baked_house_med_5_3_3_entity"
-	use_animation=no
-	scale=1.000000
-	always_visible=yes
-	object={
-		name="baked_house_med_5_3_3_0"
-		position={
-			2355.88 9.76 394.44 
-		}
-		rotation={
-			0 0.00 0 
-		}
-	}
-}
-type={
-	type="baked_house_large_0_0_0_entity"
-	use_animation=no
-	scale=1.000000
-	always_visible=yes
-	object={
-		name="baked_house_large_0_0_0_0"
-		position={
-			666.00 10.45 1604.11 
-		}
-		rotation={
-			0 0.00 0 
-		}
-	}
-}
-type={
-	type="baked_house_large_0_1_0_entity"
-	use_animation=no
-	scale=1.000000
-	always_visible=yes
-	object={
-		name="baked_house_large_0_1_0_0"
-		position={
-			700.52 11.17 1192.35 
-		}
-		rotation={
-			0 0.00 0 
-		}
-	}
-}
-type={
-	type="baked_house_large_0_2_0_entity"
-	use_animation=no
-	scale=1.000000
-	always_visible=yes
-	object={
-		name="baked_house_large_0_2_0_0"
-		position={
-			706.47 12.76 860.67 
-		}
-		rotation={
-			0 0.00 0 
-		}
-	}
-}
-type={
-	type="baked_house_large_0_3_0_entity"
-	use_animation=no
-	scale=1.000000
-	always_visible=yes
-	object={
-		name="baked_house_large_0_3_0_0"
-		position={
-			842.32 15.03 370.98 
-		}
-		rotation={
-			0 0.00 0 
-		}
-	}
-}
-type={
-	type="baked_house_large_1_0_0_entity"
-	use_animation=no
-	scale=1.000000
-	always_visible=yes
-	object={
-		name="baked_house_large_1_0_0_0"
-		position={
-			1039.83 10.09 1558.63 
-		}
-		rotation={
-			0 0.00 0 
-		}
-	}
-}
-type={
-	type="baked_house_large_1_1_0_entity"
-	use_animation=no
-	scale=1.000000
-	always_visible=yes
-	object={
-		name="baked_house_large_1_1_0_0"
-		position={
-			1024.79 10.38 1195.97 
-		}
-		rotation={
-			0 0.00 0 
-		}
-	}
-}
-type={
-	type="baked_house_large_1_2_0_entity"
-	use_animation=no
-	scale=1.000000
-	always_visible=yes
-	object={
-		name="baked_house_large_1_2_0_0"
-		position={
-			1079.97 13.41 772.87 
-		}
-		rotation={
-			0 0.00 0 
-		}
-	}
-}
-type={
-	type="baked_house_large_1_3_0_entity"
-	use_animation=no
-	scale=1.000000
-	always_visible=yes
-	object={
-		name="baked_house_large_1_3_0_0"
-		position={
-			986.23 11.50 435.84 
-		}
-		rotation={
-			0 0.00 0 
-		}
-	}
-}
-type={
-	type="baked_house_large_2_0_0_entity"
-	use_animation=no
-	scale=1.000000
-	always_visible=yes
-	object={
-		name="baked_house_large_2_0_0_0"
-		position={
-			1390.05 9.98 1656.99 
-		}
-		rotation={
-			0 0.00 0 
-		}
-	}
-}
-type={
-	type="baked_house_large_2_1_0_entity"
-	use_animation=no
-	scale=1.000000
-	always_visible=yes
-	object={
-		name="baked_house_large_2_1_0_0"
-		position={
-			1283.16 10.37 1200.17 
-		}
-		rotation={
-			0 0.00 0 
-		}
-	}
-}
-type={
-	type="baked_house_large_2_2_0_entity"
-	use_animation=no
-	scale=1.000000
-	always_visible=yes
-	object={
-		name="baked_house_large_2_2_0_0"
-		position={
-			1376.64 11.25 874.91 
-		}
-		rotation={
-			0 0.00 0 
-		}
-	}
-}
-type={
-	type="baked_house_large_2_3_0_entity"
-	use_animation=no
-	scale=1.000000
-	always_visible=yes
-	object={
-		name="baked_house_large_2_3_0_0"
-		position={
-			1328.53 10.12 510.50 
-		}
-		rotation={
-			0 0.00 0 
-		}
-	}
-}
-type={
-	type="baked_house_large_3_0_0_entity"
-	use_animation=no
-	scale=1.000000
-	always_visible=yes
-	object={
-		name="baked_house_large_3_0_0_0"
-		position={
-			1675.96 9.79 1494.56 
-		}
-		rotation={
-			0 0.00 0 
-		}
-	}
-}
-type={
-	type="baked_house_large_3_1_0_entity"
-	use_animation=no
-	scale=1.000000
-	always_visible=yes
-	object={
-		name="baked_house_large_3_1_0_0"
-		position={
-			1709.94 10.04 1287.34 
-		}
-		rotation={
-			0 0.00 0 
-		}
-	}
-}
-type={
-	type="baked_house_large_3_2_0_entity"
-	use_animation=no
-	scale=1.000000
-	always_visible=yes
-	object={
-		name="baked_house_large_3_2_0_0"
-		position={
-			1707.32 10.26 734.03 
-		}
-		rotation={
-			0 0.00 0 
-		}
-	}
-}
-type={
-	type="baked_house_large_3_3_0_entity"
-	use_animation=no
-	scale=1.000000
-	always_visible=yes
-	object={
-		name="baked_house_large_3_3_0_0"
-		position={
-			1713.79 10.35 364.11 
-		}
-		rotation={
-			0 0.00 0 
-		}
-	}
-}
-type={
-	type="baked_house_large_4_0_0_entity"
-	use_animation=no
-	scale=1.000000
-	always_visible=yes
-	object={
-		name="baked_house_large_4_0_0_0"
-		position={
-			1935.08 9.82 1500.42 
-		}
-		rotation={
-			0 0.00 0 
-		}
-	}
-}
-type={
-	type="baked_house_large_4_1_0_entity"
-	use_animation=no
-	scale=1.000000
-	always_visible=yes
-	object={
-		name="baked_house_large_4_1_0_0"
-		position={
-			2011.05 10.21 1200.33 
-		}
-		rotation={
-			0 0.00 0 
-		}
-	}
-}
-type={
-	type="baked_house_large_4_2_0_entity"
-	use_animation=no
-	scale=1.000000
-	always_visible=yes
-	object={
-		name="baked_house_large_4_2_0_0"
-		position={
-			2034.79 10.18 789.16 
-		}
-		rotation={
-			0 0.00 0 
-		}
-	}
-}
-type={
-	type="baked_house_large_4_3_0_entity"
-	use_animation=no
-	scale=1.000000
-	always_visible=yes
-	object={
-		name="baked_house_large_4_3_0_0"
-		position={
-			2088.24 9.99 443.86 
-		}
-		rotation={
-			0 0.00 0 
-		}
-	}
-}
-type={
-	type="baked_house_large_5_0_0_entity"
-	use_animation=no
-	scale=1.000000
-	always_visible=yes
-	object={
-		name="baked_house_large_5_0_0_0"
-		position={
-			2278.45 10.02 1607.69 
-		}
-		rotation={
-			0 0.00 0 
-		}
-	}
-}
-type={
-	type="baked_house_large_5_1_0_entity"
-	use_animation=no
-	scale=1.000000
-	always_visible=yes
-	object={
-		name="baked_house_large_5_1_0_0"
-		position={
-			2307.79 10.20 1157.34 
-		}
-		rotation={
-			0 0.00 0 
-		}
-	}
-}
-type={
-	type="baked_house_large_5_2_0_entity"
-	use_animation=no
-	scale=1.000000
-	always_visible=yes
-	object={
-		name="baked_house_large_5_2_0_0"
-		position={
-			2365.64 10.11 755.88 
-		}
-		rotation={
-			0 0.00 0 
-		}
-	}
-}
-type={
-	type="baked_house_large_5_3_0_entity"
-	use_animation=no
-	scale=1.000000
-	always_visible=yes
-	object={
-		name="baked_house_large_5_3_0_0"
-		position={
-			2333.67 9.79 438.53 
-		}
-		rotation={
-			0 0.00 0 
-		}
-	}
-}
-type={
-	type="baked_barn_0_0_0_entity"
-	use_animation=no
-	scale=1.000000
-	always_visible=yes
-	object={
-		name="baked_barn_0_0_0_0"
-		position={
-			670.13 10.35 1639.29 
-		}
-		rotation={
-			0 0.00 0 
-		}
-	}
-}
-type={
-	type="baked_barn_0_1_0_entity"
-	use_animation=no
-	scale=1.000000
-	always_visible=yes
-	object={
-		name="baked_barn_0_1_0_0"
-		position={
-			713.32 11.54 1177.98 
-		}
-		rotation={
-			0 0.00 0 
-		}
-	}
-}
-type={
-	type="baked_barn_0_2_0_entity"
-	use_animation=no
-	scale=1.000000
-	always_visible=yes
-	object={
-		name="baked_barn_0_2_0_0"
-		position={
-			696.86 12.63 889.57 
-		}
-		rotation={
-			0 0.00 0 
-		}
-	}
-}
-type={
-	type="baked_barn_0_2_1_entity"
-	use_animation=no
-	scale=1.000000
-	always_visible=yes
-	object={
-		name="baked_barn_0_2_1_0"
-		position={
-			711.30 13.30 820.84 
-		}
-		rotation={
-			0 0.00 0 
-		}
-	}
-}
-type={
-	type="baked_barn_0_3_0_entity"
-	use_animation=no
-	scale=1.000000
-	always_visible=yes
-	object={
-		name="baked_barn_0_3_0_0"
-		position={
-			830.12 14.94 396.30 
-		}
-		rotation={
-			0 0.00 0 
-		}
-	}
-}
-type={
-	type="baked_barn_1_0_0_entity"
-	use_animation=no
-	scale=1.000000
-	always_visible=yes
-	object={
-		name="baked_barn_1_0_0_0"
-		position={
-			1044.35 10.09 1570.14 
-		}
-		rotation={
-			0 0.00 0 
-		}
-	}
-}
-type={
-	type="baked_barn_1_1_0_entity"
-	use_animation=no
-	scale=1.000000
-	always_visible=yes
-	object={
-		name="baked_barn_1_1_0_0"
-		position={
-			1023.80 10.38 1201.94 
-		}
-		rotation={
-			0 0.00 0 
-		}
-	}
-}
-type={
-	type="baked_barn_1_2_0_entity"
-	use_animation=no
-	scale=1.000000
-	always_visible=yes
-	object={
-		name="baked_barn_1_2_0_0"
-		position={
-			1072.69 13.27 796.02 
-		}
-		rotation={
-			0 0.00 0 
-		}
-	}
-}
-type={
-	type="baked_barn_1_3_0_entity"
-	use_animation=no
-	scale=1.000000
-	always_visible=yes
-	object={
-		name="baked_barn_1_3_0_0"
-		position={
-			984.63 11.30 433.24 
-		}
-		rotation={
-			0 0.00 0 
-		}
-	}
-}
-type={
-	type="baked_barn_1_3_1_entity"
-	use_animation=no
-	scale=1.000000
-	always_visible=yes
-	object={
-		name="baked_barn_1_3_1_0"
-		position={
-			1079.39 10.34 465.74 
-		}
-		rotation={
-			0 0.00 0 
-		}
-	}
-}
-type={
-	type="baked_barn_2_0_0_entity"
-	use_animation=no
-	scale=1.000000
-	always_visible=yes
-	object={
-		name="baked_barn_2_0_0_0"
-		position={
-			1387.48 9.98 1658.39 
-		}
-		rotation={
-			0 0.00 0 
-		}
-	}
-}
-type={
-	type="baked_barn_2_1_0_entity"
-	use_animation=no
-	scale=1.000000
-	always_visible=yes
-	object={
-		name="baked_barn_2_1_0_0"
-		position={
-			1281.71 10.33 1224.00 
-		}
-		rotation={
-			0 0.00 0 
-		}
-	}
-}
-type={
-	type="baked_barn_2_2_0_entity"
-	use_animation=no
-	scale=1.000000
-	always_visible=yes
-	object={
-		name="baked_barn_2_2_0_0"
-		position={
-			1374.78 12.12 848.07 
-		}
-		rotation={
-			0 0.00 0 
-		}
-	}
-}
-type={
-	type="baked_barn_2_3_0_entity"
-	use_animation=no
-	scale=1.000000
-	always_visible=yes
-	object={
-		name="baked_barn_2_3_0_0"
-		position={
-			1329.27 10.14 511.12 
-		}
-		rotation={
-			0 0.00 0 
-		}
-	}
-}
-type={
-	type="baked_barn_3_0_0_entity"
-	use_animation=no
-	scale=1.000000
-	always_visible=yes
-	object={
-		name="baked_barn_3_0_0_0"
-		position={
-			1688.91 9.88 1495.33 
-		}
-		rotation={
-			0 0.00 0 
-		}
-	}
-}
-type={
-	type="baked_barn_3_1_0_entity"
-	use_animation=no
-	scale=1.000000
-	always_visible=yes
-	object={
-		name="baked_barn_3_1_0_0"
-		position={
-			1700.94 10.16 1266.74 
-		}
-		rotation={
-			0 0.00 0 
-		}
-	}
-}
-type={
-	type="baked_barn_3_2_0_entity"
-	use_animation=no
-	scale=1.000000
-	always_visible=yes
-	object={
-		name="baked_barn_3_2_0_0"
-		position={
-			1714.33 10.29 701.86 
-		}
-		rotation={
-			0 0.00 0 
-		}
-	}
-}
-type={
-	type="baked_barn_3_3_0_entity"
-	use_animation=no
-	scale=1.000000
-	always_visible=yes
-	object={
-		name="baked_barn_3_3_0_0"
-		position={
-			1707.13 10.37 374.61 
-		}
-		rotation={
-			0 0.00 0 
-		}
-	}
-}
-type={
-	type="baked_barn_4_0_0_entity"
-	use_animation=no
-	scale=1.000000
-	always_visible=yes
-	object={
-		name="baked_barn_4_0_0_0"
-		position={
-			1948.69 9.83 1486.75 
-		}
-		rotation={
-			0 0.00 0 
-		}
-	}
-}
-type={
-	type="baked_barn_4_1_0_entity"
-	use_animation=no
-	scale=1.000000
-	always_visible=yes
-	object={
-		name="baked_barn_4_1_0_0"
-		position={
-			2025.31 10.22 1186.70 
-		}
-		rotation={
-			0 0.00 0 
-		}
-	}
-}
-type={
-	type="baked_barn_4_2_0_entity"
-	use_animation=no
-	scale=1.000000
-	always_visible=yes
-	object={
-		name="baked_barn_4_2_0_0"
-		position={
-			2041.75 10.14 797.47 
-		}
-		rotation={
-			0 0.00 0 
-		}
-	}
-}
-type={
-	type="baked_barn_4_3_0_entity"
-	use_animation=no
-	scale=1.000000
-	always_visible=yes
-	object={
-		name="baked_barn_4_3_0_0"
-		position={
-			2091.79 9.99 452.40 
-		}
-		rotation={
-			0 0.00 0 
-		}
-	}
-}
-type={
-	type="baked_barn_4_3_1_entity"
-	use_animation=no
-	scale=1.000000
-	always_visible=yes
-	object={
-		name="baked_barn_4_3_1_0"
-		position={
-			2063.45 9.99 452.96 
-		}
-		rotation={
-			0 0.00 0 
-		}
-	}
-}
-type={
-	type="baked_barn_5_0_0_entity"
-	use_animation=no
-	scale=1.000000
-	always_visible=yes
-	object={
-		name="baked_barn_5_0_0_0"
-		position={
-			2345.66 10.04 1674.51 
-		}
-		rotation={
-			0 0.00 0 
-		}
-	}
-}
-type={
-	type="baked_barn_5_1_0_entity"
-	use_animation=no
-	scale=1.000000
-	always_visible=yes
-	object={
-		name="baked_barn_5_1_0_0"
-		position={
-			2285.61 10.08 1154.60 
-		}
-		rotation={
-			0 0.00 0 
-		}
-	}
-}
-type={
-	type="baked_barn_5_1_1_entity"
-	use_animation=no
-	scale=1.000000
-	always_visible=yes
-	object={
-		name="baked_barn_5_1_1_0"
-		position={
-			2439.41 10.05 1244.91 
-		}
-		rotation={
-			0 0.00 0 
-		}
-	}
-}
-type={
-	type="baked_barn_5_2_0_entity"
-	use_animation=no
-	scale=1.000000
-	always_visible=yes
-	object={
-		name="baked_barn_5_2_0_0"
-		position={
-			2334.43 10.12 776.62 
-		}
-		rotation={
-			0 0.00 0 
-		}
-	}
-}
-type={
-	type="baked_barn_5_3_0_entity"
-	use_animation=no
-	scale=1.000000
-	always_visible=yes
-	object={
-		name="baked_barn_5_3_0_0"
-		position={
-			2352.93 9.91 453.87 
-		}
-		rotation={
-			0 0.00 0 
-		}
-	}
-}
-type={
-	type="baked_barn_5_3_1_entity"
-	use_animation=no
-	scale=1.000000
-	always_visible=yes
-	object={
-		name="baked_barn_5_3_1_0"
-		position={
-			2330.99 9.78 418.93 
-		}
-		rotation={
-			0 0.00 0 
-		}
-	}
-}
-type={
-	type="baked_barn_5_3_2_entity"
-	use_animation=no
-	scale=1.000000
-	always_visible=yes
-	object={
-		name="baked_barn_5_3_2_0"
-		position={
-			2337.60 9.87 392.03 
-		}
-		rotation={
-			0 0.00 0 
-		}
-	}
-}
-type={
 	type="baked_road_primary_0_0_0_entity"
 	use_animation=no
 	scale=1.000000
@@ -2782,6 +922,726 @@ type={
 		name="baked_road_unclassified_3_2_0_0"
 		position={
 			2364.02 10.03 567.80 
+		}
+		rotation={
+			0 0.00 0 
+		}
+	}
+}
+type={
+	type="baked_houses_0_0_0_entity"
+	use_animation=no
+	scale=1.000000
+	always_visible=yes
+	object={
+		name="baked_houses_0_0_0_0"
+		position={
+			667.85 10.82 1633.67 
+		}
+		rotation={
+			0 0.00 0 
+		}
+	}
+}
+type={
+	type="baked_houses_0_1_0_entity"
+	use_animation=no
+	scale=1.000000
+	always_visible=yes
+	object={
+		name="baked_houses_0_1_0_0"
+		position={
+			713.69 11.44 1177.43 
+		}
+		rotation={
+			0 0.00 0 
+		}
+	}
+}
+type={
+	type="baked_houses_0_1_1_entity"
+	use_animation=no
+	scale=1.000000
+	always_visible=yes
+	object={
+		name="baked_houses_0_1_1_0"
+		position={
+			729.99 11.34 1156.35 
+		}
+		rotation={
+			0 0.00 0 
+		}
+	}
+}
+type={
+	type="baked_houses_0_2_0_entity"
+	use_animation=no
+	scale=1.000000
+	always_visible=yes
+	object={
+		name="baked_houses_0_2_0_0"
+		position={
+			709.22 13.05 860.55 
+		}
+		rotation={
+			0 0.00 0 
+		}
+	}
+}
+type={
+	type="baked_houses_0_2_1_entity"
+	use_animation=no
+	scale=1.000000
+	always_visible=yes
+	object={
+		name="baked_houses_0_2_1_0"
+		position={
+			693.60 13.00 870.41 
+		}
+		rotation={
+			0 0.00 0 
+		}
+	}
+}
+type={
+	type="baked_houses_0_2_2_entity"
+	use_animation=no
+	scale=1.000000
+	always_visible=yes
+	object={
+		name="baked_houses_0_2_2_0"
+		position={
+			702.32 13.02 864.98 
+		}
+		rotation={
+			0 0.00 0 
+		}
+	}
+}
+type={
+	type="baked_houses_0_2_3_entity"
+	use_animation=no
+	scale=1.000000
+	always_visible=yes
+	object={
+		name="baked_houses_0_2_3_0"
+		position={
+			776.66 14.09 780.41 
+		}
+		rotation={
+			0 0.00 0 
+		}
+	}
+}
+type={
+	type="baked_houses_0_3_0_entity"
+	use_animation=no
+	scale=1.000000
+	always_visible=yes
+	object={
+		name="baked_houses_0_3_0_0"
+		position={
+			831.16 13.49 409.46 
+		}
+		rotation={
+			0 0.00 0 
+		}
+	}
+}
+type={
+	type="baked_houses_1_0_0_entity"
+	use_animation=no
+	scale=1.000000
+	always_visible=yes
+	object={
+		name="baked_houses_1_0_0_0"
+		position={
+			1051.26 10.27 1567.68 
+		}
+		rotation={
+			0 0.00 0 
+		}
+	}
+}
+type={
+	type="baked_houses_1_0_1_entity"
+	use_animation=no
+	scale=1.000000
+	always_visible=yes
+	object={
+		name="baked_houses_1_0_1_0"
+		position={
+			1028.33 10.29 1575.66 
+		}
+		rotation={
+			0 0.00 0 
+		}
+	}
+}
+type={
+	type="baked_houses_1_1_0_entity"
+	use_animation=no
+	scale=1.000000
+	always_visible=yes
+	object={
+		name="baked_houses_1_1_0_0"
+		position={
+			1040.90 10.59 1187.09 
+		}
+		rotation={
+			0 0.00 0 
+		}
+	}
+}
+type={
+	type="baked_houses_1_1_1_entity"
+	use_animation=no
+	scale=1.000000
+	always_visible=yes
+	object={
+		name="baked_houses_1_1_1_0"
+		position={
+			950.26 10.55 1253.84 
+		}
+		rotation={
+			0 0.00 0 
+		}
+	}
+}
+type={
+	type="baked_houses_1_2_0_entity"
+	use_animation=no
+	scale=1.000000
+	always_visible=yes
+	object={
+		name="baked_houses_1_2_0_0"
+		position={
+			1073.14 13.14 797.13 
+		}
+		rotation={
+			0 0.00 0 
+		}
+	}
+}
+type={
+	type="baked_houses_1_2_1_entity"
+	use_animation=no
+	scale=1.000000
+	always_visible=yes
+	object={
+		name="baked_houses_1_2_1_0"
+		position={
+			1068.56 13.14 760.68 
+		}
+		rotation={
+			0 0.00 0 
+		}
+	}
+}
+type={
+	type="baked_houses_1_3_0_entity"
+	use_animation=no
+	scale=1.000000
+	always_visible=yes
+	object={
+		name="baked_houses_1_3_0_0"
+		position={
+			989.05 12.34 430.04 
+		}
+		rotation={
+			0 0.00 0 
+		}
+	}
+}
+type={
+	type="baked_houses_1_3_1_entity"
+	use_animation=no
+	scale=1.000000
+	always_visible=yes
+	object={
+		name="baked_houses_1_3_1_0"
+		position={
+			992.50 12.38 439.87 
+		}
+		rotation={
+			0 0.00 0 
+		}
+	}
+}
+type={
+	type="baked_houses_1_3_2_entity"
+	use_animation=no
+	scale=1.000000
+	always_visible=yes
+	object={
+		name="baked_houses_1_3_2_0"
+		position={
+			1082.00 12.61 480.26 
+		}
+		rotation={
+			0 0.00 0 
+		}
+	}
+}
+type={
+	type="baked_houses_2_0_0_entity"
+	use_animation=no
+	scale=1.000000
+	always_visible=yes
+	object={
+		name="baked_houses_2_0_0_0"
+		position={
+			1387.95 10.09 1654.03 
+		}
+		rotation={
+			0 0.00 0 
+		}
+	}
+}
+type={
+	type="baked_houses_2_0_1_entity"
+	use_animation=no
+	scale=1.000000
+	always_visible=yes
+	object={
+		name="baked_houses_2_0_1_0"
+		position={
+			1375.38 10.06 1683.24 
+		}
+		rotation={
+			0 0.00 0 
+		}
+	}
+}
+type={
+	type="baked_houses_2_1_0_entity"
+	use_animation=no
+	scale=1.000000
+	always_visible=yes
+	object={
+		name="baked_houses_2_1_0_0"
+		position={
+			1281.78 10.56 1227.32 
+		}
+		rotation={
+			0 0.00 0 
+		}
+	}
+}
+type={
+	type="baked_houses_2_2_0_entity"
+	use_animation=no
+	scale=1.000000
+	always_visible=yes
+	object={
+		name="baked_houses_2_2_0_0"
+		position={
+			1377.09 11.67 842.24 
+		}
+		rotation={
+			0 0.00 0 
+		}
+	}
+}
+type={
+	type="baked_houses_2_3_0_entity"
+	use_animation=no
+	scale=1.000000
+	always_visible=yes
+	object={
+		name="baked_houses_2_3_0_0"
+		position={
+			1333.56 11.21 515.02 
+		}
+		rotation={
+			0 0.00 0 
+		}
+	}
+}
+type={
+	type="baked_houses_2_3_1_entity"
+	use_animation=no
+	scale=1.000000
+	always_visible=yes
+	object={
+		name="baked_houses_2_3_1_0"
+		position={
+			1326.77 11.38 498.42 
+		}
+		rotation={
+			0 0.00 0 
+		}
+	}
+}
+type={
+	type="baked_houses_3_0_0_entity"
+	use_animation=no
+	scale=1.000000
+	always_visible=yes
+	object={
+		name="baked_houses_3_0_0_0"
+		position={
+			1686.98 9.99 1492.51 
+		}
+		rotation={
+			0 0.00 0 
+		}
+	}
+}
+type={
+	type="baked_houses_3_0_1_entity"
+	use_animation=no
+	scale=1.000000
+	always_visible=yes
+	object={
+		name="baked_houses_3_0_1_0"
+		position={
+			1684.75 9.99 1499.84 
+		}
+		rotation={
+			0 0.00 0 
+		}
+	}
+}
+type={
+	type="baked_houses_3_1_0_entity"
+	use_animation=no
+	scale=1.000000
+	always_visible=yes
+	object={
+		name="baked_houses_3_1_0_0"
+		position={
+			1705.40 10.27 1270.72 
+		}
+		rotation={
+			0 0.00 0 
+		}
+	}
+}
+type={
+	type="baked_houses_3_1_1_entity"
+	use_animation=no
+	scale=1.000000
+	always_visible=yes
+	object={
+		name="baked_houses_3_1_1_0"
+		position={
+			1694.13 10.28 1256.67 
+		}
+		rotation={
+			0 0.00 0 
+		}
+	}
+}
+type={
+	type="baked_houses_3_2_0_entity"
+	use_animation=no
+	scale=1.000000
+	always_visible=yes
+	object={
+		name="baked_houses_3_2_0_0"
+		position={
+			1709.47 10.42 705.09 
+		}
+		rotation={
+			0 0.00 0 
+		}
+	}
+}
+type={
+	type="baked_houses_3_2_1_entity"
+	use_animation=no
+	scale=1.000000
+	always_visible=yes
+	object={
+		name="baked_houses_3_2_1_0"
+		position={
+			1808.39 10.30 699.96 
+		}
+		rotation={
+			0 0.00 0 
+		}
+	}
+}
+type={
+	type="baked_houses_3_3_0_entity"
+	use_animation=no
+	scale=1.000000
+	always_visible=yes
+	object={
+		name="baked_houses_3_3_0_0"
+		position={
+			1710.87 10.75 366.69 
+		}
+		rotation={
+			0 0.00 0 
+		}
+	}
+}
+type={
+	type="baked_houses_3_3_1_entity"
+	use_animation=no
+	scale=1.000000
+	always_visible=yes
+	object={
+		name="baked_houses_3_3_1_0"
+		position={
+			1702.29 10.80 389.84 
+		}
+		rotation={
+			0 0.00 0 
+		}
+	}
+}
+type={
+	type="baked_houses_4_0_0_entity"
+	use_animation=no
+	scale=1.000000
+	always_visible=yes
+	object={
+		name="baked_houses_4_0_0_0"
+		position={
+			1950.68 10.04 1485.38 
+		}
+		rotation={
+			0 0.00 0 
+		}
+	}
+}
+type={
+	type="baked_houses_4_1_0_entity"
+	use_animation=no
+	scale=1.000000
+	always_visible=yes
+	object={
+		name="baked_houses_4_1_0_0"
+		position={
+			2021.57 10.33 1191.24 
+		}
+		rotation={
+			0 0.00 0 
+		}
+	}
+}
+type={
+	type="baked_houses_4_1_1_entity"
+	use_animation=no
+	scale=1.000000
+	always_visible=yes
+	object={
+		name="baked_houses_4_1_1_0"
+		position={
+			2033.16 10.34 1184.51 
+		}
+		rotation={
+			0 0.00 0 
+		}
+	}
+}
+type={
+	type="baked_houses_4_2_0_entity"
+	use_animation=no
+	scale=1.000000
+	always_visible=yes
+	object={
+		name="baked_houses_4_2_0_0"
+		position={
+			2037.75 10.40 801.14 
+		}
+		rotation={
+			0 0.00 0 
+		}
+	}
+}
+type={
+	type="baked_houses_4_3_0_entity"
+	use_animation=no
+	scale=1.000000
+	always_visible=yes
+	object={
+		name="baked_houses_4_3_0_0"
+		position={
+			2091.73 10.06 454.64 
+		}
+		rotation={
+			0 0.00 0 
+		}
+	}
+}
+type={
+	type="baked_houses_4_3_1_entity"
+	use_animation=no
+	scale=1.000000
+	always_visible=yes
+	object={
+		name="baked_houses_4_3_1_0"
+		position={
+			2082.61 10.13 455.67 
+		}
+		rotation={
+			0 0.00 0 
+		}
+	}
+}
+type={
+	type="baked_houses_4_3_2_entity"
+	use_animation=no
+	scale=1.000000
+	always_visible=yes
+	object={
+		name="baked_houses_4_3_2_0"
+		position={
+			2071.78 10.08 449.58 
+		}
+		rotation={
+			0 0.00 0 
+		}
+	}
+}
+type={
+	type="baked_houses_5_0_0_entity"
+	use_animation=no
+	scale=1.000000
+	always_visible=yes
+	object={
+		name="baked_houses_5_0_0_0"
+		position={
+			2376.70 10.12 1698.98 
+		}
+		rotation={
+			0 0.00 0 
+		}
+	}
+}
+type={
+	type="baked_houses_5_1_0_entity"
+	use_animation=no
+	scale=1.000000
+	always_visible=yes
+	object={
+		name="baked_houses_5_1_0_0"
+		position={
+			2278.99 10.31 1147.01 
+		}
+		rotation={
+			0 0.00 0 
+		}
+	}
+}
+type={
+	type="baked_houses_5_1_1_entity"
+	use_animation=no
+	scale=1.000000
+	always_visible=yes
+	object={
+		name="baked_houses_5_1_1_0"
+		position={
+			2324.97 10.31 1181.06 
+		}
+		rotation={
+			0 0.00 0 
+		}
+	}
+}
+type={
+	type="baked_houses_5_2_0_entity"
+	use_animation=no
+	scale=1.000000
+	always_visible=yes
+	object={
+		name="baked_houses_5_2_0_0"
+		position={
+			2339.18 10.31 775.81 
+		}
+		rotation={
+			0 0.00 0 
+		}
+	}
+}
+type={
+	type="baked_houses_5_2_1_entity"
+	use_animation=no
+	scale=1.000000
+	always_visible=yes
+	object={
+		name="baked_houses_5_2_1_0"
+		position={
+			2313.14 10.23 745.36 
+		}
+		rotation={
+			0 0.00 0 
+		}
+	}
+}
+type={
+	type="baked_houses_5_3_0_entity"
+	use_animation=no
+	scale=1.000000
+	always_visible=yes
+	object={
+		name="baked_houses_5_3_0_0"
+		position={
+			2341.96 9.95 436.40 
+		}
+		rotation={
+			0 0.00 0 
+		}
+	}
+}
+type={
+	type="baked_houses_5_3_1_entity"
+	use_animation=no
+	scale=1.000000
+	always_visible=yes
+	object={
+		name="baked_houses_5_3_1_0"
+		position={
+			2347.92 10.07 439.33 
+		}
+		rotation={
+			0 0.00 0 
+		}
+	}
+}
+type={
+	type="baked_houses_5_3_2_entity"
+	use_animation=no
+	scale=1.000000
+	always_visible=yes
+	object={
+		name="baked_houses_5_3_2_0"
+		position={
+			2333.96 10.03 417.35 
+		}
+		rotation={
+			0 0.00 0 
+		}
+	}
+}
+type={
+	type="baked_houses_5_3_3_entity"
+	use_animation=no
+	scale=1.000000
+	always_visible=yes
+	object={
+		name="baked_houses_5_3_3_0"
+		position={
+			2334.86 10.01 436.10 
+		}
+		rotation={
+			0 0.00 0 
+		}
+	}
+}
+type={
+	type="baked_houses_5_3_4_entity"
+	use_animation=no
+	scale=1.000000
+	always_visible=yes
+	object={
+		name="baked_houses_5_3_4_0"
+		position={
+			2357.83 9.97 401.56 
 		}
 		rotation={
 			0 0.00 0 

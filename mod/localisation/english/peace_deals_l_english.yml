@@ -78,6 +78,7 @@
  PRK_PD_WILL_ACCEPT:0 "§GWill Accept§!"
  PRK_PD_WILL_REFUSE:0 "§RWill Refuse§!"
  PRK_PD_INSOLVENT:0 "§RInsufficient Roshen!§!"
+ PRK_PD_FULL_ANNEX_BLOCKED:0 "§RLeave >=1 state!§!"
  PRK_PD_ACCEPTANCE_SUMMARY:0 "[GetPDAcceptLabel] (§Y[?prk_pd_acceptance|+=0]§!)\n§gHover for full breakdown§!"
  PRK_PD_ACCEPTANCE_TT:0 "§YOpponent Acceptance Score: [?prk_pd_acceptance|+=0]§! (Needs §G>= 0§!)\n\n- Base Reluctance: §Y[?prk_pd_acc_base|+=0]§!\n- War Opening Inertia: §Y[?prk_pd_acc_freshness|+=0]§!\n- War Exhaustion Balance: §Y[?prk_pd_acc_we|+=0]§!\n- Occupation & Surrender Progress: §Y[?prk_pd_acc_surrender|+=0]§!\n- Frontline Stalemate: §Y[?prk_pd_acc_stalemate|+=0]§!\n- Combat-Proven Military Strength: §Y[?prk_pd_acc_strength|+=0]§!\n- Diplomatic Relations: §Y[?prk_pd_acc_opinion|+=0]§!\n- Ideology & Leadership: §Y[?prk_pd_acc_ideology|+=0]§!\n- Unoccupied Territory Reluctance: §R[?prk_pd_acc_unocc|+=0]§!\n- Homeland Core Defense: §R[?prk_pd_acc_homeland|+=0]§!\n- Existential Resolve: §R[?prk_pd_acc_existential|+=0]§!\n- Net Treaty Demands: §Y[?prk_pd_acc_cost|+=0]§!"
 

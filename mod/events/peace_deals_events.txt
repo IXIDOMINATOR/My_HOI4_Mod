@@ -64,6 +64,8 @@ country_event = {
 		var:prk_ai_offer_from = {
 			set_variable = { prk_stalemate_weeks = 0 }
 		}
+		set_variable = { prk_pd_target = prk_ai_offer_from }
+		prk_pd_sync_hls_crisis = yes
 	}
 
 	# Open Peace Deal Constructor to Counter-Offer!

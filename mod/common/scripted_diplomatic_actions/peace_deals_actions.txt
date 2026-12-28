@@ -13,6 +13,8 @@ scripted_diplomatic_actions = {
 		}
 		selectable = {
 			has_war_with = ROOT
+			is_subject = no
+			ROOT = { is_subject = no }
 		}
 		requires_acceptance = no
 		show_acceptance_on_action_button = no

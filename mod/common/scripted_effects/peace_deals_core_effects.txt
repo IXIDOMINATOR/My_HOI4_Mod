@@ -327,18 +327,49 @@ prk_pd_recalculate = {
 		set_temp_variable = { t_en_surr = surrender_progress }
 		set_temp_variable = { t_en_ws = has_war_support }
 		set_temp_variable = { t_en_divs = num_divisions }
+		every_subject_country = {
+			set_temp_variable = { sub_d = num_divisions }
+			multiply_temp_variable = { sub_d = 0.7 }
+			add_to_temp_variable = { t_en_divs = sub_d }
+		}
 		set_temp_variable = { t_en_op = opinion@ROOT }
+		# Count unique enemy blocs (independent non-faction states or faction leaders) so 1 alliance != 4 fronts
 		every_enemy_country = {
-			add_to_temp_variable = { t_en_war_enemies = 1 }
+			if = {
+				limit = {
+					is_subject = no
+					OR = {
+						is_in_faction = no
+						is_faction_leader = yes
+					}
+				}
+				add_to_temp_variable = { t_en_war_enemies = 1 }
+			}
 		}
 		every_owned_state = {
 			add_to_temp_variable = { t_en_own_cnt = 1 }
 			if = {
-				limit = { is_controlled_by = ROOT }
+				limit = {
+					OR = {
+						is_controlled_by = ROOT
+						controller = {
+							OR = {
+								is_subject_of = ROOT
+								is_in_faction_with = ROOT
+							}
+						}
+					}
+				}
 				add_to_temp_variable = { t_en_occ_by_us = 1 }
 			}
 			else_if = {
-				limit = { NOT = { is_controlled_by = PREV } }
+				limit = {
+					NOT = { is_controlled_by = PREV }
+					controller = {
+						NOT = { is_subject_of = PREV }
+						NOT = { is_in_faction_with = PREV }
+					}
+				}
 				add_to_temp_variable = { t_en_occ_by_others = 1 }
 			}
 		}
@@ -367,17 +398,36 @@ prk_pd_recalculate = {
 		set_temp_variable = { t_en_surr = t_en_total_occ }
 	}
 
-	# Our multi-front enemy count & occupation by this specific enemy
+	# Our multi-front unique enemy bloc count & occupation by enemy coalition
 	set_temp_variable = { t_our_war_enemies = 0 }
 	every_enemy_country = {
-		add_to_temp_variable = { t_our_war_enemies = 1 }
+		if = {
+			limit = {
+				is_subject = no
+				OR = {
+					is_in_faction = no
+					is_faction_leader = yes
+				}
+			}
+			add_to_temp_variable = { t_our_war_enemies = 1 }
+		}
 	}
 	set_temp_variable = { t_our_own_cnt = 0 }
 	set_temp_variable = { t_our_occ_by_them = 0 }
 	every_owned_state = {
 		add_to_temp_variable = { t_our_own_cnt = 1 }
 		if = {
-			limit = { is_controlled_by = var:ROOT.prk_pd_target }
+			limit = {
+				OR = {
+					is_controlled_by = var:ROOT.prk_pd_target
+					controller = {
+						OR = {
+							is_subject_of = var:ROOT.prk_pd_target
+							is_in_faction_with = var:ROOT.prk_pd_target
+						}
+					}
+				}
+			}
 			add_to_temp_variable = { t_our_occ_by_them = 1 }
 		}
 	}
@@ -702,6 +752,11 @@ prk_pd_recalculate = {
 	multiply_temp_variable = { our_front_div = 0.55 }
 	add_to_temp_variable = { our_front_div = 1 }
 	set_temp_variable = { our_divs = num_divisions }
+	every_subject_country = {
+		set_temp_variable = { sub_d = num_divisions }
+		multiply_temp_variable = { sub_d = 0.7 }
+		add_to_temp_variable = { our_divs = sub_d }
+	}
 	divide_temp_variable = { our_divs = our_front_div }
 
 	set_temp_variable = { en_front_div = t_en_war_enemies }
@@ -796,6 +851,28 @@ prk_pd_recalculate = {
 			}
 			ROOT = { add_to_variable = { prk_pd_acc_ideology = 8 } }
 		}
+		# Faction Backing Loyalty: minor faction member resists separate peace while faction leader is undefeated
+		if = {
+			limit = {
+				is_in_faction = yes
+				is_faction_leader = no
+				any_allied_country = {
+					is_faction_leader = yes
+					surrender_progress < 0.50
+				}
+			}
+			ROOT = { add_to_variable = { prk_pd_acc_ideology = -45 } }
+		}
+	}
+
+	# Guard against full annexation via conditional peace (must leave >=1 state; use capitulation for total annexation)
+	set_variable = { prk_pd_valid_annex = 1 }
+	if = {
+		limit = {
+			check_variable = { var = prk_pd_enemy_states^num value = 1 compare = greater_than_or_equals }
+			check_variable = { var = prk_pd_demand_states^num value = prk_pd_enemy_states^num compare = greater_than_or_equals }
+		}
+		set_variable = { prk_pd_valid_annex = 0 }
 	}
 
 	# Net treaty cost
@@ -820,6 +897,7 @@ prk_pd_recalculate = {
 	if = {
 		limit = {
 			check_variable = { var = prk_pd_solvent value = 1 compare = equals }
+			check_variable = { var = prk_pd_valid_annex value = 1 compare = equals }
 			check_variable = { var = prk_pd_acceptance value = 0 compare = greater_than_or_equals }
 		}
 		set_variable = { prk_pd_accept_frame = 2 }
@@ -988,13 +1066,14 @@ prk_pd_execute_treaty = {
 		}
 	}
 
-	# 11. Vassalization (if opponent still exists)
+	# 11. Vassalization (if opponent still exists, is independent, and not in a faction)
 	if = {
 		limit = {
 			check_variable = { var = prk_pd_vassal value = 1 compare = equals }
 			var:prk_pd_target = {
 				exists = yes
 				is_subject = no
+				is_in_faction = no
 			}
 		}
 		puppet = var:prk_pd_target
@@ -1005,6 +1084,12 @@ prk_pd_execute_treaty = {
 	var:prk_pd_target = {
 		set_variable = { prk_stalemate_weeks = 0 }
 	}
+	prk_pd_sync_hls_crisis = yes
+	clr_country_flag = prk_peace_deal_open
+}
+
+# Shared helper: sync HLS separatism crisis flags whenever HLS & a separatist village make peace
+prk_pd_sync_hls_crisis = {
 	if = {
 		limit = {
 			OR = {
@@ -1021,10 +1106,9 @@ prk_pd_execute_treaty = {
 			HLS_update_crisis_ui = yes
 		}
 	}
-	clr_country_flag = prk_peace_deal_open
 }
 
-# Weekly tick for active Roshen reparations
+# Weekly tick for active Roshen reparations (cancels cleanly if payer becomes subject of a third party)
 prk_peace_reparations_weekly_tick = {
 	if = {
 		limit = {
@@ -1033,6 +1117,10 @@ prk_peace_reparations_weekly_tick = {
 		}
 		if = {
 			limit = {
+				OR = {
+					is_subject = no
+					is_subject_of = var:prk_rep_receiver
+				}
 				var:prk_rep_receiver = {
 					exists = yes
 					NOT = { has_war_with = ROOT }
